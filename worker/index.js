@@ -13,7 +13,7 @@ async function fromGitHub(env, path, ctx) {
   const repo = env.GITHUB_REPO || "petroju/hankivtsi-church", branch = env.GITHUB_BRANCH || "main";
   const cache = caches.default, key = new Request(`https://cache.local/${branch}/${path}`);
   const hit = await cache.match(key);
-  if (hit) return hit;
+  if (hit) return browserCopy(hit, path);
   const r = await fetch(`https://api.github.com/repos/${repo}/contents/site${path}?ref=${branch}`, {
     headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: "application/vnd.github.raw+json", "user-agent": "church-site" },
   });
@@ -22,6 +22,10 @@ async function fromGitHub(env, path, ctx) {
   // JSON is kept 15 s at the edge (fresh enough, and GitHub is not asked on every visit); photos a day
   const res = new Response(r.body, { headers: { "content-type": type, "cache-control": path.endsWith(".json") ? "public, max-age=15" : "public, max-age=86400" } });
   ctx.waitUntil(cache.put(key, res.clone()));
+  return browserCopy(res, path);
+}
+// Phones must always ask again for the schedule, so a change in the pult is never hidden by their cache
+function browserCopy(res, path) {
   const out = new Response(res.body, res);
   if (path.endsWith(".json")) out.headers.set("cache-control", "no-cache");
   return out;

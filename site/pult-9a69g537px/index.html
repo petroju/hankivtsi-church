@@ -204,7 +204,7 @@ const isoOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate(
 const today = new Date(); today.setHours(0, 0, 0, 0);
 const todayIso = isoOf(today);
 const human = iso => { const d = new Date(iso + "T00:00"); return `${DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS_OF[d.getMonth()]}${d.getFullYear() !== today.getFullYear() ? " " + d.getFullYear() : ""}`; };
-const SERVICE_NAMES = ["Божественна Літургія", "Святкова Літургія", "Всенічне бдіння", "Вечірня", "Утреня", "Молебень", "Акафіст", "Панахида", "Сповідь", "Освячення води", "Хресний хід", "Святвечір"];
+const SERVICE_NAMES = ["Божественна Літургія", "Святкова Літургія", "Всенічне бдіння", "Вечірня", "Утреня", "Молебень", "Акафіст", "Панахида", "Сповідь", "Освячення води", "Хресний хід", "Обітниця", "Святвечір"];
 const KINDS = ["Недільна Літургія", "Великдень", "Різдво Христове", "Храмове свято", "Інше свято", "Життя парафії"];
 
 let token = store.get("church-admin-token");
