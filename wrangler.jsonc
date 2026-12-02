@@ -8,5 +8,7 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Keep the variables set in the dashboard when a push redeploys the site
+  "keep_vars": true
 }
