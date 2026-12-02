@@ -110,3 +110,4 @@ Placeholders to fill (shown in orange brackets on the page):
 
 ## Переїзд на Cloudflare Pages (02.12.2026)
 - Netlify: закінчився безкоштовний ліміт. Сайт переїжджає на Cloudflare Pages (вихідна папка `site`, без збірки). Функція пульта — `functions/api/admin.js` (Web Crypto), заголовки — `site/_headers`. Інструкція — [[Як запустити сайт]].
+- Фактично сайт працює як Cloudflare Worker (не Pages): https://hankivtsi-church.vlad83makov.workers.dev, конфіг `wrangler.jsonc` + `worker/index.js`; секрети GITHUB_TOKEN і ADMIN_PASSWORD додано 02.12.2026.
