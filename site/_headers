@@ -1,0 +1,10 @@
+# Cloudflare Pages headers (the site is published from the "site" folder)
+/content/*
+  Cache-Control: no-cache
+
+/sw.js
+  Cache-Control: no-cache
+
+/pult-*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer

@@ -107,3 +107,6 @@ Placeholders to fill (shown in orange brackets on the page):
 - Календар на телефоні показує назви свят у клітинках (дрібно, з переносами).
 - Біблія встановлюється як окрема програма «Біблія» (`site/bible.webmanifest`, іконка `site/img/app/bible-*.png`, `site/sw.js` — вірш і плани відкриваються й без інтернету). Віджет на екран телефона сайт зробити не може.
 - Унизу кожної сторінки блок «Ми в мережі»: YouTube; Facebook з’являється, щойно його адресу впишуть у пульті (Контакти → Сторінка у Facebook, поле `facebook` у `site/content/site.json`).
+
+## Переїзд на Cloudflare Pages (02.12.2026)
+- Netlify: закінчився безкоштовний ліміт. Сайт переїжджає на Cloudflare Pages (вихідна папка `site`, без збірки). Функція пульта — `functions/api/admin.js` (Web Crypto), заголовки — `site/_headers`. Інструкція — [[Як запустити сайт]].
