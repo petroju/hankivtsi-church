@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Біблія — Храм Успіння, Ганьківці</title>
+<meta name="description" content="Вірш дня, вірші на кожну потребу і плани читання Біблії: про любов, Різдвяний піст, Великий піст.">
+<link rel="manifest" href="bible.webmanifest">
+<meta name="theme-color" content="#1C2A33">
+<link rel="apple-touch-icon" href="img/app/bible-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Біблія">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..600;1,7..72,200..500&family=Commissioner:wght@400;500;600&display=swap">
+<style>
+/* Concept: a Gospel book lying open on the analoy by candlelight, in a winter night. Each tap turns a page to the next verse.
+   Tokens: night, slate, fog, snow; ember for candlelight; gilt only on the book. */
+:root {
+  --night: #1C2A33; --slate: #3D4E5A; --fog: #DDE3E6; --snow: #F8FAFB; --ember: #E07A3F; --deep: #0f181e;
+  --gilt: #d2a94e; --paper: #f6eedd; --ink: #1C2A33; --muted: #4c5c67;
+  --font-display: "Literata", Georgia, serif; --font-body: "Commissioner", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gap: clamp(20px, 4vw, 40px); --section: clamp(64px, 10vw, 128px);
+  --ease: cubic-bezier(.22, 1.2, .36, 1); --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --lift: 0 1px 2px rgb(28 42 51 / .06), 0 8px 24px -8px rgb(28 42 51 / .18);
+  --float: 0 2px 4px rgb(15 24 30 / .2), 0 24px 60px -20px rgb(15 24 30 / .55);
+  font-size: 112.5%;
+}
+:root.big { font-size: 131.25%; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--snow); color: var(--ink); font-family: var(--font-body); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 300; letter-spacing: -.03em; line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem, 6.5vw, 4rem); }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 24px; border-radius: 999px; font: 600 1rem var(--font-body); text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: transform .5s var(--ease), opacity .3s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.97); }
+.btn.ember { background: var(--ember); color: #1a0e06; box-shadow: 0 1px 2px rgb(224 122 63 / .3), 0 12px 32px -10px rgb(224 122 63 / .6); }
+.btn.ghost { background: rgb(248 250 251 / .08); color: var(--snow); border-color: rgb(248 250 251 / .45); }
+.btn.dark { background: var(--night); color: var(--snow); box-shadow: var(--lift); }
+.btn.line { background: #fff; color: var(--night); border-color: rgb(61 78 90 / .3); }
+
+.bar { position: fixed; z-index: 40; top: 0; left: 0; right: 0; padding-top: env(safe-area-inset-top, 0px); color: var(--snow); transition: background-color .4s ease; }
+.bar.solid { background: rgb(28 42 51 / .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.bar .wrap { display: flex; align-items: center; gap: 8px; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; min-width: 0; }
+.brand b { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; white-space: nowrap; }
+.tool { min-width: 48px; min-height: 48px; padding: 0 12px; border-radius: 999px; cursor: pointer; flex: none; border: 1px solid rgb(248 250 251 / .4); background: rgb(15 24 30 / .35); color: var(--snow); font: 600 .95rem var(--font-body); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: transform .4s var(--ease); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.tool:hover { transform: translateY(-1px); }
+.tool:active { transform: scale(.95); }
+.tool[aria-pressed="true"] { background: var(--snow); color: var(--night); }
+@media (max-width: 440px) { .brand b { display: none; } }
+
+/* ---------- HERO: the open book ---------- */
+.hero { position: relative; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; color: var(--snow); overflow: hidden;
+  background: radial-gradient(50% 42% at 22% 30%, rgb(224 122 63 / .26), transparent 70%),
+              radial-gradient(70% 50% at 50% 100%, rgb(61 78 90 / .7), transparent 75%),
+              linear-gradient(180deg, #0a1116 0%, #131f27 55%, #1C2A33 100%); }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"); }
+.hero-head { position: relative; z-index: 2; text-align: center; padding: calc(env(safe-area-inset-top, 0px) + 92px) 20px 0; display: grid; gap: 10px; justify-items: center; }
+.hero-head h1 { font-size: clamp(2.8rem, 10vw, 6rem); font-weight: 200; }
+.hero-head p { opacity: .82; max-width: 36ch; }
+.stage { position: relative; z-index: 1; min-height: 46svh; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: pan-y; }
+.stage .fallback { position: absolute; inset: 0; display: grid; place-items: center; }
+.verse-card { position: relative; z-index: 2; margin: 0 auto; width: min(760px, calc(100% - 40px)); display: grid; gap: 14px; justify-items: center; text-align: center; padding: 0 0 max(32px, env(safe-area-inset-bottom, 0px)); }
+.verse-card .when { font-size: .95rem; opacity: .75; }
+.verse-card blockquote { margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: clamp(1.35rem, 3.6vw, 2rem); line-height: 1.35; letter-spacing: -.01em; transition: opacity .5s ease, transform .7s var(--ease-out); }
+.verse-card blockquote.swap { opacity: 0; transform: translateY(8px); }
+.verse-card cite { font-style: normal; color: #f3b48c; font-weight: 600; }
+.verse-card .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 6px; }
+
+/* ---------- TOPICS ---------- */
+.topics { padding-block: var(--section); background: radial-gradient(60% 50% at 100% 0%, rgb(221 227 230 / .8), transparent 70%), var(--snow); }
+.topics .wrap { display: grid; gap: 28px; }
+.lead { color: var(--muted); max-width: 52ch; }
+/* ---------- The Bible as an app on the phone ---------- */
+.app { padding-block: 56px; background: linear-gradient(160deg, #1C2A33, #0f181e); color: var(--snow); }
+.app .wrap { display: grid; gap: 22px; align-items: center; }
+.app-card { display: grid; grid-template-columns: 88px 1fr; gap: 20px; align-items: center; }
+.app-card > div { display: contents; }
+.app-card p { grid-column: 1 / -1; }
+.app-card h2 { line-height: 1.1; }
+.app-card img { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 0 0 1px rgb(248 250 251 / .15), 0 18px 40px -12px rgb(0 0 0 / .8); animation: appbob 5s ease-in-out infinite; }
+@keyframes appbob { 50% { transform: translateY(-6px) rotate(-2deg); } }
+.app h2 { font-size: clamp(1.9rem, 6vw, 2.8rem); }
+.app p { color: rgb(248 250 251 / .8); max-width: 52ch; }
+.app ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; color: rgb(248 250 251 / .88); }
+.app .done-note { color: #f3b48c; font-weight: 600; }
+@media (min-width: 900px) { .app .wrap { grid-template-columns: 1fr 1fr; column-gap: 56px; } }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { min-height: 52px; padding: 0 22px; border-radius: 999px; border: 1.5px solid rgb(61 78 90 / .28); background: #fff; color: var(--night); font: 600 1rem var(--font-body); cursor: pointer; transition: transform .4s var(--ease), background-color .3s ease, color .3s ease; }
+.chip:hover { transform: translateY(-2px); border-color: var(--slate); }
+.chip:active { transform: scale(.96); }
+.chip[aria-pressed="true"] { background: var(--night); color: var(--snow); border-color: var(--night); }
+.vlist { display: grid; gap: 14px; }
+.vitem { display: grid; gap: 10px; padding: 24px; border-radius: 22px; background: #fff; box-shadow: var(--lift); border: 1px solid rgb(61 78 90 / .08); }
+.vitem p { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.45; }
+.vitem .foot { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.vitem cite { font-style: normal; font-weight: 600; color: var(--ember); margin-right: auto; }
+.linkbtn { min-height: 48px; display: inline-flex; align-items: center; padding: 0 4px; font-weight: 600; color: var(--night); background: none; border: 0; font-family: var(--font-body); font-size: 1rem; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: opacity .3s ease; }
+.linkbtn:hover { opacity: .7; }
+.linkbtn:active { opacity: .5; }
+@media (min-width: 820px) { .vlist { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- PLANS ---------- */
+.plans { padding-block: var(--section); background: var(--fog); }
+.plans .wrap { display: grid; gap: 28px; }
+.plan-grid { display: grid; gap: 16px; }
+.plan { position: relative; overflow: hidden; display: grid; gap: 12px; align-content: end; min-height: 15rem; padding: 28px; border-radius: 26px; color: var(--snow); text-align: left; border: 0; cursor: pointer; font: inherit; box-shadow: var(--float); transition: transform .5s var(--ease); }
+.plan:hover { transform: translateY(-4px); }
+.plan:active { transform: scale(.98); }
+.plan[aria-pressed="true"] { outline: 3px solid var(--ember); outline-offset: 4px; }
+.plan > * { position: relative; z-index: 1; }
+.plan.love { background: radial-gradient(70% 60% at 80% 10%, rgb(224 122 63 / .55), transparent 70%), linear-gradient(160deg, #3a2420, #1C2A33); }
+.plan.nativity { background: radial-gradient(40% 40% at 75% 20%, rgb(255 236 190 / .5), transparent 70%), linear-gradient(170deg, #1d3550, #0f181e); }
+.plan.lent { background: radial-gradient(60% 50% at 20% 10%, rgb(160 120 170 / .4), transparent 70%), linear-gradient(170deg, #3a3348, #1C2A33); }
+.plan.svyatky { background: radial-gradient(50% 50% at 80% 15%, rgb(255 214 140 / .45), transparent 70%), linear-gradient(165deg, #5a2a22, #1C2A33); }
+.plan.newyear { background: radial-gradient(60% 50% at 85% 10%, rgb(180 210 235 / .4), transparent 70%), linear-gradient(170deg, #22405a, #0f181e); }
+.plan.peter { background: radial-gradient(60% 50% at 20% 10%, rgb(120 170 140 / .35), transparent 70%), linear-gradient(170deg, #26403a, #1C2A33); }
+.plan.dormition { background: radial-gradient(60% 50% at 80% 10%, rgb(120 160 220 / .4), transparent 70%), linear-gradient(170deg, #233a63, #141c2e); }
+.plan.comfort { background: radial-gradient(60% 50% at 20% 15%, rgb(224 122 63 / .3), transparent 70%), linear-gradient(170deg, #3d4e5a, #1C2A33); }
+.plan .star { position: absolute; z-index: 0; right: -20px; top: -20px; width: 150px; opacity: .2; }
+.plan h3 { font-size: 1.9rem; }
+.plan .meta { opacity: .85; }
+.ring { --p: 0; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: .95rem;
+  background: conic-gradient(var(--ember) calc(var(--p) * 1%), rgb(248 250 251 / .18) 0); }
+.ring span { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: rgb(15 24 30 / .75); }
+.plan-body { display: grid; gap: 18px; padding: 26px; border-radius: 26px; background: #fff; box-shadow: var(--lift); }
+.plan-body h3 { font-size: 1.8rem; }
+.plan-body .today { padding: 18px 20px; border-radius: 18px; background: rgb(224 122 63 / .1); display: grid; gap: 8px; }
+.days { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.days li { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; min-height: 64px; border-top: 1px solid rgb(61 78 90 / .14); }
+.days li.now { background: linear-gradient(90deg, rgb(224 122 63 / .12), transparent); border-radius: 12px; }
+.days .n { font-family: var(--font-display); font-style: italic; color: var(--slate); text-align: center; }
+.days label { display: flex; align-items: center; gap: 12px; cursor: pointer; min-height: 56px; }
+.days input { width: 28px; height: 28px; accent-color: var(--ember); flex: none; cursor: pointer; }
+.days b { font-weight: 600; }
+.days small { display: block; color: var(--muted); font-size: .92rem; line-height: 1.3; }
+.days a { min-height: 48px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; background: var(--fog); text-decoration: none; font-weight: 600; transition: transform .4s var(--ease); }
+.days a:hover { transform: translateX(2px); }
+.days a:active { transform: scale(.96); }
+.days li.done b { text-decoration: line-through; text-decoration-color: var(--ember); opacity: .6; }
+@media (min-width: 640px) { .plan-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .plan-grid { grid-template-columns: repeat(4, 1fr); } }
+.plan.now-on { outline: 2px solid rgb(255 214 140 / .7); outline-offset: -2px; }
+.plan .tag { justify-self: start; padding: 4px 12px; border-radius: 999px; background: var(--ember); color: #1a0e06; font-weight: 600; font-size: .85rem; }
+
+/* ---------- BOOKS ---------- */
+.books { padding-block: var(--section); background: var(--snow); }
+.books .wrap { display: grid; gap: 24px; }
+details { border-radius: 22px; background: #fff; box-shadow: var(--lift); overflow: hidden; }
+summary { list-style: none; cursor: pointer; min-height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-display); font-size: 1.5rem; transition: background-color .3s ease; }
+summary::-webkit-details-marker { display: none; }
+summary:hover { background: rgb(221 227 230 / .4); }
+summary::after { content: "+"; font-family: var(--font-body); font-size: 1.6rem; transition: transform .4s var(--ease); }
+details[open] summary::after { transform: rotate(45deg); }
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; padding: 6px 20px 24px; }
+.book-grid a { min-height: 52px; display: flex; align-items: center; padding: 0 14px; border-radius: 14px; background: var(--fog); text-decoration: none; font-weight: 500; line-height: 1.2; transition: transform .4s var(--ease), background-color .3s ease; }
+.book-grid a:hover { transform: translateY(-2px); background: #d0d8dc; }
+.book-grid a:active { transform: scale(.97); }
+.note { color: var(--muted); font-size: .95rem; max-width: 70ch; }
+
+footer { background: linear-gradient(180deg, #1C2A33, #0a1116); color: var(--snow); padding-block: 56px calc(40px + env(safe-area-inset-bottom, 0px)); }
+footer .wrap { display: grid; gap: 16px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .app-card img { animation: none; }
+  .btn, .tool, .chip, .plan, .days a, .book-grid a, summary::after, .verse-card blockquote { transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="34" height="30" viewBox="0 0 34 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 28h26M8 28v-8h18v8M4 20l5-4h16l5 4M11 16v-4h12v4M14 12V9h6v3M13 9l4-5 4 5M17 4V1M15.5 2.2h3M10 12l1.5-2.2L13 12M21 12l1.5-2.2L24 12M15.5 28v-4h3v4"/></svg>
+      <b>Храм Успіння</b>
+    </a>
+    <button type="button" class="tool" id="size-btn" aria-pressed="false" aria-label="Більший шрифт">Aa</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Вірш дня">
+    <div class="hero-head">
+      <h1>Біблія</h1>
+      <p>Слово Боже на кожен день. Торкніться книги, щоб перегорнути сторінку.</p>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="book" aria-hidden="true"></canvas>
+    </div>
+    <div class="verse-card" aria-live="polite">
+      <p class="when" id="v-when">Вірш дня</p>
+      <blockquote id="v-text"></blockquote>
+      <cite id="v-ref"></cite>
+      <div class="row">
+        <button type="button" class="btn ember" id="next">Наступний вірш</button>
+        <a class="btn ghost" id="v-read" href="#" target="_blank" rel="noopener">Читати весь розділ</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="topics" id="topics">
+    <div class="wrap">
+      <h2>Вірші про…</h2>
+      <p class="lead">Оберіть, що зараз на серці. Торкніться «Показати в книзі», і сторінка перегорнеться до цього вірша.</p>
+      <div class="chips" id="chips" role="group" aria-label="Теми"></div>
+      <div class="vlist" id="vlist"></div>
+    </div>
+  </section>
+
+  <section class="app" id="app" aria-labelledby="app-h">
+    <div class="wrap">
+      <div class="app-card">
+        <img src="img/app/bible-192.png" alt="" width="88" height="88">
+        <div><h2 id="app-h">Біблія на вашому телефоні</h2><p>Встановіть цю сторінку як програму. На екрані з’явиться іконка «Біблія», і вірш дня та плани читання відкриватимуться одним дотиком.</p></div>
+      </div>
+      <div class="app-how" id="app-how">
+        <button type="button" class="btn ember" id="app-install" hidden>Встановити «Біблію»</button>
+        <ol id="app-steps">
+          <li><b>Android:</b> у Chrome торкніться ⋮ угорі праворуч, потім «Додати на головний екран» або «Установити застосунок».</li>
+          <li><b>iPhone:</b> у Safari торкніться «Поділитися» внизу, потім «На початковий екран».</li>
+        </ol>
+        <p class="done-note" id="app-done" hidden>Програму «Біблія» вже встановлено. Шукайте її іконку на екрані телефона.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="plans" id="plans">
+    <div class="wrap">
+      <h2>Плани читання</h2>
+      <p class="lead">Щодня один розділ. Позначайте прочитане галочкою, телефон запам’ятає, де ви зупинились.</p>
+      <div class="plan-grid" id="plan-grid"></div>
+      <div class="plan-body" id="plan-body" hidden></div>
+    </div>
+  </section>
+
+  <section class="books" id="books">
+    <div class="wrap">
+      <h2>Книги Біблії</h2>
+      <p class="lead">Торкніться книги, щоб відкрити її в застосунку Bible App (YouVersion). Переклад Івана Огієнка, а неканонічні книги в перекладі Рафаїла Турконяка.</p>
+      <details open><summary>Новий Завіт</summary><div class="book-grid" id="nt"></div></details>
+      <details><summary>Старий Завіт</summary><div class="book-grid" id="ot"></div></details>
+      <details><summary>Неканонічні книги Старого Завіту</summary>
+        <p class="note" style="padding:0 24px">Православна Біблія містить ще 11 книг Старого Завіту. У перекладі Огієнка їх немає, тому вони відкриваються в перекладі Рафаїла Турконяка.</p>
+        <div class="book-grid" id="dc"></div></details>
+      <p class="note">Вірші на цій сторінці подано в перекладі Івана Огієнка. Сучасні переклади захищені авторським правом, тому повний текст відкривається в безкоштовному застосунку Bible App (YouVersion).</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Храм Успіння <em>Пресвятої Богородиці</em></h2>
+    <p>Православна церква України · село Ганьківці</p>
+    <div class="links">
+      <a class="btn ghost" href="index.html">Головна</a>
+      <a class="btn ghost" href="calendar.html">Календар</a>
+      <a class="btn ghost" href="notes.html">Записки</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/orthodox.js"></script>
+<script src="js/site.js" defer></script>
+<script>
+/* ---------- Font size ---------- */
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const sizeBtn = document.getElementById("size-btn");
+function setBig(on) { document.documentElement.classList.toggle("big", on); sizeBtn.setAttribute("aria-pressed", on); store.set("church-big", on ? "1" : "0"); }
+sizeBtn.onclick = () => setBig(!document.documentElement.classList.contains("big"));
+setBig(store.get("church-big") === "1");
+const bar = document.getElementById("bar");
+addEventListener("scroll", () => bar.classList.toggle("solid", scrollY > innerHeight * .6), { passive: true });
+
+const O = window.Orthodox, esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const today = O.day0(new Date());
+
+/* ---------- Books of the Bible (USFM codes used by bible.com) ---------- */
+const NT = [["MAT","Від Матвія"],["MRK","Від Марка"],["LUK","Від Луки"],["JHN","Від Івана"],["ACT","Дії апостолів"],["ROM","До римлян"],["1CO","1 до коринтян"],["2CO","2 до коринтян"],["GAL","До галатів"],["EPH","До ефесян"],["PHP","До филип’ян"],["COL","До колоссян"],["1TH","1 до солунян"],["2TH","2 до солунян"],["1TI","1 до Тимофія"],["2TI","2 до Тимофія"],["TIT","До Тита"],["PHM","До Филимона"],["HEB","До євреїв"],["JAS","Якова"],["1PE","1 Петра"],["2PE","2 Петра"],["1JN","1 Івана"],["2JN","2 Івана"],["3JN","3 Івана"],["JUD","Юди"],["REV","Об’явлення"]];
+const OT = [["GEN","Буття"],["EXO","Вихід"],["LEV","Левит"],["NUM","Числа"],["DEU","Повторення Закону"],["JOS","Ісус Навин"],["JDG","Судді"],["RUT","Рут"],["1SA","1 Самуїлова"],["2SA","2 Самуїлова"],["1KI","1 Царів"],["2KI","2 Царів"],["1CH","1 Хронік"],["2CH","2 Хронік"],["EZR","Ездра"],["NEH","Неемія"],["EST","Естер"],["JOB","Йов"],["PSA","Псалми"],["PRO","Приповісті"],["ECC","Екклезіяст"],["SNG","Пісня над піснями"],["ISA","Ісая"],["JER","Єремія"],["LAM","Плач Єремії"],["EZK","Єзекіїль"],["DAN","Даниїл"],["HOS","Осія"],["JOL","Йоїл"],["AMO","Амос"],["OBA","Овдій"],["JON","Йона"],["MIC","Михей"],["NAM","Наум"],["HAB","Авакум"],["ZEP","Софонія"],["HAG","Огій"],["ZEC","Захарій"],["MAL","Малахії"]];
+/* The deuterocanonical books of the Orthodox Bible: Ohienko (UBIO) lacks them, Turkoniak (UTT, 1755) has them */
+const DC = [["TOB","Товита"],["JDT","Юдити"],["WIS","Премудрості Соломона"],["SIR","Премудрості Ісуса, сина Сираха"],["BAR","Варуха"],["LJE","Послання Єремії"],["1MA","1 Маккавейська"],["2MA","2 Маккавейська"],["3MA","3 Маккавейська"],["1ES","2 Ездри"],["2ES","3 Ездри"]];
+const BOOK = Object.fromEntries([...NT, ...OT]);
+const bookLinks = list => list.map(([c, n]) => `<a href="https://www.bible.com/uk/bible/186/${c}.1.UBIO" target="_blank" rel="noopener">${n}</a>`).join("");
+document.getElementById("nt").innerHTML = bookLinks(NT);
+document.getElementById("ot").innerHTML = bookLinks(OT);
+document.getElementById("dc").innerHTML = DC.map(([c, n]) => `<a href="https://www.bible.com/uk/bible/1755/${c}.1.UTT" target="_blank" rel="noopener">${n}</a>`).join("");
+const refName = r => { const [b, c] = r.split("."); return `${BOOK[b]} ${c}`; };
+
+/* ---------- Verses: today first, then the rest ---------- */
+const vod = O.verseOfDay(today);
+let order = [vod, ...O.VERSES.filter(v => v !== vod)], vi = 0;
+const vText = document.getElementById("v-text"), vRef = document.getElementById("v-ref"), vRead = document.getElementById("v-read"), vWhen = document.getElementById("v-when");
+function showVerse(v, label) {
+  vText.classList.add("swap");
+  setTimeout(() => {
+    vText.textContent = "«" + v.text + "»";
+    vRef.textContent = v.label;
+    vRead.href = O.chapterUrl(v.ref);
+    vWhen.textContent = label;
+    vText.classList.remove("swap");
+  }, book ? 450 : 0);
+}
+const dateLine = `Вірш дня, ${today.getDate()} ${O.MONTHS_OF[today.getMonth()]}`;
+vText.textContent = "«" + vod.text + "»"; vRef.textContent = vod.label; vRead.href = O.chapterUrl(vod.ref); vWhen.textContent = dateLine;
+
+/* ---------- Topics ---------- */
+const chips = document.getElementById("chips"), vlist = document.getElementById("vlist");
+let topic = (O.key(today) >= "11-15" || O.key(today) <= "01-07") ? "christmas" : "love";
+chips.innerHTML = Object.entries(O.TOPICS).map(([k, n]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k === topic}">${n}</button>`).join("");
+function renderTopic() {
+  chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.k === topic));
+  vlist.innerHTML = O.VERSES.filter(v => v.tags.includes(topic)).map(v => `<article class="vitem"><p>«${esc(v.text)}»</p><div class="foot"><cite>${esc(v.label)}</cite><button type="button" class="linkbtn" data-ref="${v.ref}">Показати в книзі</button><a class="linkbtn" href="${O.chapterUrl(v.ref)}" target="_blank" rel="noopener">Читати розділ</a></div></article>`).join("");
+}
+chips.onclick = e => { const b = e.target.closest(".chip"); if (b) { topic = b.dataset.k; renderTopic(); } };
+vlist.onclick = e => {
+  const b = e.target.closest("[data-ref]"); if (!b) return;
+  const v = O.VERSES.find(x => x.ref === b.dataset.ref);
+  document.querySelector(".hero").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  setTimeout(() => turnTo(v, "Вірш про " + O.TOPICS[topic].toLowerCase()), 500);
+};
+renderTopic();
+
+/* ---------- Reading plans ---------- */
+const LOVE = [["1CO.13","Гімн любові"],["1JN.4","Бог є любов"],["JHN.15","Перебувайте в любові Моїй"],["JHN.13","Нова заповідь"],["LUK.10","Милосердний самарянин"],["LUK.15","Блудний син"],["MAT.5","Любіть ворогів своїх"],["MAT.22","Найбільша заповідь"],["ROM.12","Любов нелицемірна"],["ROM.13","Любов — виконання Закону"],["ROM.8","Ніщо не відлучить нас від любові"],["EPH.3","Пізнати любов Христову"],["EPH.5","Ходіть у любові"],["COL.3","Любов — союз досконалості"],["1PE.4","Любов покриває гріхи"],["1JN.3","Любімо ділом і правдою"],["JHN.3","Так полюбив Бог світ"],["JHN.21","Чи любиш ти Мене?"],["RUT.1","Вірність Рут"],["HOS.11","Любов Бога до Свого народу"],["SNG.8","Сильна, як смерть, любов"],["GAL.5","Плід Духа"],["PHP.2","Мати ту саму любов"],["1TH.4","Любити один одного"],["HEB.13","Братолюбство"],["JAS.2","Царський закон"],["LUK.6","Будьте милосердні"],["MAT.25","Одному з найменших"],["JHN.17","Щоб любов була в них"],["1CO.16","Усе хай з любов’ю буде"]];
+const NATIVITY = [["GEN.3","Перша обітниця Спасителя"],["GEN.12","Обітниця Авраамові"],["GEN.22","Бог Сам усмотрить ягня"],["NUM.24","Зоря від Якова"],["RUT.4","Рід Давидів"],["1SA.16","Помазання Давида"],["2SA.7","Обітниця Давидові"],["ISA.7","Діва зачне"],["ISA.9","Дитя народилося нам"],["ISA.11","Пагін від кореня Єссеєвого"],["ISA.35","Пустиня зацвіте"],["ISA.40","Утішайте народ Мій"],["ISA.42","Мій Вибраний"],["ISA.49","Світло народам"],["ISA.52","Які гарні ноги благовісника"],["ISA.53","Він поніс наші болі"],["ISA.55","Прийдіть до води"],["ISA.60","Устань, світися"],["ISA.61","Дух Господній на Мені"],["JER.23","Праведна Парость"],["DAN.2","Камінь, що став горою"],["DAN.7","Син Людський"],["MIC.5","Віфлеєм"],["HAG.2","Слава останнього храму"],["ZEC.9","Цар твій іде"],["MAL.3","Посланець перед лицем"],["MAL.4","Сонце правди"],["LUK.3","Голос того, хто кличе"],["HEB.1","Син — сяйво слави"],["HEB.2","Він став подібним до братів"],["COL.1","Образ Бога невидимого"],["PHP.2","Він принизив Себе"],["GAL.4","Коли настало виповнення часу"],["1JN.1","Що ми чули і бачили"],["JHN.1","Слово сталося тілом"],["LUK.1","Благовіщення"],["MAT.1","Родовід і сон Йосипа"],["MAT.2","Мудреці зі сходу"],["REV.12","Жінка, зодягнена в сонце"],["LUK.2","Різдво в Віфлеємі"]];
+const LENT = [...Array.from({ length: 16 }, (_, i) => [`MRK.${i + 1}`, ""]), ...Array.from({ length: 24 }, (_, i) => [`LUK.${i + 1}`, ""]),
+  ["JHN.11","Лазарева субота"],["JHN.12","Вербна неділя"],["MAT.21","Великий понеділок"],["MAT.24","Великий вівторок"],["MAT.26","Велика середа"],["JHN.13","Великий четвер"],["JHN.19","Велика п’ятниця"],["MAT.28","Велика субота"]];
+
+const SVYATKY = [["LUK.2","Різдво Христове"],["MAT.2","Мудреці зі сходу"],["ACT.7","Первомученик Стефан"],["TIT.2","З’явилася благодать Божа"],["1JN.5","Хто має Сина, має життя"],["EPH.2","Він наш мир"],["ECC.3","Усьому свій час"],
+  ["COL.2","Обрізання Господнє"],["MRK.1","Початок Євангелія"],["ISA.12","З радістю черпатимете воду"],["MAT.3","Іоанн хрестить у Йордані"],["ISA.55","Прийдіть до води"],["LUK.3","Хрещення Господнє"]];
+const NEWYEAR = [["ECC.3","Усьому свій час"],["LAM.3","Милості Господні щоранку нові"],["ISA.43","Ось Я роблю нове"],["MAT.6","Не журіться про завтра"],["LUK.12","Не бійся, мала отаро"],["PHP.3","Забуваючи те, що позаду"],["PHP.4","Не журіться нічим"],
+  ["JAS.4","Якщо Господь захоче"],["ROM.12","Не пристосовуйтесь до віку цього"],["2CO.5","Нове створіння"],["PRO.3","Надійся на Господа всім серцем"],["JER.29","Думки про мир"],["MAT.7","Дім на камені"],["REV.21","Ось Я все нове творю"]];
+const PETER = Array.from({ length: 28 }, (_, i) => [`ACT.${i + 1}`, i === 0 ? "Вознесіння і молитва апостолів" : i === 1 ? "П’ятидесятниця" : i === 8 ? "Навернення Савла" : ""]);
+const DORMITION = [["JHN.19","«Ось мати твоя»"],["GEN.28","Драбина Якова"],["EXO.3","Неопалима купина"],["EZK.44","Зачинені ворота"],["PRO.9","Премудрість збудувала дім"],["MAT.17","Преображення Господнє"],["2PE.1","Свідки Його величі"],
+  ["LUK.1","Пісня Богородиці"],["LUK.2","Симеон і Анна"],["LUK.10","Марта і Марія"],["LUK.11","Блаженне лоно, що носило Тебе"],["JHN.2","Весілля в Кані"],["ACT.1","Молилися разом з Марією"],["PHP.2","Він принизив Себе"]];
+const COMFORT = [["MAT.11","Прийдіть до Мене, втомлені"],["JHN.14","Хай не тривожиться серце"],["ISA.41","Не бійся, Я з тобою"],["ISA.40","Наберуться нової сили"],["2CO.1","Бог усякої розради"],["2CO.4","Скарб у глиняних посудинах"],["ROM.8","Усе на добре тим, хто любить Бога"],
+  ["LAM.3","Милості Його не кінчаються"],["JHN.11","Я воскресіння і життя"],["1TH.4","Щоб ви не сумували"],["JAS.5","Молитва віри спасе хворого"],["1PE.5","Покладіть на Нього всю журбу"],["MAT.5","Блаженні, хто плаче"],["REV.21","Він витре кожну сльозу"]];
+
+/* Seasonal plans start on a fixed day of the church year; "free" plans start when the reader presses the button */
+function seasonStart(id) {
+  const fixed = { nativity: [10, 15], svyatky: [11, 25], newyear: [11, 18], dormition: [7, 1] }[id];
+  const p = PLANS.find(x => x.id === id);
+  if (fixed) {
+    const y = today.getFullYear();
+    // The latest start that is not in the future; if that plan is over, the next one
+    let s = new Date(y, fixed[0], fixed[1]);
+    if (s > today) s = new Date(y - 1, fixed[0], fixed[1]);
+    if (O.diffDays(today, s) >= p.days.length) s = new Date(s.getFullYear() + 1, fixed[0], fixed[1]);
+    return s;
+  }
+  const y = today.getFullYear();
+  if (id === "peter") { let s = O.addDays(O.pascha(y), 57); if (O.diffDays(today, s) >= p.days.length) s = O.addDays(O.pascha(y + 1), 57); return s; }
+  if (id === "lent") { let s = O.addDays(O.pascha(y), -48); if (today > O.addDays(s, 47)) s = O.addDays(O.pascha(y + 1), -48); return s; }
+  const saved = store.get(`plan-${id}-start`);
+  return saved ? new Date(saved + "T00:00") : null;
+}
+const PLANS = [
+  { id: "love", cls: "love", title: "Про любов", days: LOVE, free: true, sub: "30 днів, почати можна будь-коли" },
+  { id: "comfort", cls: "comfort", title: "Розрада в смутку", days: COMFORT, free: true, sub: "14 днів, для тих, кому важко або хто хворіє" },
+  { id: "nativity", cls: "nativity", title: "Різдвяний піст", days: NATIVITY, sub: "40 днів, з 15 листопада до Святвечора" },
+  { id: "newyear", cls: "newyear", title: "Новий рік з Богом", days: NEWYEAR, sub: "14 днів, з 18 до 31 грудня" },
+  { id: "svyatky", cls: "svyatky", title: "Святки", days: SVYATKY, sub: "13 днів, від Різдва до Водохреща" },
+  { id: "lent", cls: "lent", title: "Великий піст", days: LENT, sub: "48 днів: Євангелія від Марка і Луки, Страсний тиждень" },
+  { id: "peter", cls: "peter", title: "Петрів піст", days: PETER, sub: "Дії апостолів, 28 днів від початку посту" },
+  { id: "dormition", cls: "dormition", title: "Успенський піст", days: DORMITION, sub: "14 днів про Богородицю, з 1 до 14 серпня" },
+];
+const starSvg = `<svg class="star" viewBox="-50 -50 100 100" aria-hidden="true"><path fill="currentColor" d="M0-48 9-22 34-34 22-9 48 0 22 9 34 34 9 22 0 48-9 22-34 34-22 9-48 0-22-9-34-34-9-22Z"/></svg>`;
+const doneKey = p => `plan-${p.id}-${p.free ? "x" : O.iso(seasonStart(p.id))}`;
+const getDone = p => { try { return new Set(JSON.parse(store.get(doneKey(p)) || "[]")); } catch (e) { return new Set(); } };
+const setDone = (p, s) => store.set(doneKey(p), JSON.stringify([...s]));
+function dayIndex(p) { const s = seasonStart(p.id); if (!s) return -1; const n = O.diffDays(today, s); return n >= 0 && n < p.days.length ? n : -1; }
+let openPlan = null;
+function renderPlans() {
+  const rank = p => dayIndex(p) >= 0 ? -1e6 : p.free ? -1e5 : O.diffDays(seasonStart(p.id), today);
+  document.getElementById("plan-grid").innerHTML = [...PLANS].sort((a, b) => rank(a) - rank(b)).map(p => {
+    const done = getDone(p).size, pct = Math.round(done / p.days.length * 100), di = dayIndex(p), s = seasonStart(p.id);
+    let meta = p.sub;
+    if (di >= 0) meta = `Сьогодні день ${di + 1} із ${p.days.length}`;
+    else if (s && s > today) meta = `${p.sub}. Почнеться ${s.getDate()} ${O.MONTHS_OF[s.getMonth()]}`;
+    const tag = di >= 0 && !p.free ? `<span class="tag">Іде зараз</span>` : "";
+    return `<button type="button" class="plan ${p.cls}${tag ? " now-on" : ""}" data-id="${p.id}" aria-pressed="${openPlan === p.id}">${starSvg}<div class="ring" style="--p:${pct}"><span>${pct}%</span></div>${tag}<h3>${p.title}</h3><p class="meta">${meta}</p></button>`;
+  }).join("");
+}
+function renderPlanBody() {
+  const body = document.getElementById("plan-body"), p = PLANS.find(x => x.id === openPlan);
+  if (!p) { body.hidden = true; return; }
+  const done = getDone(p), di = dayIndex(p), s = seasonStart(p.id);
+  const startBtn = p.free ? `<button type="button" class="btn line" id="plan-start">${s ? "Почати заново з сьогодні" : "Почати з сьогодні"}</button>` : "";
+  const todayBox = di >= 0 ? `<div class="today"><b>Сьогодні: ${refName(p.days[di][0])}</b>${p.days[di][1] ? `<span>${p.days[di][1]}</span>` : ""}<a class="btn ember" style="justify-self:start" href="https://www.bible.com/uk/bible/186/${p.days[di][0]}.UBIO" target="_blank" rel="noopener">Читати сьогоднішній розділ</a></div>` : "";
+  body.innerHTML = `<h3>${p.title}</h3><p class="lead">${p.sub}. Прочитано ${done.size} із ${p.days.length}.</p>${startBtn}${todayBox}<ol class="days">` +
+    p.days.map(([ref, title], i) => {
+      const date = s ? O.addDays(s, i) : null;
+      return `<li class="${done.has(i) ? "done" : ""}${i === di ? " now" : ""}"><span class="n">${i + 1}</span><label><input type="checkbox" data-i="${i}" ${done.has(i) ? "checked" : ""}><span><b>${refName(ref)}</b><small>${title}${date ? (title ? " · " : "") + date.getDate() + " " + O.MONTHS_OF[date.getMonth()] : ""}</small></span></label><a href="https://www.bible.com/uk/bible/186/${ref}.UBIO" target="_blank" rel="noopener" aria-label="Читати ${refName(ref)}">Читати</a></li>`;
+    }).join("") + "</ol>";
+  body.hidden = false;
+}
+document.getElementById("plan-grid").onclick = e => {
+  const b = e.target.closest(".plan"); if (!b) return;
+  openPlan = openPlan === b.dataset.id ? null : b.dataset.id;
+  renderPlans(); renderPlanBody();
+  if (openPlan) document.getElementById("plan-body").scrollIntoView({ behavior: "smooth", block: "start" });
+};
+document.getElementById("plan-body").addEventListener("change", e => {
+  const p = PLANS.find(x => x.id === openPlan), s = getDone(p), i = +e.target.dataset.i;
+  e.target.checked ? s.add(i) : s.delete(i); setDone(p, s);
+  e.target.closest("li").classList.toggle("done", e.target.checked);
+  renderPlans(); renderPlanBody();
+});
+document.getElementById("plan-body").addEventListener("click", e => {
+  if (e.target.id !== "plan-start") return;
+  const p = PLANS.find(x => x.id === openPlan);
+  store.set(`plan-${p.id}-start`, O.iso(today)); setDone(p, new Set()); renderPlans(); renderPlanBody();
+});
+const seasonal = PLANS.find(p => !p.free && dayIndex(p) >= 0);
+if (seasonal) openPlan = seasonal.id;
+renderPlans(); renderPlanBody();
+
+/* ---------- Install as an app ---------- */
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+let installEvt = null;
+const appBtn = document.getElementById("app-install");
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+if (standalone) { document.getElementById("app-steps").hidden = true; document.getElementById("app-done").hidden = false; }
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; appBtn.hidden = false; });
+appBtn.onclick = async () => { if (!installEvt) return; installEvt.prompt(); const r = await installEvt.userChoice; installEvt = null; appBtn.hidden = true;
+  if (r.outcome === "accepted") { document.getElementById("app-steps").hidden = true; document.getElementById("app-done").hidden = false; } };
+addEventListener("appinstalled", () => { appBtn.hidden = true; document.getElementById("app-steps").hidden = true; document.getElementById("app-done").hidden = false; });
+
+/* ---------- Book hooks (filled by the 3D module) ---------- */
+let book = null;
+function nextVerse() { vi = (vi + 1) % order.length; turnTo(order[vi], vi === 0 ? dateLine : "Ще один вірш"); }
+function turnTo(v, label) { if (book) book.turn(v); showVerse(v, label); }
+document.getElementById("next").onclick = nextVerse;
+window.__bible = { setBook: b => { book = b; }, first: vod, next: nextVerse };
+</script>
+
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+<script type="module">
+/* ---------- The 3D book: an open Gospel by candlelight. Each turn curls the right page over to the left. ---------- */
+import * as THREE from "three";
+const canvas = document.getElementById("book"), stage = document.getElementById("stage");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { canvas.remove(); }
+if (renderer) start();
+
+async function start() {
+  try { await Promise.all([document.fonts.load('300 italic 60px "Literata"'), document.fonts.load('400 60px "Literata"'), document.fonts.load('600 40px "Commissioner"')]); } catch (e) {}
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, .1, 60);
+
+  /* Light: a warm candle on the left, cool winter moonlight from the window on the right */
+  scene.add(new THREE.HemisphereLight(0x9fb4c4, 0x1a1210, .55));
+  const candle = new THREE.PointLight(0xffb071, 26, 9, 1.6); candle.position.set(-1.6, 1.4, -.4); scene.add(candle);
+  const moon = new THREE.DirectionalLight(0xbcd2ff, 1.1); moon.position.set(2.5, 4, 2); scene.add(moon);
+  const fill = new THREE.DirectionalLight(0xffe6c8, .6); fill.position.set(0, 3, 3); scene.add(fill);
+
+  const W = 1, H = 1.38, SEG = 36;
+  const group = new THREE.Group(); scene.add(group);
+  group.rotation.x = -.06;
+
+  /* ---- Textures painted on canvas ---- */
+  const aniso = renderer.capabilities.getMaxAnisotropy();
+  function tex(draw, w = 1024, h = Math.round(1024 * H / W)) {
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    draw(c.getContext("2d"), w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; t.wrapS = THREE.RepeatWrapping; return t;
+  }
+  function paper(g, w, h, spineLeft) {
+    const base = g.createLinearGradient(0, 0, w, 0);
+    const s0 = spineLeft ? 0 : 1;
+    base.addColorStop(s0, "#d9cbb0"); base.addColorStop(spineLeft ? .12 : .88, "#f3ead6"); base.addColorStop(1 - s0, "#f7f0e0");
+    g.fillStyle = base; g.fillRect(0, 0, w, h);
+    const v = g.createRadialGradient(w / 2, h / 2, h * .2, w / 2, h / 2, h * .8);
+    v.addColorStop(0, "rgba(255,250,235,0)"); v.addColorStop(1, "rgba(150,110,60,.22)");
+    g.fillStyle = v; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2400; i++) { g.fillStyle = `rgba(120,90,50,${Math.random() * .05})`; g.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5); }
+    g.strokeStyle = "#b08a3e"; g.lineWidth = 3; g.strokeRect(70, 70, w - 140, h - 140);
+    g.lineWidth = 1.2; g.strokeRect(84, 84, w - 168, h - 168);
+  }
+  function wrapText(g, text, x, y, maxW, lh) {
+    const words = text.split(" "); let line = "", lines = [];
+    for (const wd of words) { const t = line ? line + " " + wd : wd; if (g.measureText(t).width > maxW && line) { lines.push(line); line = wd; } else line = t; }
+    lines.push(line); lines.forEach((l, i) => g.fillText(l, x, y + i * lh)); return lines.length;
+  }
+  function cross(g, x, y, s, col) {
+    g.save(); g.translate(x, y); g.strokeStyle = col; g.lineWidth = s * .09; g.lineCap = "round";
+    g.beginPath(); g.moveTo(0, -s); g.lineTo(0, s);
+    g.moveTo(-s * .32, -s * .72); g.lineTo(s * .32, -s * .72);
+    g.moveTo(-s * .55, -s * .38); g.lineTo(s * .55, -s * .38);
+    g.moveTo(-s * .38, s * .48); g.lineTo(s * .38, s * .28); g.stroke(); g.restore();
+  }
+  function leftPage(v) {
+    return tex((g, w, h) => {
+      paper(g, w, h, false);
+      g.textAlign = "center"; g.fillStyle = "#8a2b1f"; g.font = '600 30px "Commissioner", sans-serif';
+      g.fillText("СЛОВО БОЖЕ", w / 2, 190);
+      cross(g, w / 2, 280, 46, "#b08a3e");
+      g.fillStyle = "#2a1d12";
+      const len = v.text.length, size = len > 130 ? 50 : len > 90 ? 56 : 62;
+      g.fillStyle = "#1e130a"; g.font = `italic 420 ${size}px "Literata", Georgia, serif`;
+      const n = wrapText(g, "«" + v.text + "»", w / 2, 420, w - 230, size * 1.38);
+      g.fillStyle = "#8a2b1f"; g.font = '600 40px "Commissioner", sans-serif';
+      g.fillText(v.label, w / 2, 420 + n * size * 1.38 + 50);
+    });
+  }
+  function rightPage(v) {
+    return tex((g, w, h) => {
+      paper(g, w, h, true);
+      // an ornamental eight-pointed Bethlehem star, faint lines of text around it
+      g.save(); g.translate(w / 2, h * .36); g.fillStyle = "rgba(176,138,62,.85)";
+      g.beginPath();
+      for (let i = 0; i < 16; i++) { const r = i % 2 ? 46 : 120, a = i / 16 * Math.PI * 2 - Math.PI / 2; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+      g.closePath(); g.fill(); g.fillStyle = "#f6eedd"; g.beginPath(); g.arc(0, 0, 22, 0, 7); g.fill(); g.restore();
+      g.fillStyle = "rgba(60,40,20,.16)";
+      for (let i = 0; i < 9; i++) { const y = h * .58 + i * 50; const ww = (w - 260) * (i === 8 ? .5 : .92 + Math.random() * .08); g.fillRect(130, y, ww, 10); }
+      g.textAlign = "center"; g.fillStyle = "#2a1d12"; g.font = 'italic 300 38px "Literata", Georgia, serif';
+      g.fillText("Переклад Івана Огієнка", w / 2, h * .52);
+      g.fillStyle = "#8a2b1f"; g.font = '600 26px "Commissioner", sans-serif'; g.fillText("ХРАМ УСПІННЯ · ГАНЬКІВЦІ", w / 2, h - 130);
+    });
+  }
+  const textPage = () => tex((g, w, h) => {
+    paper(g, w, h, true); g.fillStyle = "rgba(60,40,20,.2)";
+    for (let i = 0; i < 22; i++) { const y = 170 + i * 52; g.fillRect(130, y, (w - 260) * (i % 7 === 6 ? .45 : .95), 10); }
+  });
+
+  /* ---- Page geometry: a strip bent around the spine (x = 0) ---- */
+  function pageGeometry() {
+    const g = new THREE.BufferGeometry(), n = (SEG + 1) * 2;
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+    const uv = new Float32Array(n * 2), idx = [];
+    for (let i = 0; i <= SEG; i++) { uv.set([i / SEG, 1, i / SEG, 0], i * 4); }
+    for (let i = 0; i < SEG; i++) { const a = i * 2, b = a + 1, c = a + 2, d = a + 3; idx.push(a, b, c, b, d, c); }
+    g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.setIndex(idx); return g;
+  }
+  const lift = u => .42 * Math.pow(1 - u, 3);              // pages rise toward the spine of an open book
+  function bend(geo, theta, curl, y0) {
+    const p = geo.attributes.position.array; let x = 0, y = y0; const du = W / SEG;
+    for (let i = 0; i <= SEG; i++) {
+      const u = i / SEG;
+      p.set([x, y, -H / 2, x, y, H / 2], i * 6);
+      const phi = theta + lift(u) * Math.cos(theta) - curl * Math.sin(theta) * u * u * 1.4;
+      x += Math.cos(phi) * du; y += Math.sin(phi) * du;
+    }
+    geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); geo.computeBoundingSphere();
+  }
+  const paperMat = map => new THREE.MeshStandardMaterial({ map, roughness: .92, metalness: 0, side: THREE.FrontSide });
+  function page(front, back) {
+    const geo = pageGeometry(), m = new THREE.Group();
+    const a = new THREE.Mesh(geo, paperMat(front));
+    const bm = paperMat(back); bm.side = THREE.BackSide; back.repeat.x = -1; back.offset.x = 1;
+    const b = new THREE.Mesh(geo, bm); m.add(a, b); m.userData = { geo, a, b }; return m;
+  }
+  const setBack = (pg, t) => { t.repeat.x = -1; t.offset.x = 1; pg.userData.b.material.map = t; pg.userData.b.material.needsUpdate = true; };
+  const setFront = (pg, t) => { pg.userData.a.material.map = t; pg.userData.a.material.needsUpdate = true; };
+
+  /* Left and right resting pages, and a few loose pages under them for thickness */
+  const filler = textPage();
+  let cur = window.__bible.first;
+  const right = page(rightPage(cur), filler); bend(right.userData.geo, 0, 0, .1); group.add(right);
+  const left = page(filler, leftPage(cur)); bend(left.userData.geo, Math.PI, 0, .1); group.add(left);
+  for (let k = 1; k <= 5; k++) {
+    const r = page(filler, filler); bend(r.userData.geo, 0, 0, .1 - k * .012); group.add(r);
+    const l = page(filler, filler); bend(l.userData.geo, Math.PI, 0, .1 - k * .012); group.add(l);
+  }
+  const flip = page(filler, filler); flip.visible = false; group.add(flip);
+
+  /* Covers: dark leather with a gilt border, the block of page edges between */
+  const leather = tex((g, w, h) => {
+    g.fillStyle = "#3b1614"; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(0,0,0,${Math.random() * .18})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+    g.strokeStyle = "#c29a48"; g.lineWidth = 10; g.strokeRect(40, 40, w - 80, h - 80);
+  }, 512, 700);
+  const coverMat = new THREE.MeshStandardMaterial({ map: leather, roughness: .6, metalness: .15 });
+  const coverGeo = new THREE.BoxGeometry(W + .07, .05, H + .1);
+  const cL = new THREE.Mesh(coverGeo, coverMat); cL.position.set(-(W + .07) / 2 + .02, -.02, 0); cL.rotation.z = -.035;
+  const cR = new THREE.Mesh(coverGeo, coverMat); cR.position.set((W + .07) / 2 - .02, -.02, 0); cR.rotation.z = .035;
+  const edges = tex((g, w, h) => { g.fillStyle = "#e8dcc2"; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 3) { g.fillStyle = `rgba(120,90,50,${.08 + Math.random() * .12})`; g.fillRect(0, y, w, 1); } }, 64, 256);
+  const blockMat = new THREE.MeshStandardMaterial({ map: edges, roughness: .95 });
+  const bL = new THREE.Mesh(new THREE.BoxGeometry(W - .02, .06, H - .01), blockMat); bL.position.set(-W / 2 - .01, .03, 0);
+  const bR = bL.clone(); bR.position.x = W / 2 + .01;
+  group.add(cL, cR, bL, bR);
+
+  /* A red ribbon bookmark hanging from the spine */
+  const ribbon = new THREE.Mesh(new THREE.PlaneGeometry(.035, .5, 1, 8), new THREE.MeshStandardMaterial({ color: 0x9b1f1a, roughness: .5, side: THREE.DoubleSide }));
+  ribbon.rotation.x = -Math.PI / 2 + .25; ribbon.position.set(.04, .12, H / 2 + .2); group.add(ribbon);
+
+  /* Gold dust drifting in the candlelight */
+  const N = 160, dust = new Float32Array(N * 3), seeds = new Float32Array(N);
+  for (let i = 0; i < N; i++) { dust.set([(Math.random() - .5) * 4, Math.random() * 2.4, (Math.random() - .5) * 3], i * 3); seeds[i] = Math.random() * 10; }
+  const dg = new THREE.BufferGeometry(); dg.setAttribute("position", new THREE.BufferAttribute(dust, 3));
+  const dotTex = tex((g, w) => { const r = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); r.addColorStop(0, "rgba(255,226,170,1)"); r.addColorStop(1, "rgba(255,200,120,0)"); g.fillStyle = r; g.fillRect(0, 0, w, w); }, 64, 64);
+  const motes = new THREE.Points(dg, new THREE.PointsMaterial({ size: .045, map: dotTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .8 }));
+  scene.add(motes);
+
+  /* Soft shadow under the book */
+  const sh = tex((g, w) => { const r = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); r.addColorStop(0, "rgba(0,0,0,.55)"); r.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = r; g.fillRect(0, 0, w, w); }, 128, 128);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.4), new THREE.MeshBasicMaterial({ map: sh, transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -.06; group.add(shadow);
+
+  /* ---- Camera framing for any screen ---- */
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    const fit = Math.max(1, 1.4 / camera.aspect);
+    camera.position.set(0, 2.55 * fit, 1.75 * fit); camera.lookAt(0, -.05, .08); camera.updateProjectionMatrix();
+  }
+  addEventListener("resize", resize); resize();
+
+  /* ---- Turning a page ---- */
+  let turning = null;
+  function turn(v) {
+    if (turning) { finish(); }
+    const nextR = rightPage(v), nextL = leftPage(v);
+    setFront(flip, right.userData.a.material.map); setBack(flip, nextL);
+    setFront(right, nextR);
+    if (reduce) { setBack(left, nextL); return; }
+    flip.visible = true; turning = { t0: performance.now(), nextL };
+  }
+  function finish() { setBack(left, turning.nextL); flip.visible = false; turning = null; }
+  window.__bible.setBook({ turn });
+
+  /* Tap the book to turn; swipe left also turns */
+  let sx = null;
+  canvas.addEventListener("pointerdown", e => { sx = e.clientX; });
+  canvas.addEventListener("pointerup", e => { if (sx !== null && Math.abs(e.clientX - sx) < 12 || e.clientX - sx < -40) window.__bible.next(); sx = null; });
+
+  /* Auto-turn every 12 s while the book is on screen and nobody is touching it */
+  let visible = true, lastTouch = performance.now();
+  ["pointerdown", "keydown", "wheel"].forEach(ev => addEventListener(ev, () => { lastTouch = performance.now(); }, { passive: true }));
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
+
+  const clock = new THREE.Clock(); let autoT = 0;
+  renderer.setAnimationLoop(() => {
+    if (!visible || document.hidden) return;
+    const t = clock.getElapsedTime();
+    candle.intensity = 24 + Math.sin(t * 7.3) * 1.6 + Math.sin(t * 13.1) * 1.1;
+    if (!reduce) {
+      group.rotation.y = Math.sin(t * .25) * .06; group.position.y = Math.sin(t * .6) * .015;
+      ribbon.rotation.z = Math.sin(t * .9) * .05;
+      const p = dg.attributes.position.array;
+      for (let i = 0; i < N; i++) { p[i * 3 + 1] += .0018 + Math.sin(t + seeds[i]) * .0008; p[i * 3] += Math.sin(t * .3 + seeds[i]) * .0009; if (p[i * 3 + 1] > 2.4) p[i * 3 + 1] = 0; }
+      dg.attributes.position.needsUpdate = true;
+      autoT += 1 / 60;
+      if (autoT > 12 && performance.now() - lastTouch > 12000 && !turning) { autoT = 0; window.__bible.next(); }
+    }
+    if (turning) {
+      const k = Math.min(1, (performance.now() - turning.t0) / 1300), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      bend(flip.userData.geo, e * Math.PI, .9, .102 + Math.sin(e * Math.PI) * .02);
+      if (k >= 1) finish();
+    }
+    renderer.render(scene, camera);
+  });
+}
+</script>
+</body>
+</html>

@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..600;1,7..72,200..500&family=Commissioner:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="img/church/church-front.webp" imagesrcset="img/church/church-front-640.webp 640w, img/church/church-front.webp 1280w" imagesizes="100vw" fetchpriority="high">
 <style>
 /* Concept: a matte painting of the Carpathian foothills at dusk. Scrolling sinks the view toward the village,
    night falls, fog parts and the church appears on the nearest hill as its windows light.
@@ -83,54 +84,43 @@ a.tool { display: inline-flex; align-items: center; text-decoration: none; }
 .bar.solid { background: rgb(28 42 51 / .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgb(248 250 251 / .08), 0 10px 30px -12px rgb(15 24 30 / .5); }
 .bar.solid .tool { background: rgb(248 250 251 / .08); }
 
-/* ---------- HERO ---------- */
-.hero { position: relative; height: 420vh; background: var(--deep); }
-.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.layer { position: absolute; inset: 0; will-change: transform; }
-.layer > .settle { position: absolute; inset: 0; animation: settle 1.8s var(--ease-out) both; }
-.layer canvas, .layer svg { position: absolute; left: 0; width: 100%; height: 100%; top: 0; }
-.painting img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
-.painting .settle::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(15 24 30 / .55) 0%, rgb(15 24 30 / .15) 32%, transparent 55%, rgb(15 24 30 / .3) 100%); }
-canvas[data-tall] { height: 170%; }
-#near, #spruce { transform: translate3d(0, 100vh, 0); }
-@keyframes settle { from { opacity: 0; transform: translateY(6vh); } }
-.sky { background:
-  radial-gradient(70% 35% at 30% 78%, rgb(246 196 170 / .55), transparent 70%),
-  radial-gradient(120% 60% at 50% 100%, rgb(232 169 140 / .45), transparent 70%),
-  linear-gradient(180deg, #1C2A33 0%, #2f3f4b 28%, #6d6f80 52%, #b98f8f 68%, #e9b49a 80%, #f2c9ad 100%); }
-.night { background: linear-gradient(180deg, #0a1116 0%, #111d25 55%, #1C2A33 100%); opacity: 0; }
-.stars { opacity: 0; }
-.headline { position: absolute; z-index: 3; left: 0; right: 0; top: 11vh; text-align: center; color: var(--snow); padding: 0 20px; }
-.headline .label { opacity: .8; display: block; margin-bottom: 14px; }
-.headline h1 { font-size: clamp(2.6rem, min(10.5vw, 11vh), 7.4rem); font-weight: 200; }
-.headline h1 span { display: block; overflow: hidden; padding-bottom: .08em; }
-.headline h1 span > i { display: block; font-style: inherit; animation: wipe 1.4s var(--ease-out) both; }
-.headline h1 span:nth-child(2) > i { animation-delay: .15s; }
-.headline h1 span:nth-child(3) > i { animation-delay: .3s; }
+/* ---------- HERO: our own church on a winter evening ---------- */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; color: var(--snow); overflow: hidden; background: var(--deep); isolation: isolate; }
+.hero-media { position: absolute; inset: 0; z-index: -3; background: #2a3a4a url("data:image/webp;base64,UklGRr4BAABXRUJQVlA4ILIBAAAwCQCdASowABYAPrVKoUynI6MiKrgKAOAWiWwAqS1BfgHM7RTY3El55LTQN6DNoyqJ29n0g0Zu2MyxV0ouO+d5N5JWMxinKJ/47P0S1RK40jfAAP6xhOzbR+OfrmEgN+5a/hJXbPS3W2KpS4wNNYD94vADEesmZgImcP2Av6rmX58Dte1W3gNtqgt0iLQ5a2V0pFzBCJVwF3vURSXGmZiOkxO5sli7RRswx/jD7IZFNTNPDDxqSqTxlsQ2xIeQiIeUQPKHHJdJWM+YTgbwOuySAUaKCFlupNxw1+piMqewSW22uyOrAdspNG9l04gW7V40U8jF7E9qqRTizBfbbobeZ47aEbZmiftVzkA9sKs6DYPWWqrixjIsfZQ9Bmhkqef+a32uoq7ammP03h/ovc4ArSVuwWOTg5CycMysbnWKGED4O15lWX0rGW7T4m/Wx1vtvz8KjU3EyClK+Gere8k81+J8hzZh2cCaMzyPqF21QWs2BdNa50gOqjT93pY17iKByqnMgy7cbwYskRo7w/efDjc8DbrRiplVd3AV/9pxliIhbOFa4eEzSgkZJWA8tsAAAA==") 44% 50% / cover no-repeat; }
+.hero-media img { opacity: 0; transition: opacity .8s ease; }
+.hero.ready .hero-media img { opacity: 1; }
+.hero:not(.ready) .halo, .hero:not(.ready) .glow { opacity: 0; }
+.hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 44% 50%; transform-origin: 44% 25%; animation: kenburns 24s var(--ease-out) both; }
+@keyframes kenburns { from { transform: scale(1.18); } to { transform: scale(1.03); } }
+.hero-media::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, #16294a 0%, #39557c 40%, #7d8fa3 100%); mix-blend-mode: multiply; opacity: .55; }
+.hero-media::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgb(10 17 22 / .6) 0%, rgb(10 17 22 / .08) 32%, rgb(10 17 22 / .05) 52%, rgb(10 17 22 / .88) 100%); }
+.halo, .glow { position: absolute; z-index: -2; left: 44%; top: 17%; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; }
+.halo { width: 80vmin; height: 80vmin; margin: -40vmin 0 0 -40vmin; background: repeating-conic-gradient(rgb(255 222 150 / .2) 0 3deg, transparent 3deg 12deg);
+  -webkit-mask: radial-gradient(closest-side, #000 10%, transparent 100%); mask: radial-gradient(closest-side, #000 10%, transparent 100%); animation: spin 120s linear infinite; }
+.glow { width: 34vmin; height: 34vmin; margin: -17vmin 0 0 -17vmin; background: radial-gradient(closest-side, rgb(255 228 165 / .6), transparent); animation: breathe 6s ease-in-out infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes breathe { 50% { transform: scale(1.3); opacity: .55; } }
+.hero-top { padding: calc(env(safe-area-inset-top, 0px) + 92px) 20px 0; display: grid; gap: 14px; justify-items: center; align-content: start; text-align: center; }
+.eyebrow { font-size: .98rem; font-weight: 500; opacity: .92; text-shadow: 0 1px 12px rgb(10 17 22 / .6); animation: rise 1s .2s var(--ease-out) both; }
+.hero h1 { font-size: clamp(2.7rem, min(11vw, 10vh), 6.8rem); font-weight: 300; text-shadow: 0 2px 30px rgb(10 17 22 / .45); }
+.hero h1 span { display: block; overflow: hidden; padding-bottom: .1em; }
+.hero h1 span > i { display: block; font-style: inherit; animation: wipe 1.4s .35s var(--ease-out) both; }
+.hero h1 span:nth-child(2) > i { animation-delay: .55s; }
 @keyframes wipe { from { transform: translateY(105%); } }
-.fog { pointer-events: none; }
-.fog i { position: absolute; width: 140%; height: 40%; left: -20%; border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(221 227 230 / .35), rgb(221 227 230 / 0)); animation: drift 36s ease-in-out infinite alternate; }
-.fog i:nth-child(2) { top: 58%; animation-duration: 48s; animation-direction: alternate-reverse; opacity: .7; }
-.fog i:nth-child(1) { top: 46%; }
-@keyframes drift { to { transform: translateX(12%); } }
-.curtain { position: absolute; top: 50%; bottom: -12%; width: 80%; pointer-events: none; opacity: 0;
-  background: radial-gradient(closest-side, rgb(221 227 230 / .7), rgb(221 227 230 / .4) 55%, rgb(221 227 230 / 0)); }
-.curtain.l { left: -20%; }
-.curtain.r { right: -20%; }
-.hint { position: absolute; z-index: 30; left: 0; right: 0; bottom: max(28px, env(safe-area-inset-bottom, 0px)); display: grid; justify-items: center; gap: 12px; color: var(--snow); }
-.hint p { font-size: .95rem; opacity: .9; text-shadow: 0 1px 10px rgb(15 24 30 / .6); }
-.hint .line { width: 1px; height: 44px; background: linear-gradient(var(--snow), transparent); animation: hintline 2.4s ease-in-out infinite; transform-origin: top; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.hero-bottom { padding: 0 20px max(30px, calc(env(safe-area-inset-bottom, 0px) + 20px)); display: grid; gap: 16px; justify-items: center; text-align: center; }
+.next { display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px 10px 12px; border-radius: 999px; text-decoration: none; background: rgb(248 250 251 / .12); border: 1px solid rgb(248 250 251 / .28);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); animation: rise 1s 1s var(--ease-out) both; transition: transform .5s var(--ease); }
+.next:hover { transform: translateY(-2px); }
+.next:active { transform: scale(.98); }
+.next .bell { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--ember); color: #1a0e06; flex: none; }
+.next .bell svg { transform-origin: 50% 12%; animation: swing 4s ease-in-out infinite; }
+.next span { display: grid; text-align: left; line-height: 1.3; }
+.next small { opacity: .8; font-size: .85rem; }
+@keyframes swing { 0%, 55%, 100% { transform: rotate(0); } 8% { transform: rotate(16deg); } 18% { transform: rotate(-13deg); } 28% { transform: rotate(9deg); } 38% { transform: rotate(-5deg); } 47% { transform: rotate(2deg); } }
+.hero .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; animation: rise 1s 1.2s var(--ease-out) both; }
+.cue { width: 1px; height: 40px; background: linear-gradient(var(--snow), transparent); animation: hintline 2.4s ease-in-out infinite; transform-origin: top; }
 @keyframes hintline { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
-.welcome { position: absolute; z-index: 30; left: 0; right: 0; bottom: max(40px, calc(env(safe-area-inset-bottom, 0px) + 24px)); display: grid; justify-items: center; gap: 18px; text-align: center; color: var(--snow); opacity: 0; transform: translateY(20px); pointer-events: none; padding: 0 20px; }
-.welcome.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity .8s ease, transform 1s var(--ease-out); }
-.welcome p { font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: clamp(1.5rem, 5vw, 2.4rem); line-height: 1.2; }
-.welcome .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-.skip { position: absolute; z-index: 31; right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(24px, env(safe-area-inset-bottom, 0px)); }
-.skip .btn { min-height: 48px; padding: 0 18px; font-size: .92rem; }
-@media (max-height: 560px) { .welcome p { display: none; } .welcome { bottom: 12px; } }
-#church .win { opacity: 0; transition: opacity 1.2s ease; }
-#church .win.lit { opacity: 1; }
 
 /* ---------- STORY ---------- */
 .story { padding-block: var(--section); background:
@@ -145,43 +135,79 @@ canvas[data-tall] { height: 170%; }
 .facts dt { color: var(--muted); font-size: .9rem; }
 .facts dd { margin: 0; font-weight: 500; }
 
-/* ---------- SERVICES + WINDOW ---------- */
-.services { padding-block: var(--section); background: var(--fog); }
+/* ---------- SERVICES ---------- */
+.services { position: relative; overflow: hidden; padding-block: var(--section); background: radial-gradient(50% 60% at 100% 0%, rgb(224 122 63 / .12), transparent 70%), var(--fog); }
 .services .wrap { display: grid; gap: var(--gap); }
-.svc-head { display: grid; gap: 14px; max-width: 40ch; }
+.svc-head { display: grid; gap: 14px; max-width: 46ch; }
 .svc-head p { color: var(--muted); }
-.svc-list { list-style: none; margin: 0; padding: 0; counter-reset: svc; }
-.svc-list button {
-  width: 100%; display: grid; grid-template-columns: 3rem 1fr auto; gap: 14px; align-items: baseline; text-align: left;
-  padding: 18px 4px; min-height: 72px; background: none; border: 0; border-top: 1px solid rgb(61 78 90 / .25);
-  font: inherit; color: var(--ink); cursor: pointer; transition: transform .5s var(--ease), opacity .3s ease; opacity: .62;
-}
-.svc-list li:last-child button { border-bottom: 1px solid rgb(61 78 90 / .25); }
-.svc-list button:hover { opacity: .9; transform: translateX(4px); }
-.svc-list button:active { transform: translateX(2px) scale(.99); }
-.svc-list button[aria-pressed="true"] { opacity: 1; }
-.svc-list .n { font-family: var(--font-display); font-style: italic; color: var(--slate); font-size: 1.1rem; }
-.svc-list button[aria-pressed="true"] .n { color: var(--ember); }
-.svc-list b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.45rem; letter-spacing: -.02em; line-height: 1.2; }
+.svc-head .bigbell { width: 64px; height: 64px; color: #b8913f; transform-origin: 50% 8%; animation: swing 5s ease-in-out infinite; }
+.svc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.svc-list li { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 20px 22px; border-radius: 22px; background: #fff; box-shadow: var(--lift); transition: transform .5s var(--ease); }
+.svc-list li:hover { transform: translateX(4px); }
+.svc-list b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; letter-spacing: -.02em; line-height: 1.2; }
 .svc-list small { display: block; color: var(--muted); font-size: .95rem; margin-top: 2px; }
-.svc-list .t { font-family: var(--font-display); font-size: 1.5rem; font-weight: 300; font-variant-numeric: tabular-nums; }
-.window { position: relative; aspect-ratio: 3 / 4; max-width: 460px; width: 100%; justify-self: center; border-radius: 999px 999px 18px 18px; overflow: hidden;
-  box-shadow: 0 0 0 10px #f1ece4, 0 0 0 12px rgb(61 78 90 / .25), var(--float); background: var(--night); }
-.window .scene { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
-.window .scene.on { opacity: 1; }
-.window svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.mullion { position: absolute; inset: 0; pointer-events: none; }
-.mullion::before, .mullion::after { content: ""; position: absolute; background: #f1ece4; box-shadow: 0 0 0 1px rgb(61 78 90 / .2); }
-.mullion::before { left: 50%; top: 0; bottom: 0; width: 8px; transform: translateX(-50%); }
-.mullion::after { top: 46%; left: 0; right: 0; height: 8px; }
-@media (max-width: 959px) { .win-col { order: -1; grid-row: 2; } .svc-head { grid-row: 1; } .window { max-width: 240px; } }
-.week { display: grid; gap: 10px; padding: 22px; border-radius: 20px; background: rgb(248 250 251 / .7); }
+.svc-list .t { font-family: var(--font-display); font-size: 2rem; font-weight: 300; font-variant-numeric: tabular-nums; color: var(--night); }
+.svc-list li.notes-row { background: var(--night); color: var(--snow); }
+.svc-list li.notes-row small { color: rgb(248 250 251 / .75); }
+.svc-list li.notes-row .t { color: #f3b48c; }
+.svc-list li.notes-row a { color: inherit; }
+.week { display: grid; gap: 10px; padding: 24px; border-radius: 22px; background: #fff; box-shadow: var(--lift); border-top: 4px solid var(--ember); }
 .week h3 { font-size: 1.5rem; }
 .week ul { list-style: none; margin: 0; padding: 0; display: grid; }
 .week li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 12px; padding-block: 10px; border-top: 1px solid rgb(61 78 90 / .2); }
 .week li b { font-weight: 600; }
 .week li span { color: var(--muted); font-size: .95rem; }
-.window-cap { text-align: center; color: var(--muted); font-size: .95rem; margin-top: 18px; }
+@media (min-width: 960px) { .services .wrap { grid-template-columns: 1.1fr 1fr; column-gap: 56px; align-items: start; } .svc-head { grid-column: 1 / -1; } }
+
+/* ---------- CANDLE STAND ---------- */
+.kanun { position: relative; overflow: hidden; padding-block: var(--section); color: var(--snow);
+  background: radial-gradient(45% 55% at 50% 70%, rgb(224 122 63 / .3), transparent 70%), radial-gradient(70% 50% at 50% 0%, rgb(61 78 90 / .5), transparent 70%), #0d0a08; }
+.kanun .wrap { display: grid; gap: 28px; justify-items: center; text-align: center; }
+.kanun h2 { font-size: clamp(2.2rem, 7vw, 4.2rem); }
+.kanun p { color: rgb(248 250 251 / .82); max-width: 44ch; }
+/* A brass candle stand (kanun) seen slightly from above: a sand-filled tray on a turned stem.
+   Thin beeswax candles stand in two rows; each lit one gets a teardrop flame and a warm halo. */
+.stand { --lit: 0; position: relative; isolation: isolate; width: min(400px, 100%); height: 340px; }
+.stand .light { position: absolute; z-index: -3; left: 50%; top: 70px; width: 140%; height: 260px; margin-left: -70%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 170 80 / .45), rgb(224 122 63 / .12) 55%, transparent); opacity: var(--lit); transition: opacity 1.2s ease; }
+.stand .rim { position: absolute; left: 0; right: 0; top: 176px; height: 74px; border-radius: 50%;
+  background: linear-gradient(180deg, #f3d98f, #c29a45 45%, #8a6526); box-shadow: 0 30px 40px -20px rgb(0 0 0 / .85); }
+.stand .side { position: absolute; left: 0; right: 0; top: 213px; height: 54px; border-radius: 0 0 50% 50% / 0 0 37px 37px; z-index: -1;
+  background: linear-gradient(90deg, #5c431a, #b88d3c 22%, #f0cf7f 45%, #b88d3c 70%, #5c431a); }
+.stand .sand { position: absolute; left: 4%; right: 4%; top: 182px; height: 58px; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 35%, #9a7b4c, #6e5534 60%, #4a3820); box-shadow: inset 0 6px 12px rgb(0 0 0 / .45); }
+.stand .stem { position: absolute; left: 50%; top: 262px; width: 26px; height: 58px; margin-left: -13px; z-index: -2;
+  background: linear-gradient(90deg, #5c431a, #e2bd68 45%, #5c431a); border-radius: 4px; }
+.stand .stem::before { content: ""; position: absolute; left: -9px; right: -9px; top: 18px; height: 14px; border-radius: 50%; background: linear-gradient(90deg, #5c431a, #f0cf7f 45%, #5c431a); }
+.stand .base { position: absolute; left: 50%; top: 312px; width: 160px; height: 26px; margin-left: -80px; z-index: -2; border-radius: 50%;
+  background: linear-gradient(90deg, #4d3814, #d6ae58 45%, #4d3814); box-shadow: 0 14px 24px -8px rgb(0 0 0 / .8); }
+.cdls { position: absolute; inset: 0; }
+.cdl { position: absolute; width: 8px; margin-left: -4px; border-radius: 1px;
+  background: linear-gradient(90deg, #a8701f, #f2c46a 35%, #ffe2a0 50%, #e5ad4e 70%, #9a6418);
+  box-shadow: 0 2px 3px rgb(0 0 0 / .4); }
+.cdl.back { width: 7px; margin-left: -3.5px; filter: brightness(.85); }
+/* the wick */
+.cdl::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1.5px; height: 6px; margin-left: -.75px; background: #2a1d10; border-radius: 1px; }
+/* the top of a lit candle glows and has melted a little */
+.cdl::after { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 5px; border-radius: 50% 50% 2px 2px;
+  background: radial-gradient(ellipse at 50% 30%, #fff3c4, #f5b94e 70%); opacity: 0; transition: opacity .8s ease; }
+.cdl.lit::after { opacity: 1; }
+.cdl i { position: absolute; left: 50%; bottom: calc(100% + 2px); width: 12px; height: 26px; margin-left: -6px; transform-origin: 50% 90%; transform: scale(0); opacity: 0;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse 45% 40% at 50% 78%, #fff 0 35%, transparent 70%),
+              radial-gradient(ellipse 60% 75% at 50% 65%, #fff4c2 0 30%, #ffc24a 55%, rgb(240 110 30 / .85) 80%, transparent 100%);
+  filter: drop-shadow(0 0 4px rgb(255 190 90 / .9)); transition: transform .9s var(--ease), opacity .4s ease; }
+/* the blue root of the flame */
+.cdl i::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: radial-gradient(circle, rgb(90 140 255 / .8), transparent 70%); }
+/* the halo around each flame */
+.cdl i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; margin: -38px 0 0 -35px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 200 110 / .35), transparent); mix-blend-mode: screen; }
+.cdl.lit i { transform: scale(1); opacity: 1; animation: flame 2.4s ease-in-out infinite; }
+.cdl:nth-child(3n) i { animation-duration: 3.1s; animation-delay: -.6s; }
+.cdl:nth-child(3n+1) i { animation-duration: 2s; animation-delay: -1.1s; }
+@keyframes flame { 0%, 100% { transform: scale(1, 1) rotate(-1.5deg); } 25% { transform: scale(.92, 1.08) rotate(1deg); } 50% { transform: scale(1.04, .95) rotate(-.5deg); } 75% { transform: scale(.96, 1.05) rotate(1.5deg); } }
+.kanun .count-lit { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; min-height: 1.6em; }
+.kanun .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
 /* ---------- SEASONS ---------- */
 .seasons { padding-block: var(--section); background: var(--snow); }
@@ -327,6 +353,67 @@ footer h2 { font-size: clamp(2.4rem, 8vw, 5rem); }
 footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
 footer small { opacity: .65; }
 
+/* ---------- CHRISTMAS (winter season) ---------- */
+.xmas { position: relative; overflow: hidden; color: var(--snow); padding: 0 0 150px;
+  background: radial-gradient(40% 35% at 75% 38%, rgb(255 226 160 / .2), transparent 70%), radial-gradient(60% 50% at 10% 0%, rgb(61 78 90 / .7), transparent 70%), linear-gradient(180deg, #0b1520, #13263a 60%, #1d3550); }
+.ornament { height: 20px; background: #efe4cc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='20' shape-rendering='crispEdges'%3E%3Crect width='36' height='2' fill='%23a8281e'/%3E%3Crect y='18' width='36' height='2' fill='%23a8281e'/%3E%3Cpath fill='%23a8281e' d='M17 3h2v2h2v2h2v2h2v2h-2v2h-2v2h-2v2h-2v-2h-2v-2h-2v-2h-2v-2h2V7h2V5h2z'/%3E%3Cpath fill='%23201a17' d='M17 7h2v2h2v2h-2v2h-2v-2h-2V9h2z'/%3E%3Crect x='3' y='9' width='2' height='2' fill='%23201a17'/%3E%3Crect x='31' y='9' width='2' height='2' fill='%23201a17'/%3E%3C/svg%3E") repeat-x center / auto 20px; box-shadow: 0 6px 20px -6px rgb(0 0 0 / .5); position: relative; z-index: 2; }
+.xmas .wrap { position: relative; z-index: 2; display: grid; gap: 24px; padding-top: clamp(56px, 9vw, 110px); align-items: center; }
+.xmas-copy { display: grid; gap: 16px; }
+.xmas-kicker { color: #f3c98c; font-weight: 600; }
+.xmas h2 { font-size: clamp(2.6rem, 9vw, 5.4rem); font-weight: 200; }
+.xmas-date { opacity: .85; font-size: 1.1rem; }
+.count { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.count b { font-family: var(--font-display); font-weight: 200; font-size: clamp(5rem, 20vw, 9rem); line-height: .9; letter-spacing: -.05em; color: #f6dca3; text-shadow: 0 0 40px rgb(255 214 140 / .35); font-variant-numeric: lining-nums tabular-nums; }
+.count span { font-size: 1.2rem; max-width: 12ch; line-height: 1.3; }
+.fastline { display: grid; gap: 8px; max-width: 30rem; }
+.fast-bar { height: 10px; border-radius: 999px; background: rgb(248 250 251 / .15); overflow: hidden; }
+.fast-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #c9a6e0, #f3c98c); transform-origin: left; transform: scaleX(0); transition: transform 1.6s var(--ease-out); }
+.xmas-svc { display: grid; gap: 10px; padding: 22px; border-radius: 22px; background: rgb(248 250 251 / .06); border: 1px solid rgb(248 250 251 / .14); max-width: 34rem; backdrop-filter: blur(4px); }
+.xmas-svc h3 { font-size: 1.5rem; }
+.xmas-svc ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.xmas-svc li { display: grid; grid-template-columns: 8rem 1fr; gap: 12px; padding-block: 10px; border-top: 1px solid rgb(248 250 251 / .14); }
+.xmas-svc li b { color: #f6dca3; font-weight: 600; }
+.xmas-empty { opacity: .8; }
+.xmas .row { display: flex; flex-wrap: wrap; gap: 10px; }
+.star-stage { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1; justify-self: center; order: -1; }
+.star-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.star-fallback { position: absolute; inset: 22%; width: 56%; height: 56%; filter: drop-shadow(0 0 30px rgb(255 214 140 / .7)); }
+.star-stage.ok .star-fallback { display: none; }
+.xmas-hills { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 140px; z-index: 1; }
+@media (max-width: 899px) { .star-stage { max-width: 300px; margin-bottom: -20px; } }
+@media (min-width: 900px) { .xmas .wrap { grid-template-columns: 1.1fr 1fr; } .star-stage { order: 0; } }
+
+/* ---------- TODAY ---------- */
+.today { background: var(--snow); padding-block: 8px clamp(40px, 6vw, 72px); }
+.today .wrap { display: grid; gap: 16px; }
+.today-card { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding: 18px 22px; border-radius: 24px; background: #fff; box-shadow: var(--lift); text-decoration: none; color: var(--ink); border: 1px solid rgb(61 78 90 / .08); transition: transform .5s var(--ease); }
+.today-card:hover { transform: translateY(-3px); }
+.today-card:active { transform: scale(.98); }
+.today-date { display: grid; justify-items: center; min-width: 4.6rem; padding: 8px 10px 10px; border-radius: 14px; background: var(--night); color: var(--snow); line-height: 1; }
+.today-date b { font-family: var(--font-display); font-weight: 300; font-size: 2.6rem; }
+.today-date span { font-size: .85rem; margin-top: 4px; }
+.today-info { display: grid; gap: 2px; }
+.today-dow { color: var(--muted); font-size: .95rem; text-transform: capitalize; }
+.today-info b { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; line-height: 1.25; }
+.today-info b.great { color: #a8281e; }
+#td-fast { color: #6d5a86; font-weight: 600; font-size: .95rem; }
+.today-verse { margin: 0; display: grid; gap: 8px; padding: 18px 22px; border-left: 3px solid var(--ember); }
+.today-verse blockquote { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 1.25rem; line-height: 1.45; }
+.today-verse figcaption { color: var(--muted); }
+.today-verse a { font-weight: 600; color: var(--night); display: inline-block; padding-block: 10px; }
+@media (min-width: 900px) { .today .wrap { grid-template-columns: 1fr 1.3fr; align-items: center; } }
+
+/* ---------- PHOTO STRIP ---------- */
+.strip { margin-top: 40px; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.strip-track { display: flex; gap: 14px; width: max-content; animation: strip 70s linear infinite; }
+.strip:hover .strip-track { animation-play-state: paused; }
+.strip a { position: relative; flex: none; height: clamp(170px, 26vw, 260px); border-radius: 18px; overflow: hidden; box-shadow: var(--lift); transition: transform .5s var(--ease); }
+.strip a:hover { transform: translateY(-4px); }
+.strip a:active { transform: scale(.98); }
+.strip img { height: 100%; width: auto; }
+.strip a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(15 24 30 / .35), transparent 40%); }
+@keyframes strip { to { transform: translateX(-50%); } }
+
 /* ---------- LARGER SCREENS ---------- */
 @media (min-width: 720px) {
   .story .wrap { grid-template-columns: 1fr 1fr; align-items: end; }
@@ -346,13 +433,9 @@ footer small { opacity: .65; }
 /* ---------- CALM MODE ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero { height: auto; }
-  .stage { position: relative; height: 100svh; }
-  .layer > .settle, .headline h1 span > i, .fog i, .hint .line, .candle::before { animation: none; }
-  .btn, .tool, .svc-list button, .window .scene, #church .win { transition: none; }
-  .hint, .curtain { display: none; }
-  #near, #spruce { transform: none; }
-  .welcome { opacity: 1; transform: none; pointer-events: auto; }
+  .hero-media img, .halo, .glow, .eyebrow, .hero h1 span > i, .next, .next .bell svg, .hero .row, .cue, .svc-head .bigbell, .candle::before, .cdl.lit i, .stand .light, .strip-track { animation: none; }
+  .strip { overflow-x: auto; }
+  .fast-bar i, .today-card, .btn, .tool, .svc-list li, .next, .cdl i { transition: none; }
 }
 </style>
 </head>
@@ -362,102 +445,73 @@ footer small { opacity: .65; }
   <div class="wrap">
     <a class="brand" href="#top">
       <svg width="34" height="30" viewBox="0 0 34 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 28h26M8 28v-8h18v8M4 20l5-4h16l5 4M11 16v-4h12v4M14 12V9h6v3M13 9l4-5 4 5M17 4V1M15.5 2.2h3M10 12l1.5-2.2L13 12M21 12l1.5-2.2L24 12M15.5 28v-4h3v4"/></svg>
-      <b data-t="brand">Храм Успіння</b>
+      <b>Храм Успіння</b>
     </a>
     <button type="button" class="tool" id="size-btn" aria-pressed="false" aria-label="Більший шрифт">Aa</button>
-    <nav class="nav" aria-label="Розділи"><a class="tool" href="history.html">Історія</a><a class="tool" href="gallery.html">Фото</a><a class="tool" href="notes.html">Записки</a></nav>
   </div>
 </header>
 
 <main id="top">
-  <!-- HERO: painted dusk, scroll descends to the church -->
-  <section class="hero" id="hero" aria-label="Храм Успіння на пагорбі">
-    <div class="stage" id="stage">
-      <div class="layer sky" data-speed="0"></div>
-      <div class="layer painting" id="painting"><div class="settle"><img src="img/christ-road.webp" srcset="img/christ-road-960.webp 960w, img/christ-road.webp 1920w" sizes="100vw" alt="Христос іде кам’янистою дорогою, позаду на пагорбах Єрусалим"></div></div>
-      <div class="layer night" id="night"></div>
-      <div class="layer stars" id="stars-layer"><canvas id="stars"></canvas></div>
-
-      <div class="headline" id="headline">
-        <span class="label" data-t="eyebrow">Православна церква України · село Ганьківці</span>
-        <h1><span><i data-t="h1a">Храм</i></span><span><i><em data-t="h1b">Успіння</em></i></span><span><i data-t="h1c">Пресвятої Богородиці</i></span></h1>
+  <!-- HERO: our church on a winter evening -->
+  <section class="hero" id="hero" aria-label="Храм Успіння Пресвятої Богородиці">
+    <div class="hero-media"><img src="img/church/church-front.webp" srcset="img/church/church-front-640.webp 640w, img/church/church-front.webp 1280w" sizes="100vw" alt="Дерев’яний храм Успіння в Ганьківцях: блакитний барабан, золоті бані" fetchpriority="high"></div>
+    <div class="halo" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="hero-top">
+      <p class="eyebrow">Православна церква України · село Ганьківці</p>
+      <h1><span><i>Храм Успіння</i></span><span><i><em>Пресвятої Богородиці</em></i></span></h1>
+    </div>
+    <div class="hero-bottom">
+      <a class="next" href="calendar.html" id="next-svc">
+        <span class="bell"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a1.3 1.3 0 0 1 1.3 1.3v.6A6.5 6.5 0 0 1 18.5 10v4.2l1.8 2.6c.4.6 0 1.2-.7 1.2H4.4c-.7 0-1.1-.6-.7-1.2l1.8-2.6V10a6.5 6.5 0 0 1 5.2-6.1v-.6A1.3 1.3 0 0 1 12 2zm-2.4 17h4.8a2.4 2.4 0 0 1-4.8 0z"/></svg></span>
+        <span><b id="next-title">Божественна Літургія</b><small id="next-when">щонеділі о 10:00</small></span>
+      </a>
+      <div class="row">
+        <a class="btn ember" href="https://www.youtube.com/@hankivtsi.cherch/streams" target="_blank" rel="noopener">Дивитися Літургію</a>
       </div>
+      <span class="cue" aria-hidden="true"></span>
+    </div>
+  </section>
 
-      <div class="layer fog" data-speed="0.62"><i></i><i></i></div>
-
-      <div class="layer" id="near">
-        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <defs>
-            <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            <linearGradient id="ridgeFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22323c"/><stop offset="1" stop-color="#0f181e"/></linearGradient>
-            <linearGradient id="domeFill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c7a3c"/><stop offset=".55" stop-color="#5e4a26"/><stop offset="1" stop-color="#2d2416"/></linearGradient>
-          </defs>
-          <path d="M0 720 C 180 690 300 652 420 638 C 520 626 600 613 735 612 C 870 613 950 626 1050 640 C 1180 660 1290 646 1440 662 L1440 900 L0 900 Z" fill="url(#ridgeFill)"/>
-          <!-- Churchyard the church stands on -->
-          <path d="M722 612 L748 612 L860 900 L610 900 Z" fill="#2f3f49" opacity=".75"/>
-          <g id="fence" stroke="#2b3a45" stroke-width="3" fill="none"></g>
-          <!-- The church on the crest: log body with skirt roof, blue drum, gold tent dome, turrets, bell tower, chapel -->
-          <g id="church" transform="translate(570 438) scale(1)">
-            <g fill="#16222a">
-              <rect x="70" y="120" width="180" height="52"/>
-              <polygon points="52,128 82,106 238,106 268,128"/>
-              <rect x="92" y="74" width="136" height="34"/>
-              <polygon points="84,78 104,58 216,58 236,78"/>
-              <polygon points="134,60 160,34 186,60"/>
-              <rect x="138" y="8" width="44" height="40" fill="#1d3550"/>
-              <polygon points="132,10 160,-34 188,10" fill="url(#domeFill)"/>
-              <rect x="155" y="-50" width="10" height="16" fill="#1d3550"/>
-              <ellipse cx="160" cy="-56" rx="7" ry="9" fill="url(#domeFill)"/>
-              <rect x="158.5" y="-84" width="3" height="22" fill="#9c7a3c"/><rect x="152" y="-77" width="16" height="2.6" fill="#9c7a3c"/>
-              <rect x="103" y="44" width="8" height="16" fill="#1d3550"/><ellipse cx="107" cy="38" rx="6" ry="8" fill="url(#domeFill)"/><rect x="106" y="16" width="2.4" height="16" fill="#9c7a3c"/><rect x="101" y="21" width="12" height="2" fill="#9c7a3c"/>
-              <rect x="209" y="44" width="8" height="16" fill="#1d3550"/><ellipse cx="213" cy="38" rx="6" ry="8" fill="url(#domeFill)"/><rect x="212" y="16" width="2.4" height="16" fill="#9c7a3c"/><rect x="207" y="21" width="12" height="2" fill="#9c7a3c"/>
-              <!-- bell tower -->
-              <rect x="-6" y="96" width="38" height="76"/>
-              <polygon points="-14,100 13,80 40,100"/>
-              <rect x="5" y="62" width="16" height="20" fill="#1d3550"/>
-              <ellipse cx="13" cy="52" rx="11" ry="14" fill="url(#domeFill)"/>
-              <rect x="11.6" y="18" width="2.8" height="24" fill="#9c7a3c"/><rect x="6" y="25" width="14" height="2.4" fill="#9c7a3c"/>
-              <!-- chapel -->
-              <rect x="300" y="146" width="30" height="26"/>
-              <path d="M296 148 a19 17 0 0 1 38 0 Z" fill="#3a4a55"/>
-              <rect x="313.8" y="116" width="2.4" height="16" fill="#9c7a3c"/><rect x="309" y="121" width="12" height="2" fill="#9c7a3c"/>
-            </g>
-            <g fill="#0b1318"><ellipse cx="40" cy="170" rx="28" ry="13"/><ellipse cx="282" cy="172" rx="22" ry="11"/><ellipse cx="-26" cy="172" rx="18" ry="10"/><ellipse cx="350" cy="172" rx="16" ry="9"/></g>
-            <!-- windows light in order: lower, upper, drum, then bell tower and chapel -->
-            <g fill="#E07A3F" filter="url(#glow)">
-              <rect class="win" x="84" y="134" width="12" height="20" rx="5"/>
-              <rect class="win" x="118" y="134" width="12" height="20" rx="5"/>
-              <rect class="win" x="153" y="128" width="14" height="44" rx="6"/>
-              <rect class="win" x="190" y="134" width="12" height="20" rx="5"/>
-              <rect class="win" x="224" y="134" width="12" height="20" rx="5"/>
-              <rect class="win" x="118" y="82" width="10" height="16" rx="4"/>
-              <rect class="win" x="192" y="82" width="10" height="16" rx="4"/>
-              <rect class="win" x="146" y="16" width="6" height="22" rx="3"/>
-              <rect class="win" x="168" y="16" width="6" height="22" rx="3"/>
-              <rect class="win" x="8" y="112" width="10" height="18" rx="4"/>
-              <rect class="win" x="310" y="154" width="10" height="14" rx="4"/>
-              <ellipse class="win" cx="160" cy="176" rx="150" ry="10" fill-opacity=".22"/>
-            </g>
-          </g>
-        </svg>
-      </div>
-
-      <div class="layer" id="spruce">
-        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="spruce-svg"></svg>
-      </div>
-
-      <div class="curtain l" id="curtain-l"></div>
-      <div class="curtain r" id="curtain-r"></div>
-
-      <div class="hint" id="hint"><p data-t="hint">Гортайте вниз</p><span class="line"></span></div>
-      <div class="welcome" id="welcome">
-        <p data-t="welcome">Ласкаво просимо до храму</p>
+<!-- CHRISTMAS: shown from the start of the Nativity Fast until Theophany eve -->
+  <section class="xmas" id="xmas" aria-labelledby="xmas-h">
+    <div class="ornament" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="xmas-copy">
+        <p class="xmas-kicker" id="xmas-kicker">Різдвяний піст</p>
+        <h2 id="xmas-h">Різдво Христове</h2>
+        <p class="xmas-date">25 грудня · Святвечір 24 грудня</p>
+        <div class="count" id="xmas-count" aria-live="polite"><b id="xmas-days">23</b><span id="xmas-unit">дні до Різдва</span></div>
+        <div class="fastline" id="xmas-fast"><span id="xmas-fast-txt"></span><div class="fast-bar"><i id="xmas-fast-bar"></i></div></div>
+        <div class="xmas-svc">
+          <h3>Різдвяні богослужіння</h3>
+          <ul id="xmas-list"></ul>
+          <p class="xmas-empty" id="xmas-empty">Час святкових служб з’явиться тут, щойно його додасть адміністратор храму.</p>
+        </div>
         <div class="row">
-          <a class="btn ember" href="notes.html" data-t="ctaNotes">Подати записку</a>
-          <a class="btn ghost" href="https://www.youtube.com/@hankivtsi.cherch/streams" target="_blank" rel="noopener" data-t="ctaWatch">Дивитися Літургію</a>
+          <a class="btn ember" href="calendar.html">Церковний календар</a>
+          <a class="btn ghost" href="bible.html">Біблія на кожен день</a>
         </div>
       </div>
-      <div class="skip" id="skip"><a class="btn ghost" href="#story" data-t="skip">Пропустити</a></div>
+      <div class="star-stage" id="star-stage">
+        <canvas id="star3d" aria-hidden="true"></canvas>
+        <svg class="star-fallback" viewBox="-50 -50 100 100" aria-hidden="true"><path fill="#e8c26a" d="M0-48 9-22 34-34 22-9 48 0 22 9 34 34 9 22 0 48-9 22-34 34-22 9-48 0-22-9-34-34-9-22Z"/></svg>
+      </div>
+    </div>
+    <svg class="xmas-hills" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 Q240 20 520 60 T1040 50 T1440 40 V140 H0Z" fill="#c4d0d8"/><path d="M0 104 Q320 66 700 96 T1440 86 V140 H0Z" fill="#e4eaee"/><path d="M0 124 Q420 104 860 122 T1440 116 V140 H0Z" fill="#F8FAFB"/></svg>
+  </section>
+
+  <!-- TODAY in the church calendar -->
+  <section class="today" aria-label="Сьогодні">
+    <div class="wrap">
+      <a class="today-card" href="calendar.html">
+        <span class="today-date"><b id="td-num">2</b><span id="td-month">грудня</span></span>
+        <span class="today-info"><span class="today-dow" id="td-dow">середа</span><b id="td-feast">Будній день</b><span id="td-fast"></span></span>
+      </a>
+      <figure class="today-verse">
+        <blockquote id="td-verse"></blockquote>
+        <figcaption><a id="td-ref" href="bible.html"></a> · <a href="bible.html">ще вірші</a></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -500,37 +554,46 @@ footer small { opacity: .65; }
     </div>
   </section>
 
-  <!-- SERVICES beside a painted window -->
+  <!-- SERVICES -->
   <section class="services" id="times">
     <div class="wrap">
       <div class="svc-head">
-        <p class="label" style="color:var(--ember)" data-t="svcLabel">Розклад</p>
-        <h2><span data-t="svcH1">Коли ми</span> <em data-t="svcH2">молимося</em></h2>
-        <p data-t="svcLead">Торкніться служби, і вікно покаже, яка тоді година за вікном храму.</p>
+        <svg class="bigbell" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M32 4a3 3 0 0 1 3 3v2.2c8.4 1.5 14 8.7 14 17.4v11.2l5 7c.9 1.3 0 3.2-1.6 3.2H11.6c-1.6 0-2.5-1.9-1.6-3.2l5-7V26.6c0-8.7 5.6-15.9 14-17.4V7a3 3 0 0 1 3-3z"/><circle cx="32" cy="56" r="5" fill="currentColor"/></svg>
+        <p class="label" style="color:var(--ember)">Розклад</p>
+        <h2>Коли ми <em>молимося</em></h2>
+        <p>Постійний розклад богослужінь. Окремі служби і свята дивіться в <a href="calendar.html">церковному календарі</a>.</p>
       </div>
       <ol class="svc-list" id="svc">
-        <li><button type="button" data-scene="0" aria-pressed="false"><span class="n">01</span><span><b data-t="s1">Святкова Літургія</b><small data-t="s1n">У великі свята, вранці</small></span><span class="t ph">[09:00]</span></button></li>
-        <li><button type="button" data-scene="1" aria-pressed="true"><span class="n">02</span><span><b data-t="s2">Божественна Літургія</b><small data-t="s2n">Щонеділі, з трансляцією на YouTube</small></span><span class="t ph">[10:00]</span></button></li>
-        <li><button type="button" data-scene="3" aria-pressed="false"><span class="n">03</span><span><b data-t="s4">Записки онлайн</b><small data-t="s4n">Будь-коли, навіть уночі</small></span><span class="t">24/7</span></button></li>
+        <li><span><b>Святкова Літургія</b><small>у свята, за церковним календарем</small></span><span class="t">09:00</span></li>
+        <li><span><b>Божественна Літургія</b><small>неділя, трансляція на YouTube</small></span><span class="t">10:00</span></li>
+        <li class="notes-row"><span><b><a href="notes.html">Записки онлайн</a></b><small>будь-коли, навіть уночі</small></span><span class="t">24/7</span></li>
       </ol>
       <div class="week" id="week" hidden>
         <h3>Цього тижня</h3>
         <ul id="week-list"></ul>
       </div>
-      <div class="win-col">
-        <div class="window" id="window" role="img" aria-label="Painted view from a church window">
-          <div class="scene" data-i="0"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="w0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D4E5A"/><stop offset=".55" stop-color="#c9a6a8"/><stop offset=".8" stop-color="#f6cfb2"/></linearGradient></defs><rect width="300" height="400" fill="url(#w0)"/><circle cx="210" cy="250" r="22" fill="#fde3c4" opacity=".9"/><path d="M0 280 Q60 240 120 262 T240 250 T300 262 V400 H0Z" fill="#8e9aa6"/><path d="M0 320 Q80 290 150 310 T300 300 V400 H0Z" fill="#5d6c78"/><path d="M0 360 Q90 335 170 352 T300 345 V400 H0Z" fill="#3D4E5A"/></svg></div>
-          <div class="scene on" data-i="1"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa3bf"/><stop offset=".7" stop-color="#d6e4ec"/></linearGradient></defs><rect width="300" height="400" fill="url(#w1)"/><circle cx="80" cy="90" r="26" fill="#fffbe8"/><path d="M0 280 Q60 240 120 262 T240 250 T300 262 V400 H0Z" fill="#9fb3a2"/><path d="M0 320 Q80 290 150 310 T300 300 V400 H0Z" fill="#6f8a5e"/><path d="M0 360 Q90 335 170 352 T300 345 V400 H0Z" fill="#4f6a43"/></svg></div>
-          <div class="scene" data-i="2"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2A33"/><stop offset=".45" stop-color="#6d6f80"/><stop offset=".72" stop-color="#e9a98c"/></linearGradient></defs><rect width="300" height="400" fill="url(#w2)"/><circle cx="90" cy="268" r="20" fill="#ffd2a8"/><path d="M0 280 Q60 240 120 262 T240 250 T300 262 V400 H0Z" fill="#7a7385"/><path d="M0 320 Q80 290 150 310 T300 300 V400 H0Z" fill="#4c4f5f"/><path d="M0 360 Q90 335 170 352 T300 345 V400 H0Z" fill="#2c3440"/></svg></div>
-          <div class="scene" data-i="3"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#0f181e"/><g fill="#F8FAFB"><circle cx="40" cy="60" r="1.2"/><circle cx="120" cy="40" r="1"/><circle cx="200" cy="80" r="1.4"/><circle cx="250" cy="30" r="1"/><circle cx="70" cy="140" r="1"/><circle cx="170" cy="150" r="1.2"/><circle cx="260" cy="170" r="1"/></g><circle cx="220" cy="110" r="16" fill="#e8edf0"/><circle cx="214" cy="104" r="16" fill="#0f181e"/><path d="M0 280 Q60 240 120 262 T240 250 T300 262 V400 H0Z" fill="#26343e"/><path d="M0 320 Q80 290 150 310 T300 300 V400 H0Z" fill="#1C2A33"/><rect x="132" y="292" width="5" height="7" fill="#E07A3F"/><path d="M0 360 Q90 335 170 352 T300 345 V400 H0Z" fill="#121c22"/></svg></div>
-          <div class="mullion"></div>
-        </div>
-        <p class="window-cap" id="window-cap" data-t="w1">Полудень, недільна Літургія</p>
+    </div>
+  </section>
+
+  <!-- CANDLE STAND: light a candle -->
+  <section class="kanun" id="candle" aria-labelledby="candle-h">
+    <div class="wrap">
+      <h2 id="candle-h">Запаліть <em>свічку</em></h2>
+      <p>Свічка — знак нашої молитви. Запаліть її і згадайте рідних. Імена для молитви на Літургії можна передати записками.</p>
+      <div class="stand" id="stand" aria-hidden="true">
+        <div class="light"></div>
+        <div class="base"></div><div class="stem"></div><div class="side"></div><div class="rim"></div><div class="sand"></div>
+        <div class="cdls" id="cdls"></div>
+      </div>
+      <p class="count-lit" id="count-lit" aria-live="polite"></p>
+      <div class="row">
+        <button type="button" class="btn ember" id="light">Запалити свічку</button>
+        <a class="btn ghost" href="notes.html">Подати записку</a>
       </div>
     </div>
   </section>
 
-  <!-- PATRONAL FEAST -->
+<!-- PATRONAL FEAST -->
   <section class="feast" id="feast">
     <div class="wrap">
       <div class="feast-card">
@@ -538,7 +601,7 @@ footer small { opacity: .65; }
         <div class="feast-copy">
           <p class="label">Храмове свято · 15 серпня</p>
           <h2>Успіння <em>Пресвятої Богородиці</em></h2>
-          <p>Наш храм святкує храмове свято 15 серпня. <span class="ph">[час і програма свята]</span></p>
+          <p>Наш храм святкує храмове свято 15 серпня.</p>
         </div>
         <div class="age" aria-live="polite">
           <p class="age-num" id="age-num">162</p>
@@ -554,12 +617,12 @@ footer small { opacity: .65; }
     <div class="wrap">
       <div class="life-head">
         <p class="label" style="color:var(--ember)">Життя парафії</p>
-        <h2>Неділя <em>в нашому храмі</em></h2>
-        <p>Фото з богослужінь. Нові додаватимуть адміністратор і фотограф храму.</p>
+        <h2>Наш храм <em>зблизька</em></h2>
+        <p>Фото храму і подвір’я. Нові альбоми зі служб додаватиме адміністратор храму.</p>
       </div>
       <div class="life-grid">
-        <figure class="shot"><img src="img/life/sunday-1.jpg" alt="Недільне богослужіння в храмі" loading="lazy" onerror="this.parentElement.classList.add('empty'); this.remove()"><figcaption>Недільна Літургія</figcaption></figure>
-        <figure class="shot"><img src="img/life/sunday-2.jpg" alt="Парафіяни на подвір’ї храму" loading="lazy" onerror="this.parentElement.classList.add('empty'); this.remove()"><figcaption>Подвір’я храму</figcaption></figure>
+        <figure class="shot"><img src="img/church/church-front-640.webp" srcset="img/church/church-front-640.webp 640w, img/church/church-front.webp 1280w" sizes="(min-width: 900px) 40vw, 100vw" alt="Дерев’яний храм Успіння з блакитним барабаном і золотими банями" loading="lazy"><figcaption>Храм Успіння</figcaption></figure>
+        <figure class="shot"><img src="img/church/iconostasis-640.webp" srcset="img/church/iconostasis-640.webp 640w, img/church/iconostasis.webp 1280w" sizes="(min-width: 900px) 30vw, 100vw" alt="Позолочений іконостас храму" loading="lazy"><figcaption>Іконостас</figcaption></figure>
         <a class="shot live-card" href="https://www.youtube.com/@hankivtsi.cherch/streams" target="_blank" rel="noopener">
           <span class="live-dot"></span>
           <b>Трансляції Літургії</b>
@@ -567,6 +630,9 @@ footer small { opacity: .65; }
         </a>
       </div>
       <a class="btn dark" href="gallery.html" style="justify-self:start">Усі фотоальбоми</a>
+    </div>
+    <div class="strip" aria-label="Фото храму">
+      <div class="strip-track" id="strip"></div>
     </div>
   </section>
 
@@ -627,7 +693,6 @@ footer small { opacity: .65; }
     <h2><span data-t="fH1">Храм Успіння</span> <em data-t="fH2">Пресвятої Богородиці</em></h2>
     <p data-t="fAddr">Православна церква України · село Ганьківці, Івано-Франківська область</p>
     <div class="links">
-      <a class="btn ghost" href="https://www.youtube.com/@hankivtsi.cherch" target="_blank" rel="noopener">YouTube</a>
       <a class="btn ghost" href="#times" data-t="fTimes">Розклад</a>
       <a class="btn ghost" href="history.html">Історія</a>
       <a class="btn ghost" href="notes.html">Записки</a>
@@ -638,205 +703,38 @@ footer small { opacity: .65; }
 </footer>
 
 <script>
-/* ---------- Words come from the page; extra phrases here ---------- */
-const nodes = [...document.querySelectorAll("[data-t]")], UK = {};
-nodes.forEach(n => { UK[n.dataset.t] = n.textContent; });
-Object.assign(UK, { w0: "Світанок, святкова Літургія", w1: "Полудень, недільна Літургія", w3: "Ніч, записки онлайн" });
+/* ---------- Font size, top bar ---------- */
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-const t = k => UK[k] ?? k;
 const sizeBtn = document.getElementById("size-btn");
 function setBig(on) { document.documentElement.classList.toggle("big", on); sizeBtn.setAttribute("aria-pressed", on); store.set("church-big", on ? "1" : "0"); }
 sizeBtn.onclick = () => setBig(!document.documentElement.classList.contains("big"));
 setBig(store.get("church-big") === "1");
-
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = x => 1 - Math.pow(1 - x, 3);
-
-/* ---------- Painting the ranges ---------- */
-function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
-function ridgeLine(n, seed, freqs, ridged) {
-  const r = rng(seed), pts = freqs.map(f => Array.from({ length: f + 2 }, r));
-  return Array.from({ length: n }, (_, x) => {
-    let h = 0, a = 1, tot = 0;
-    freqs.forEach((f, i) => {
-      const u = x / (n - 1) * f, i0 = Math.floor(u), fr = u - i0, s = fr * fr * (3 - 2 * fr);
-      let v = pts[i][i0] * (1 - s) + pts[i][i0 + 1] * s;
-      if (ridged) v = 1 - Math.abs(2 * v - 1);
-      h += a * v; tot += a; a *= .5;
-    });
-    return h / tot;
-  });
-}
-const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
-const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
-function sizeCanvas(c) {
-  const dpr = Math.min(devicePixelRatio || 1, 1.5), w = c.clientWidth, h = c.clientHeight;
-  c.width = Math.max(1, Math.round(w * dpr)); c.height = Math.max(1, Math.round(h * dpr));
-  const ctx = c.getContext("2d"); ctx.setTransform(1, 0, 0, 1, 0, 0); return { ctx, w: c.width, h: c.height, v: c.height / ("tall" in c.dataset ? 1.7 : 1) };
-}
-// Columns shaded by slope: faces turned toward the low western sun catch light; high far faces carry pink snow
-function paintRange(id, o) {
-  const c = document.getElementById(id), { ctx, w, h } = sizeCanvas(c);
-  const line = ridgeLine(w, o.seed, o.freqs, o.ridged), top = h * o.top, amp = h * o.amp;
-  const ys = line.map(v => top + (1 - v) * amp);
-  const shadow = hex(o.shadow), lit = hex(o.lit), snowL = o.snow && hex(o.snow[0]), snowS = o.snow && hex(o.snow[1]);
-  // Light per column from the smoothed slope, so faces read as broad planes rather than stripes
-  const raw = ys.map((y, x) => clamp(.5 - (ys[Math.min(w - 1, x + 3)] - ys[Math.max(0, x - 3)]) / 6 * o.contrast * (900 / h)));
-  const R = Math.round(w / 160), k = raw.map((_, x) => { let s = 0, n = 0; for (let i = -R; i <= R; i++) { const v = raw[x + i]; if (v !== undefined) { s += v; n++; } } return s / n; });
-  ctx.beginPath(); ctx.moveTo(0, h); ys.forEach((y, x) => ctx.lineTo(x, y)); ctx.lineTo(w, h); ctx.closePath();
-  ctx.fillStyle = `rgb(${shadow})`; ctx.fill();
-  const band = amp * .9;
-  for (let x = 0; x < w; x++) {
-    const c = mix(shadow, lit, k[x]);
-    for (let j = 0; j < 4; j++) {
-      ctx.fillStyle = `rgba(${c},${(.85 - j * .2) * k[x]})`;
-      ctx.fillRect(x, ys[x] + band * j / 4, 1, band / 4 + 1);
-    }
-    if (o.snow && ys[x] < top + amp * o.snowline) {
-      const depth = (top + amp * o.snowline - ys[x]) * .5;
-      ctx.fillStyle = `rgb(${mix(snowS, snowL, k[x])})`;
-      ctx.fillRect(x, ys[x], 1, depth);
-    }
-  }
-  ctx.globalCompositeOperation = "source-atop";
-  const g = ctx.createLinearGradient(0, top, 0, h);
-  g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(o.hazeAt, o.haze); g.addColorStop(1, o.haze);
-  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-  ctx.globalCompositeOperation = "source-over";
-}
-// Peaks as painted planes: the west face catches the last light, the east face falls into shadow, snow caps the tops
-function paintPeaks(id, o) {
-  const c = document.getElementById(id), { ctx, w, h, v } = sizeCanvas(c), r = rng(o.seed);
-  const lit = hex(o.lit), shadow = hex(o.shadow);
-  const jag = (a, b, n, amt) => { const pts = [a]; for (let i = 1; i < n; i++) { const k = i / n; pts.push([a[0] + (b[0] - a[0]) * k + (r() - .5) * amt, a[1] + (b[1] - a[1]) * k + (r() - .5) * amt * .6]); } pts.push(b); return pts; };
-  const peaks = Array.from({ length: o.count }, (_, i) => {
-    const x = (i + r() * .8) / o.count * w * 1.15 - w * .08, ay = v * (o.top + r() * o.amp), hw = (v - ay) * (o.spread[0] + r() * o.spread[1]);
-    return { x, ay, hw, sx: x + (r() - .3) * hw * .35 };
-  }).sort((a, b) => a.ay - b.ay);
-  const fillPoly = (pts, col) => { ctx.beginPath(); pts.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); };
-  peaks.forEach(p => {
-    const apex = [p.x, p.ay], L = [p.x - p.hw * h / v, h], R = [p.x + p.hw * h / v, h], S = [p.sx, h], amt = p.hw * .12;
-    const left = jag(apex, L, 7, amt), split = jag(apex, S, 5, amt * .7), right = jag(apex, R, 7, amt);
-    const shade = .1 + r() * .25;
-    fillPoly([...left, ...split.slice().reverse()], `rgb(${mix(lit, shadow, shade)})`);
-    fillPoly([...split, ...right.slice().reverse()], `rgb(${mix(shadow, lit, shade * .5)})`);
-    if (o.snow) {
-      const cap = o.snowDepth * (v - p.ay), y = p.ay + cap;
-      const edge = (pts) => pts.filter(q => q[1] <= y + (r() - .5) * cap * .5);
-      const ls = edge(left), ss = edge(split), rs = edge(right);
-      if (ls.length > 1 && ss.length > 1) fillPoly([...ls, ...ss.slice().reverse()], o.snow[0]);
-      if (rs.length > 1 && ss.length > 1) fillPoly([...ss, ...rs.slice().reverse()], o.snow[1]);
-    }
-  });
-  ctx.globalCompositeOperation = "source-atop";
-  const g = ctx.createLinearGradient(0, v * o.top, 0, v);
-  g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(o.hazeAt, o.haze); g.addColorStop(1, o.haze);
-  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-  ctx.globalCompositeOperation = "source-over";
-}
-// Rolling foothills: a smooth silhouette lit from the west along its crest, darkening into the valley
-function paintHills(id, o) {
-  const c = document.getElementById(id), { ctx, w, h, v: vh } = sizeCanvas(c);
-  const line = ridgeLine(w, o.seed, o.freqs, false), ys = line.map(v => vh * o.top + (1 - v) * vh * o.amp);
-  const path = () => { ctx.beginPath(); ctx.moveTo(0, h); ys.forEach((y, x) => ctx.lineTo(x, y)); ctx.lineTo(w, h); ctx.closePath(); };
-  const g = ctx.createLinearGradient(0, vh * o.top, 0, vh);
-  g.addColorStop(0, o.lit); g.addColorStop(.35, o.shadow); g.addColorStop(1, o.shadow);
-  path(); ctx.fillStyle = g; ctx.fill();
-  ctx.save(); path(); ctx.clip();
-  const side = ctx.createLinearGradient(0, 0, w, 0);
-  side.addColorStop(0, "rgba(246,200,180,.22)"); side.addColorStop(.5, "rgba(246,200,180,0)"); side.addColorStop(1, "rgba(15,24,30,.25)");
-  ctx.fillStyle = side; ctx.fillRect(0, 0, w, h);
-  const haze = ctx.createLinearGradient(0, vh * o.top, 0, vh);
-  haze.addColorStop(0, "rgba(221,227,230,0)"); haze.addColorStop(o.hazeAt, o.haze); haze.addColorStop(1, o.haze);
-  ctx.fillStyle = haze; ctx.fillRect(0, 0, w, h);
-  ctx.restore();
-}
-function paintClouds() {
-  const { ctx, w, h, v } = sizeCanvas(document.getElementById("clouds")), r = rng(7);
-  const band = ctx.createLinearGradient(0, v * .6, 0, v);
-  band.addColorStop(0, "rgba(246,214,200,0)"); band.addColorStop(.3, "rgba(240,210,200,.4)"); band.addColorStop(.7, "rgba(221,227,230,.85)"); band.addColorStop(1, "rgba(221,227,230,.95)");
-  ctx.fillStyle = band; ctx.fillRect(0, v * .6, w, h);
-  for (let i = 0; i < 55; i++) {
-    const x = r() * w, y = v * (.62 + r() * .3), rx = w * (.06 + r() * .14), ry = rx * (.2 + r() * .1);
-    const g = ctx.createRadialGradient(x, y - ry * .4, 0, x, y, rx);
-    const warm = y < v * .68;
-    g.addColorStop(0, warm ? "rgba(255,226,214,.75)" : "rgba(248,250,251,.7)");
-    g.addColorStop(.6, warm ? "rgba(240,200,190,.3)" : "rgba(221,227,230,.3)");
-    g.addColorStop(1, "rgba(221,227,230,0)");
-    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
-  }
-}
-function paintStars(id, count) {
-  const { ctx, w, h } = sizeCanvas(document.getElementById(id)), r = rng(11);
-  for (let i = 0; i < count; i++) {
-    const s = r() * 1.4 + .3; ctx.globalAlpha = .4 + r() * .6; ctx.fillStyle = "#F8FAFB";
-    ctx.beginPath(); ctx.arc(r() * w, r() * h * .7, s, 0, Math.PI * 2); ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-}
-function paintSpruce() {
-  const svg = document.getElementById("spruce-svg"), r = rng(23); let out = "";
-  const tree = (x, base, hgt, col) => {
-    const w = hgt * .32; let d = `M${x} ${base - hgt}`;
-    for (let i = 0; i < 6; i++) { const yy = base - hgt + hgt * (i + 1) / 6, ww = w * (i + 1) / 6; d += ` L${x + ww} ${yy} L${x + ww * .55} ${yy}`; }
-    d += ` L${x + w * .12} ${base} L${x - w * .12} ${base}`;
-    for (let i = 5; i >= 0; i--) { const yy = base - hgt + hgt * (i + 1) / 6, ww = w * (i + 1) / 6; d += ` L${x - ww * .55} ${yy} L${x - ww} ${yy}`; }
-    return `<path d="${d}Z" fill="${col}"/>`;
-  };
-  [[-40, 260], [60, 330], [150, 230], [230, 300], [1210, 300], [1290, 240], [1370, 340], [1460, 260]].forEach(([x, hg]) => { out += tree(x + (r() - .5) * 30, 920, hg + r() * 60, "#0b1318"); });
-  [[20, 200], [300, 170], [1150, 190], [1420, 210]].forEach(([x, hg]) => { out += tree(x, 930, hg, "#070d11"); });
-  [[488, 150], [952, 170]].forEach(([x, hg]) => { out += tree(x, 930, hg, "#070d11"); });
-  svg.innerHTML = out;
-}
-function paintFence() {
-  const g = document.getElementById("fence"); let d = "", rail1 = "", rail2 = "";
-  for (let x = 450; x <= 1020; x += 15) {
-    const y = 644 - 20 * (1 - Math.pow((x - 735) / 285, 2));
-    if (x > 700 && x < 770) continue;
-    d += `M${x} ${y} v-18 `;
-    rail1 += `${rail1 ? "L" : "M"}${x} ${y - 13} `; rail2 += `${rail2 ? "L" : "M"}${x} ${y - 5} `;
-  }
-  g.innerHTML = `<path d="${d}"/><path d="${rail1}" stroke-width="2"/><path d="${rail2}" stroke-width="2"/>`;
-}
-paintFence();
-function paintAll() {
-  paintStars("stars", 220);
-  paintStars("footer-stars", 140);
-}
-paintSpruce();
-
-/* ---------- Scroll: the view sinks, night falls, fog parts, the church lights ---------- */
-const hero = document.getElementById("hero"), layers = [...document.querySelectorAll(".layer[data-speed]")];
-const night = document.getElementById("night"), starsL = document.getElementById("stars-layer"), headline = document.getElementById("headline");
-const painting = document.getElementById("painting"), near = document.getElementById("near"), spruce = document.getElementById("spruce"), cl = document.getElementById("curtain-l"), cr = document.getElementById("curtain-r");
-const wins = [...document.querySelectorAll("#church .win")], hint = document.getElementById("hint"), welcome = document.getElementById("welcome"), skip = document.getElementById("skip"), bar = document.getElementById("bar");
+const bar = document.getElementById("bar"), hero = document.getElementById("hero"), heroImg = document.querySelector(".hero-media");
+/* The photo fades in over its own blurred preview, so the first frame is already our church */
+const heroPhoto = heroImg.querySelector("img");
+const heroReady = () => hero.classList.add("ready");
+if (heroPhoto.complete && heroPhoto.naturalWidth) heroReady(); else { heroPhoto.addEventListener("load", heroReady); heroPhoto.addEventListener("error", heroReady); }
 let ticking = false;
-function frame() {
+function onScroll() {
   ticking = false;
-  const vh = innerHeight, total = hero.offsetHeight - vh, p = reduce ? 1 : clamp(scrollY / total);
-  layers.forEach(l => { l.style.transform = `translate3d(0, ${-p * parseFloat(l.dataset.speed) * vh * .9}px, 0)`; });
-  painting.style.transform = `translate3d(0, ${-p * .08 * vh}px, 0) scale(${1 + p * .18})`;
-  painting.style.opacity = 1 - clamp((p - .3) / .3);
-  headline.style.transform = `translate3d(0, ${-p * .22 * vh}px, 0)`;
-  headline.style.opacity = 1 - clamp((p - .12) / .2);
-  night.style.opacity = clamp((p - .12) / .5);
-  starsL.style.opacity = clamp((p - .3) / .4);
-  const rise = ease(clamp(p / .55));
-  near.style.transform = `translate3d(0, ${(1 - rise) * vh}px, 0)`;
-  spruce.style.transform = `translate3d(0, ${(1 - ease(clamp((p - .5) / .35))) * vh}px, 0)`;
-  const part = ease(clamp((p - .28) / .32));
-  cl.style.transform = `translate3d(${-part * 70}vw, 0, 0)`; cr.style.transform = `translate3d(${part * 70}vw, 0, 0)`;
-  cl.style.opacity = cr.style.opacity = clamp((p - .15) / .15) * (1 - part * .9);
-  wins.forEach((w, i) => w.classList.toggle("lit", p > .58 + i * .025));
-  hint.style.opacity = 1 - clamp(p / .08);
-  welcome.classList.toggle("on", p > .9);
-  skip.style.opacity = p > .85 ? 0 : 1; skip.style.pointerEvents = p > .85 ? "none" : "auto";
-  bar.classList.toggle("solid", scrollY > hero.offsetHeight - vh);
+  bar.classList.toggle("solid", scrollY > hero.offsetHeight - 90);
+  if (!reduce && scrollY < innerHeight * 1.2) heroImg.style.transform = `translate3d(0, ${scrollY * .35}px, 0)`;
 }
-addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
-let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { paintAll(); frame(); }, 200); });
-if (reduce) { cl.hidden = cr.hidden = true; }
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+onScroll();
+
+/* ---------- Stars in the footer ---------- */
+function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+function paintStars(id, count) {
+  const c = document.getElementById(id), dpr = Math.min(devicePixelRatio || 1, 1.5);
+  c.width = c.clientWidth * dpr; c.height = c.clientHeight * dpr;
+  const ctx = c.getContext("2d"), r = rng(11);
+  for (let i = 0; i < count; i++) { ctx.globalAlpha = .4 + r() * .6; ctx.fillStyle = "#F8FAFB"; ctx.beginPath(); ctx.arc(r() * c.width, r() * c.height * .7, r() * 1.4 + .3, 0, 7); ctx.fill(); }
+}
+paintStars("footer-stars", 140);
 
 /* ---------- Counter ---------- */
 const count = document.getElementById("count");
@@ -847,49 +745,51 @@ new IntersectionObserver((es, ob) => es.forEach(e => {
   requestAnimationFrame(step);
 }), { threshold: .5 }).observe(count);
 
-/* ---------- Window scenes ---------- */
-const scenes = [...document.querySelectorAll(".window .scene")];
-let scene = 1;
-Object.assign(UK, { w2: "Захід сонця" });
-function updateWindowCap() { const cap = document.getElementById("window-cap"); cap.dataset.t = "w" + scene; cap.textContent = t("w" + scene); }
-function bindServices() {
-  const btns = [...document.querySelectorAll("#svc button")];
-  btns.forEach(b => b.addEventListener("click", () => {
-    scene = +b.dataset.scene;
-    btns.forEach(x => x.setAttribute("aria-pressed", x === b));
-    scenes.forEach(s => s.classList.toggle("on", +s.dataset.i === scene));
-    updateWindowCap();
-  }));
-}
-bindServices();
+/* ---------- Light a candle ---------- */
+const cdls = document.getElementById("cdls"), stand = document.getElementById("stand");
+// [x in %, the point on the sand in px from the top of the stand, height, back row?]
+const SPOTS = [[24, 200, 92, 1], [37, 196, 110, 1], [50, 194, 124, 1], [63, 196, 104, 1], [76, 200, 88, 1],
+  [17, 214, 76, 0], [31, 222, 98, 0], [44, 226, 84, 0], [57, 226, 106, 0], [70, 222, 80, 0], [83, 214, 94, 0]];
+cdls.innerHTML = SPOTS.map(([x, y, h, back]) => `<span class="cdl${back ? " back" : ""}" style="left:${x}%;top:${y - h}px;height:${h}px;z-index:${y}"><i></i></span>`).join("");
+const heights = SPOTS;
+let lit = 0;
+const litOrder = [2, 8, 1, 7, 3, 6, 0, 9, 4, 5, 10], countLit = document.getElementById("count-lit");
+document.getElementById("light").onclick = () => {
+  if (lit >= heights.length) { [...cdls.children].forEach(c => c.classList.remove("lit")); lit = 0; stand.style.setProperty("--lit", 0); }
+  cdls.children[litOrder[lit]].classList.add("lit"); lit++;
+  stand.style.setProperty("--lit", Math.min(1, .35 + lit / heights.length * .65));
+  countLit.textContent = lit === 1 ? "Господи, помилуй." : `Запалено свічок: ${lit}`;
+};
 
 /* ---------- Schedule and contacts from the admin's data files ---------- */
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const lc = v => v ? v[0].toLowerCase() + v.slice(1) : v;
 const DAY_NAMES = ["неділя", "понеділок", "вівторок", "середа", "четвер", "п’ятниця", "субота"];
 const MONTHS_OF = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
 async function loadJSON(path) { try { const r = await fetch(path, { cache: "no-store" }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
-const sceneFor = time => { const h = parseInt(time, 10); return isNaN(h) ? 1 : h < 9 ? 0 : h < 15 ? 1 : h < 20 ? 2 : 3; };
 async function loadData() {
   const svc = await loadJSON("content/services.json");
   if (svc && Array.isArray(svc.regular) && svc.regular.length) {
-    const rows = svc.regular.map((s, i) => `<li><button type="button" data-scene="${sceneFor(s.time)}" aria-pressed="${i === svc.regular.length - 1}"><span class="n">${String(i + 1).padStart(2, "0")}</span><span><b>${esc(s.title)}</b><small>${esc(s.day)}${s.note ? ", " + esc(s.note) : ""}</small></span><span class="t">${esc(s.time)}</span></button></li>`);
-    rows.push(`<li><button type="button" data-scene="3" aria-pressed="false"><span class="n">${String(rows.length + 1).padStart(2, "0")}</span><span><b>Записки онлайн</b><small>Будь-коли, навіть уночі</small></span><span class="t">24/7</span></button></li>`);
-    document.getElementById("svc").innerHTML = rows.join("");
-    bindServices();
-    scene = sceneFor(svc.regular[svc.regular.length - 1].time);
-    scenes.forEach(s => s.classList.toggle("on", +s.dataset.i === scene));
-    updateWindowCap();
+    document.getElementById("svc").innerHTML = svc.regular.map(s => `<li><span><b>${esc(s.title)}</b><small>${esc(s.day)}${s.note ? ", " + esc(lc(s.note)) : ""}</small></span><span class="t">${esc(s.time)}</span></li>`).join("") +
+      `<li class="notes-row"><span><b><a href="notes.html">Записки онлайн</a></b><small>будь-коли, навіть уночі</small></span><span class="t">24/7</span></li>`;
   }
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const week = (svc && Array.isArray(svc.week) ? svc.week : [])
     .filter(s => s.date && new Date(s.date + "T00:00") >= today)
-    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(0, 8);
+    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   if (week.length) {
-    document.getElementById("week-list").innerHTML = week.map(s => {
+    document.getElementById("week-list").innerHTML = week.slice(0, 8).map(s => {
       const d = new Date(s.date + "T00:00");
-      return `<li><b>${d.getDate()} ${MONTHS_OF[d.getMonth()]}, ${esc(s.time)}</b><div>${esc(s.title)}<br><span>${DAY_NAMES[d.getDay()]}${s.note ? " · " + esc(s.note) : ""}</span></div></li>`;
+      return `<li><b>${d.getDate()} ${MONTHS_OF[d.getMonth()]}, ${esc(s.time)}</b><div>${esc(s.title)}<br><span>${DAY_NAMES[d.getDay()]}${s.note ? ", " + esc(lc(s.note)) : ""}</span></div></li>`;
     }).join("");
     document.getElementById("week").hidden = false;
+    // The pill in the hero shows the nearest service the admin added
+    const n = week[0], d = new Date(n.date + "T00:00"), days = Math.round((d - today) / 864e5);
+    document.getElementById("next-title").textContent = n.title;
+    document.getElementById("next-when").textContent = `${days === 0 ? "сьогодні" : days === 1 ? "завтра" : DAY_NAMES[d.getDay()] + ", " + d.getDate() + " " + MONTHS_OF[d.getMonth()]} о ${n.time}`;
+  } else {
+    const sunday = svc && (svc.regular || []).find(s => /неділ/i.test(s.day));
+    if (sunday) { document.getElementById("next-title").textContent = sunday.title; document.getElementById("next-when").textContent = `щонеділі о ${sunday.time}`; }
   }
   const site = await loadJSON("content/site.json");
   if (site) {
@@ -898,8 +798,6 @@ async function loadData() {
     if (site.phone) { document.getElementById("c-phone").textContent = site.phone; document.getElementById("c-phone-row").hidden = false; }
   }
 }
-
-
 
 /* ---------- The church's age at the next patronal feast ---------- */
 function plural(n, one, few, many) { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; }
@@ -914,12 +812,139 @@ function startFeast() {
     : `${plural(age, "рік", "роки", "років")} виповниться храму 15 серпня ${year} року`;
   document.getElementById("age-next").textContent = days === 0 ? "Зі святом!" : `До храмового свята ${days} ${plural(days, "день", "дні", "днів")}`;
 }
-
-paintAll();
-updateWindowCap();
 startFeast();
 loadData();
-frame();
+</script>
+<script src="js/orthodox.js"></script>
+<script src="js/site.js" defer></script>
+<script>
+/* ---------- Christmas countdown, today in the calendar, photo strip ---------- */
+(() => {
+  const O = window.Orthodox, today = O.day0(new Date()), y = today.getFullYear(), k = O.key(today);
+  const escH = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const xmas = document.getElementById("xmas");
+  // Winter season: from the start of the Nativity Fast (15 Nov) to Theophany (6 Jan)
+  const season = k >= "11-15" || k <= "01-06";
+  if (!season) xmas.hidden = true;
+  else {
+    const cy = k <= "01-06" ? y - 1 : y, xd = new Date(cy, 11, 25), days = O.diffDays(xd, today);
+    const kicker = document.getElementById("xmas-kicker");
+    if (days > 1) { document.getElementById("xmas-days").textContent = days; document.getElementById("xmas-unit").textContent = `${O.plural(days, "день", "дні", "днів")} до Різдва`; }
+    else if (days === 1) { document.getElementById("xmas-days").textContent = "Завтра"; document.getElementById("xmas-unit").textContent = "Різдво. Сьогодні Святвечір"; kicker.textContent = "Святвечір"; }
+    else { document.getElementById("xmas-count").innerHTML = `<b style="font-size:clamp(3rem,10vw,5.5rem)">Христос народився!</b><span>Славімо Його!</span>`; kicker.textContent = "Різдвяні свята"; }
+    const f = O.fastOf(today);
+    if (f && f.id === "nativity") {
+      const total = O.diffDays(f.to, f.from) + 1, d = O.diffDays(today, f.from) + 1;
+      document.getElementById("xmas-fast-txt").textContent = `Різдвяний піст: день ${d} із ${total}`;
+      new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { ob.disconnect(); document.getElementById("xmas-fast-bar").style.transform = `scaleX(${d / total})`; } })).observe(xmas);
+    } else document.getElementById("xmas-fast").hidden = true;
+    fetch("content/services.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
+      const from = `${cy}-12-24`, to = `${cy + 1}-01-07`;
+      const list = (j && j.week || []).filter(s => s.date >= from && s.date <= to).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+      if (!list.length) return;
+      document.getElementById("xmas-list").innerHTML = list.map(s => { const d = new Date(s.date + "T00:00"); return `<li><b>${d.getDate()} ${O.MONTHS_OF[d.getMonth()]}, ${escH(s.time)}</b><span>${escH(s.title)}${s.note ? `<br><small>${escH(s.note)}</small>` : ""}</span></li>`; }).join("");
+      document.getElementById("xmas-empty").hidden = true;
+    }).catch(() => {});
+  }
+
+  // Today
+  const info = O.dayInfo(today), top = info.feasts.find(f => f.rank !== "sunday") || info.feasts[0];
+  document.getElementById("td-num").textContent = today.getDate();
+  document.getElementById("td-month").textContent = O.MONTHS_OF[today.getMonth()];
+  document.getElementById("td-dow").textContent = "Сьогодні, " + O.DAYS[today.getDay()];
+  const tf = document.getElementById("td-feast");
+  tf.textContent = top ? top.name : "Будній день"; if (top && top.rank === "great") tf.classList.add("great");
+  document.getElementById("td-fast").textContent = info.fast ? info.fast.name : "";
+  const v = O.verseOfDay(today);
+  document.getElementById("td-verse").textContent = "«" + v.text + "»";
+  const ref = document.getElementById("td-ref"); ref.textContent = v.label; ref.href = "bible.html";
+
+  // Photo strip: real photos of the church, doubled for a seamless loop
+  const P = [["church-wide", "Храм і подвір’я"], ["bell-tower", "Дзвіниця"], ["iconostasis-2", "Іконостас"], ["chapel", "Каплиця на подвір’ї"], ["ceiling", "Розпис стелі"], ["chandelier", "Панікадило"], ["church-gate", "Вхід до храму"], ["crucifix", "Розп’яття"], ["altar", "Перед іконостасом"], ["banner", "Хоругва"], ["church-side", "Храм збоку"], ["shroud", "Плащаниця"], ["walls", "Розписи на стінах"]];
+  const one = P.map(([f, t]) => `<a href="gallery.html" aria-label="${t}"><img src="img/church/${f}-640.webp" alt="${t}" loading="lazy" height="260"></a>`).join("");
+  document.getElementById("strip").innerHTML = one + one.replace(/aria-label=/g, 'tabindex="-1" aria-hidden="true" data-x=');
+})();
+</script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="module">
+/* ---------- 3D Bethlehem star: gilded eight-pointed star, slowly turning, in falling snow ---------- */
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+const stage = document.getElementById("star-stage"), canvas = document.getElementById("star3d");
+if (!document.getElementById("xmas").hidden) {
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) {}
+  if (renderer) {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+    renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+    const scene = new THREE.Scene();
+    scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+    renderer.setClearColor(0x000000, 0);
+    const camera = new THREE.PerspectiveCamera(32, 1, .1, 50); camera.position.set(0, 0, 8.4);
+
+    // Star outline: 8 long rays and 8 short ones between them
+    const shape = new THREE.Shape();
+    for (let i = 0; i < 16; i++) { const r = i % 2 ? .72 : 1.75, a = i / 16 * Math.PI * 2 + Math.PI / 2; const x = Math.cos(a) * r, y = Math.sin(a) * r; i ? shape.lineTo(x, y) : shape.moveTo(x, y); }
+    shape.closePath();
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: .22, bevelEnabled: true, bevelThickness: .16, bevelSize: .12, bevelSegments: 4, curveSegments: 1 });
+    geo.center();
+    const gold = new THREE.MeshStandardMaterial({ color: 0xffcf6e, metalness: 1, roughness: .2, emissive: 0x8a5a12, emissiveIntensity: .55, envMapIntensity: 1.6 });
+    const star = new THREE.Mesh(geo, gold);
+    // inner star turned half a step, a little proud of the face
+    const inner = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xfff0c0, metalness: 1, roughness: .12, emissive: 0x9a7422, emissiveIntensity: .5, envMapIntensity: 1.6 }));
+    inner.scale.setScalar(.48); inner.rotation.z = Math.PI / 8; inner.position.z = .3;
+    // enamel centre in deep blue, with a gold rim
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .12, 48), new THREE.MeshStandardMaterial({ color: 0x1d3550, metalness: .3, roughness: .35 }));
+    disc.rotation.x = Math.PI / 2; disc.position.z = .5;
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(.35, .045, 12, 64), gold); rim.position.z = .55;
+    const g = new THREE.Group(); g.add(star, inner, disc, rim); scene.add(g);
+
+    scene.add(new THREE.AmbientLight(0xbcd2ff, .4));
+    const key = new THREE.DirectionalLight(0xfff0d0, 2.2); key.position.set(3, 4, 5); scene.add(key);
+    const warm = new THREE.PointLight(0xffb36b, 18, 12); warm.position.set(-2.5, -1, 3); scene.add(warm);
+
+    // Halo and rays behind the star
+    const sprite = (draw) => { const c = document.createElement("canvas"); c.width = c.height = 256; draw(c.getContext("2d")); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+    const glowT = sprite(x => { const r = x.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, "rgba(255,226,160,.9)"); r.addColorStop(.25, "rgba(255,200,120,.35)"); r.addColorStop(1, "rgba(255,180,90,0)"); x.fillStyle = r; x.fillRect(0, 0, 256, 256); });
+    const raysT = sprite(x => { x.translate(128, 128); for (let i = 0; i < 24; i++) { x.rotate(Math.PI * 2 / 24); const gr = x.createLinearGradient(0, 0, 0, -128); gr.addColorStop(0, "rgba(255,230,170,.5)"); gr.addColorStop(1, "rgba(255,230,170,0)"); x.fillStyle = gr; x.beginPath(); x.moveTo(-3, 0); x.lineTo(0, -128 * (i % 2 ? .7 : 1)); x.lineTo(3, 0); x.fill(); } });
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); glow.scale.setScalar(4.2); glow.position.z = -1; glow.material.opacity = .8;
+    const rays = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.6), new THREE.MeshBasicMaterial({ map: raysT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .7 })); rays.position.z = -1.2;
+    scene.add(glow, rays);
+
+    // Snow around the star
+    const N = 260, pos = new Float32Array(N * 3), spd = new Float32Array(N);
+    for (let i = 0; i < N; i++) { pos.set([(Math.random() - .5) * 9, (Math.random() - .5) * 9, (Math.random() - .5) * 4], i * 3); spd[i] = .3 + Math.random() * .6; }
+    const sg = new THREE.BufferGeometry(); sg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const flakeT = sprite(x => { const r = x.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = r; x.fillRect(0, 0, 256, 256); });
+    const snow = new THREE.Points(sg, new THREE.PointsMaterial({ size: .09, map: flakeT, transparent: true, depthWrite: false, opacity: .85 }));
+    scene.add(snow);
+
+    function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+    addEventListener("resize", resize); resize();
+    stage.classList.add("ok");
+
+    let tx = 0, ty = 0, visible = false;
+    stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5) * .6; ty = ((e.clientY - r.top) / r.height - .5) * .4; });
+    stage.addEventListener("pointerleave", () => { tx = ty = 0; });
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
+    const clock = new THREE.Clock(); let last = 0;
+    renderer.setAnimationLoop(() => {
+      if (!visible || document.hidden) return;
+      const t = clock.getElapsedTime(), dt = Math.min(.05, t - last); last = t;
+      if (!reduce) {
+        g.rotation.y += (Math.sin(t * .5) * .55 + tx - g.rotation.y) * .04;
+        g.rotation.x += (ty - g.rotation.x) * .05;
+        g.position.y = Math.sin(t * .9) * .08;
+        rays.rotation.z = t * .05; glow.material.opacity = .7 + Math.sin(t * 1.7) * .12;
+        const p = sg.attributes.position.array;
+        for (let i = 0; i < N; i++) { p[i * 3 + 1] -= spd[i] * dt; p[i * 3] += Math.sin(t + i) * .002; if (p[i * 3 + 1] < -4.5) p[i * 3 + 1] = 4.5; }
+        sg.attributes.position.needsUpdate = true;
+      }
+      renderer.render(scene, camera);
+    });
+  }
+}
 </script>
 </body>
 </html>

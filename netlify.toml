@@ -1,8 +1,18 @@
-# Netlify publishes the "site" folder; the admin page lives at /admin
+# Netlify publishes the "site" folder. The admin ("пульт") lives at a secret path that starts with /pult- (see "Як запустити сайт.md").
+# The admin saves through the function in netlify/functions (reachable at /api/admin).
 [build]
   publish = "site"
+
+[functions]
+  directory = "netlify/functions"
 
 [[headers]]
   for = "/content/*"
   [headers.values]
     Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/pult-*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"

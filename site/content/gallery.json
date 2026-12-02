@@ -1,3 +1,76 @@
 {
-  "albums": []
+  "albums": [
+    {
+      "title": "Наш храм",
+      "date": "2026-12-02",
+      "kind": "Життя парафії",
+      "text": "Храм зовні і всередині: іконостас, розписи, дзвіниця, подвір’я.",
+      "photos": [
+        {
+          "image": "/img/church/church-front.webp",
+          "caption": "Храм Успіння"
+        },
+        {
+          "image": "/img/church/church-gate.webp",
+          "caption": "Вхід до храму"
+        },
+        {
+          "image": "/img/church/church-wide.webp",
+          "caption": "Храм і подвір’я"
+        },
+        {
+          "image": "/img/church/bell-tower.webp",
+          "caption": "Дзвіниця"
+        },
+        {
+          "image": "/img/church/chapel.webp",
+          "caption": "Каплиця на подвір’ї"
+        },
+        {
+          "image": "/img/church/iconostasis.webp",
+          "caption": "Іконостас"
+        },
+        {
+          "image": "/img/church/iconostasis-2.webp",
+          "caption": "Іконостас"
+        },
+        {
+          "image": "/img/church/altar.webp",
+          "caption": "Перед іконостасом"
+        },
+        {
+          "image": "/img/church/sanctuary.webp",
+          "caption": "Біля вівтаря"
+        },
+        {
+          "image": "/img/church/ceiling.webp",
+          "caption": "Розпис стелі"
+        },
+        {
+          "image": "/img/church/chandelier.webp",
+          "caption": "Панікадило"
+        },
+        {
+          "image": "/img/church/crucifix.webp",
+          "caption": "Розп’яття"
+        },
+        {
+          "image": "/img/church/shroud.webp",
+          "caption": "Плащаниця"
+        },
+        {
+          "image": "/img/church/banner.webp",
+          "caption": "Хоругва"
+        },
+        {
+          "image": "/img/church/walls.webp",
+          "caption": "Розписи на стінах"
+        },
+        {
+          "image": "/img/church/church-side.webp",
+          "caption": "Храм збоку"
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Церковний календар — Храм Успіння, Ганьківці</title>
+<meta name="description" content="Православний календар ПЦУ (новий стиль): свята, пости, вірш дня і богослужіння в храмі Успіння, с. Ганьківці.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..600;1,7..72,200..500&family=Commissioner:wght@400;500;600&display=swap">
+<style>
+/* Concept: an old tear-off church calendar hanging on a log wall in winter. Each day is a sheet; turning a day flips it.
+   Red marks great feasts the way printed church calendars do; ember marks services in our church. */
+:root {
+  --night: #1C2A33; --slate: #3D4E5A; --fog: #DDE3E6; --snow: #F8FAFB; --ember: #E07A3F; --deep: #0f181e;
+  --feast: #a8281e; --gilt: #b8913f; --fast: #6d5a86; --paper: #fbf7ee; --ink: #1C2A33; --muted: #4c5c67;
+  --font-display: "Literata", Georgia, serif; --font-body: "Commissioner", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --section: clamp(64px, 10vw, 128px);
+  --ease: cubic-bezier(.22, 1.2, .36, 1); --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --lift: 0 1px 2px rgb(28 42 51 / .06), 0 8px 24px -8px rgb(28 42 51 / .18);
+  --float: 0 2px 4px rgb(15 24 30 / .2), 0 30px 70px -24px rgb(15 24 30 / .6);
+  font-size: 112.5%;
+}
+:root.big { font-size: 131.25%; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--snow); color: var(--ink); font-family: var(--font-body); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 300; letter-spacing: -.03em; line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem, 6.5vw, 4rem); }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 22px; border-radius: 999px; font: 600 1rem var(--font-body); text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: transform .5s var(--ease); }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.97); }
+.btn.ghost { background: rgb(248 250 251 / .08); color: var(--snow); border-color: rgb(248 250 251 / .45); }
+.btn.dark { background: var(--night); color: var(--snow); box-shadow: var(--lift); }
+.btn.line { background: #fff; color: var(--night); border-color: rgb(61 78 90 / .3); }
+.bar { position: fixed; z-index: 40; top: 0; left: 0; right: 0; padding-top: env(safe-area-inset-top, 0px); color: var(--snow); transition: background-color .4s ease; }
+.bar.solid { background: rgb(28 42 51 / .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.bar .wrap { display: flex; align-items: center; gap: 8px; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; min-width: 0; }
+.brand b { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; white-space: nowrap; }
+.tool { min-width: 48px; min-height: 48px; padding: 0 12px; border-radius: 999px; cursor: pointer; flex: none; border: 1px solid rgb(248 250 251 / .4); background: rgb(15 24 30 / .35); color: var(--snow); font: 600 .95rem var(--font-body); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: transform .4s var(--ease); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.tool:hover { transform: translateY(-1px); }
+.tool:active { transform: scale(.95); }
+.tool[aria-pressed="true"] { background: var(--snow); color: var(--night); }
+@media (max-width: 440px) { .brand b { display: none; } }
+
+/* ---------- HERO with the tear-off sheet ---------- */
+.hero { position: relative; overflow: hidden; color: var(--snow); padding: calc(env(safe-area-inset-top, 0px) + 96px) 0 0;
+  background: radial-gradient(40% 30% at 80% 12%, rgb(255 236 190 / .22), transparent 70%), radial-gradient(60% 40% at 15% 40%, rgb(61 78 90 / .8), transparent 70%), linear-gradient(180deg, #0b1319 0%, #1C2A33 60%, #3D4E5A 100%); }
+.hero .wrap { position: relative; z-index: 2; display: grid; gap: 28px; justify-items: center; text-align: center; padding-bottom: 120px; }
+.hero h1 { font-size: clamp(2.4rem, 8vw, 5rem); font-weight: 200; }
+.hero .sub { opacity: .8; max-width: 42ch; margin-top: -12px; }
+.hero svg.hills { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 160px; z-index: 1; }
+.hero .bstar { position: absolute; z-index: 1; right: 9%; bottom: 96px; width: 64px; color: #ffe9b8; filter: drop-shadow(0 0 18px rgb(255 220 150 / .8)); animation: twinkle 5s ease-in-out infinite; }
+@keyframes twinkle { 50% { transform: scale(.88) rotate(8deg); opacity: .75; } }
+
+.pad { position: relative; width: min(420px, 100%); perspective: 1400px; }
+.pad::before { /* the nail and the binding of the pad */
+  content: ""; position: absolute; z-index: 3; left: 50%; top: -14px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e8e2d6, #6f6655); box-shadow: 0 3px 6px rgb(0 0 0 / .4); }
+.stack { position: absolute; inset: 10px -6px -10px 6px; border-radius: 10px 10px 18px 18px; background: #e9e1cf; box-shadow: 0 1px 0 #d8cdb5, 0 2px 0 #f3ecdc, 0 3px 0 #d8cdb5, var(--float); }
+.sheet-day { position: relative; z-index: 2; border-radius: 10px 10px 18px 18px; background: var(--paper); color: var(--ink); overflow: hidden; transform-origin: 50% 0; box-shadow: 0 1px 2px rgb(0 0 0 / .15);
+  display: grid; text-align: center; }
+.sheet-day.turn-next { animation: tearNext .75s var(--ease-out); }
+.sheet-day.turn-prev { animation: tearPrev .75s var(--ease-out); }
+@keyframes tearNext { 0% { transform: rotateX(0); opacity: 1; } 45% { transform: rotateX(80deg); opacity: .2; } 46% { transform: rotateX(-30deg); opacity: .2; } 100% { transform: none; opacity: 1; } }
+@keyframes tearPrev { 0% { transform: rotateX(0); opacity: 1; } 45% { transform: rotateX(-60deg); opacity: .2; } 46% { transform: rotateX(30deg); opacity: .2; } 100% { transform: none; opacity: 1; } }
+.sheet-top { background: var(--night); color: var(--snow); padding: 18px 16px 12px; display: grid; gap: 2px; }
+.sheet-top.great { background: var(--feast); }
+.sheet-top b { font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; letter-spacing: .02em; text-transform: capitalize; }
+.sheet-top span { font-size: .95rem; opacity: .85; }
+.sheet-num { font-family: var(--font-display); font-weight: 200; font-size: clamp(7rem, 30vw, 10rem); line-height: .9; letter-spacing: -.05em; margin-top: 16px; font-variant-numeric: lining-nums; }
+.sheet-num.red { color: var(--feast); }
+.sheet-dow { font-size: 1.15rem; font-weight: 600; text-transform: capitalize; color: var(--slate); }
+.sheet-body { display: grid; gap: 12px; padding: 18px 24px 26px; }
+.feast-line { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.3; }
+.feast-line.great { color: var(--feast); font-weight: 500; }
+.feast-line.major { color: #7a5c18; }
+.feast-line.saint, .feast-line.sunday, .feast-line.day { font-size: 1.15rem; color: var(--ink); }
+.feast-desc { font-size: 1rem; line-height: 1.55; color: var(--muted); margin-top: -4px; }
+.fast-pill { justify-self: center; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgb(109 90 134 / .12); color: var(--fast); font-weight: 600; font-size: .95rem; }
+.fast-pill.none { background: rgb(61 78 90 / .08); color: var(--muted); }
+.svc-on { display: grid; gap: 6px; padding: 14px; border-radius: 14px; background: rgb(224 122 63 / .12); text-align: left; }
+.svc-on b { color: #a24c1c; }
+.sheet-verse { border-top: 1px dashed rgb(61 78 90 / .3); padding-top: 12px; font-family: var(--font-display); font-style: italic; color: var(--muted); font-size: 1.05rem; }
+.sheet-verse a { font-style: normal; font-family: var(--font-body); font-weight: 600; color: var(--feast); }
+.day-nav { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+/* ---------- MONTH ---------- */
+.month { padding-block: var(--section); background: var(--snow); }
+.month .wrap { display: grid; gap: 22px; }
+.month-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.month-head h2 { text-transform: capitalize; }
+.arrows { display: flex; gap: 8px; }
+.arrows button { width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid rgb(61 78 90 / .3); background: #fff; font-size: 1.4rem; cursor: pointer; color: var(--night); transition: transform .4s var(--ease); }
+.arrows button:hover { transform: translateY(-2px); }
+.arrows button:active { transform: scale(.94); }
+.grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.dow { text-align: center; font-size: .82rem; font-weight: 600; color: var(--muted); padding-bottom: 4px; }
+.dow:last-child { color: var(--feast); }
+.cell { position: relative; aspect-ratio: 1 / 1.1; min-height: 48px; border-radius: 12px; border: 1px solid rgb(61 78 90 / .12); background: #fff; display: grid; align-content: start; justify-items: start; padding: 6px; cursor: pointer; font: inherit; color: var(--ink); text-align: left; transition: transform .35s var(--ease); overflow: hidden; }
+.cell:hover { transform: translateY(-2px); border-color: var(--slate); }
+.cell:active { transform: scale(.95); }
+.cell.out { opacity: .35; }
+.cell .d { font-family: var(--font-display); font-size: 1.15rem; line-height: 1; }
+.cell.sun .d { color: var(--feast); }
+.cell.fast { background: linear-gradient(0deg, rgb(109 90 134 / .12) 0 22%, #fff 22%); }
+.cell.great { background: var(--feast); border-color: var(--feast); color: #fff; }
+.cell.great .d { color: #fff; }
+.cell.major { box-shadow: inset 0 0 0 2px var(--gilt); }
+.cell.today { outline: 3px solid var(--ember); outline-offset: 1px; }
+.cell[aria-pressed="true"] { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgb(28 42 51 / .5); border-color: var(--night); }
+/* On phones the feast name is tiny but still there: two short lines at most */
+.cell .t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: break-word; hyphens: manual;
+  font-size: .58rem; font-weight: 600; line-height: 1.15; margin-top: 3px; letter-spacing: -.02em; opacity: .95; }
+.cell .svc { position: absolute; right: 5px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 0 3px rgb(224 122 63 / .25); }
+@media (max-width: 759px) { .grid { gap: 3px; } .cell { padding: 5px 2px; aspect-ratio: auto; min-height: 60px; justify-items: center; text-align: center; } }
+@media (min-width: 760px) { .cell { aspect-ratio: auto; min-height: 104px; padding: 10px; } .cell .t { font-size: .78rem; font-weight: 400; } .grid { gap: 8px; } }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 22px; color: var(--muted); font-size: .95rem; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { width: 18px; height: 18px; border-radius: 5px; display: inline-block; }
+
+/* ---------- LISTS ---------- */
+.lists { padding-block: var(--section); background: var(--fog); }
+.lists .wrap { display: grid; gap: 40px; }
+.cols { display: grid; gap: 24px; }
+.card { display: grid; gap: 14px; align-content: start; padding: 26px; border-radius: 24px; background: #fff; box-shadow: var(--lift); }
+.card h3 { font-size: 1.7rem; }
+.rows { list-style: none; margin: 0; padding: 0; display: grid; }
+.rows li { display: grid; grid-template-columns: 5.6rem 1fr; gap: 14px; padding-block: 12px; border-top: 1px solid rgb(61 78 90 / .14); align-items: baseline; }
+.rows li b { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; }
+.rows .great b { color: var(--feast); }
+.rows small { display: block; color: var(--muted); font-size: .9rem; }
+.rows .d { font-weight: 600; font-size: .95rem; }
+.fast-bar { height: 12px; border-radius: 999px; background: rgb(109 90 134 / .15); overflow: hidden; }
+.fast-bar i { display: block; height: 100%; background: linear-gradient(90deg, #8f7aa8, var(--fast)); border-radius: inherit; transform-origin: left; transform: scaleX(var(--k, 0)); transition: transform 1.2s var(--ease-out); }
+.note { color: var(--muted); font-size: .95rem; }
+@media (min-width: 900px) { .cols { grid-template-columns: 1fr 1fr 1fr; } }
+
+footer { background: linear-gradient(180deg, #1C2A33, #0a1116); color: var(--snow); padding-block: 56px calc(40px + env(safe-area-inset-bottom, 0px)); }
+footer .wrap { display: grid; gap: 16px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sheet-day.turn-next, .sheet-day.turn-prev, .hero .bstar { animation: none; }
+  .btn, .tool, .cell, .arrows button, .fast-bar i { transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="34" height="30" viewBox="0 0 34 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 28h26M8 28v-8h18v8M4 20l5-4h16l5 4M11 16v-4h12v4M14 12V9h6v3M13 9l4-5 4 5M17 4V1M15.5 2.2h3M10 12l1.5-2.2L13 12M21 12l1.5-2.2L24 12M15.5 28v-4h3v4"/></svg>
+      <b>Храм Успіння</b>
+    </a>
+    <button type="button" class="tool" id="size-btn" aria-pressed="false" aria-label="Більший шрифт">Aa</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Сьогодні в церковному календарі">
+    <svg class="bstar" viewBox="-50 -50 100 100" aria-hidden="true"><path fill="currentColor" d="M0-48 9-22 34-34 22-9 48 0 22 9 34 34 9 22 0 48-9 22-34 34-22 9-48 0-22-9-34-34-9-22Z"/></svg>
+    <div class="wrap">
+      <h1>Церковний календар</h1>
+      <p class="sub">Православна церква України, новий стиль. Свята, пости і служби в нашому храмі.</p>
+      <div class="pad">
+        <div class="stack" aria-hidden="true"></div>
+        <article class="sheet-day" id="sheet" aria-live="polite"></article>
+      </div>
+      <div class="day-nav">
+        <button type="button" class="btn ghost" id="prev-day">Вчора</button>
+        <button type="button" class="btn ghost" id="today-btn">Сьогодні</button>
+        <button type="button" class="btn ghost" id="next-day">Завтра</button>
+      </div>
+    </div>
+    <svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 Q240 40 480 80 T960 70 T1440 60 V160 H0Z" fill="#c9d4dc"/><path d="M0 120 Q300 80 620 112 T1440 100 V160 H0Z" fill="#e7edf0"/><path d="M0 140 Q360 118 760 138 T1440 132 V160 H0Z" fill="#F8FAFB"/></svg>
+  </section>
+
+  <section class="month" id="month">
+    <div class="wrap">
+      <div class="month-head">
+        <h2 id="m-title">Грудень</h2>
+        <div class="arrows"><button type="button" id="m-prev" aria-label="Попередній місяць">‹</button><button type="button" id="m-next" aria-label="Наступний місяць">›</button></div>
+      </div>
+      <div class="grid" id="grid" role="grid" aria-label="Дні місяця"></div>
+      <div class="legend">
+        <span><i style="background:var(--feast)"></i>Велике свято</span>
+        <span><i style="box-shadow:inset 0 0 0 2px var(--gilt);background:#fff"></i>Свято</span>
+        <span><i style="background:rgb(109 90 134 / .3)"></i>Піст</span>
+        <span><i style="background:var(--ember);border-radius:50%"></i>Служба в нашому храмі</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="lists">
+    <div class="wrap">
+      <div class="cols">
+        <div class="card">
+          <h3>Найближчі свята</h3>
+          <ul class="rows" id="upcoming"></ul>
+        </div>
+        <div class="card">
+          <h3>Служби в храмі</h3>
+          <ul class="rows" id="services"></ul>
+          <p class="note" id="services-empty">Розклад на найближчі дні додасть адміністратор храму. Постійно: Божественна Літургія щонеділі.</p>
+        </div>
+        <div class="card">
+          <h3>Пости <span id="fast-year"></span></h3>
+          <div id="fast-now"></div>
+          <ul class="rows" id="fasts"></ul>
+        </div>
+      </div>
+      <p class="note">Календар складено за новим стилем, яким Православна церква України користується з 1 вересня 2023 року. Перехідні свята пораховано від Великодня. Повний перелік пам’ятей святих і читань дня: <a href="https://pravoslavie.if.ua/" target="_blank" rel="noopener">сайт Івано-Франківської єпархії</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Храм Успіння <em>Пресвятої Богородиці</em></h2>
+    <p>Православна церква України · село Ганьківці</p>
+    <div class="links">
+      <a class="btn ghost" href="index.html">Головна</a>
+      <a class="btn ghost" href="bible.html">Біблія</a>
+      <a class="btn ghost" href="notes.html">Записки</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/orthodox.js"></script>
+<script src="js/site.js" defer></script>
+<script>
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const sizeBtn = document.getElementById("size-btn");
+function setBig(on) { document.documentElement.classList.toggle("big", on); sizeBtn.setAttribute("aria-pressed", on); store.set("church-big", on ? "1" : "0"); }
+sizeBtn.onclick = () => setBig(!document.documentElement.classList.contains("big"));
+setBig(store.get("church-big") === "1");
+const bar = document.getElementById("bar");
+addEventListener("scroll", () => bar.classList.toggle("solid", scrollY > 200), { passive: true });
+
+const O = window.Orthodox, esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const today = O.day0(new Date());
+let sel = today, view = new Date(today.getFullYear(), today.getMonth(), 1), services = [], regular = [];
+
+/* Services from the admin, grouped by date */
+const byDate = () => services.reduce((m, s) => ((m[s.date] ||= []).push(s), m), {});
+let svcMap = {};
+
+function sheetHTML(d) {
+  const info = O.dayInfo(d), great = info.feasts.some(f => f.rank === "great");
+  const red = great || d.getDay() === 0;
+  const fast = info.fast ? `<span class="fast-pill">${esc(info.fast.name)}${info.fast.strict ? ", строгий" : ""}</span>` : `<span class="fast-pill none">Посту немає</span>`;
+  const feasts = info.feasts.map(f => `<p class="feast-line ${f.rank}">${esc(f.name)}</p>${f.desc ? `<p class="feast-desc">${esc(f.desc)}</p>` : ""}`).join("");
+  const svc = (svcMap[O.iso(d)] || []).sort((a, b) => a.time.localeCompare(b.time));
+  const svcHTML = svc.length ? `<div class="svc-on">${svc.map(s => `<span><b>${esc(s.time)}</b> ${esc(s.title)}${s.note ? `, <small>${esc(s.note)}</small>` : ""}</span>`).join("")}</div>` : "";
+  const v = O.verseOfDay(d);
+  const rel = O.diffDays(d, today), relTxt = rel === 0 ? "Сьогодні" : rel === 1 ? "Завтра" : rel === -1 ? "Вчора" : `${d.getFullYear()} рік`;
+  return `<div class="sheet-top${great ? " great" : ""}"><b>${O.MONTHS[d.getMonth()]}</b><span>${relTxt}</span></div>
+    <p class="sheet-num${red ? " red" : ""}">${d.getDate()}</p>
+    <p class="sheet-dow">${O.DAYS[d.getDay()]}</p>
+    <div class="sheet-body">${feasts || `<p class="feast-line day">Будній день</p>`}${fast}${svcHTML}
+      <p class="sheet-verse">«${esc(v.text)}» <a href="${O.verseUrl(v.ref)}" target="_blank" rel="noopener">${esc(v.label)}</a></p></div>`;
+}
+const sheet = document.getElementById("sheet");
+function showDay(d, dir) {
+  sel = O.day0(d);
+  if (!reduce && dir) {
+    sheet.classList.remove("turn-next", "turn-prev"); void sheet.offsetWidth;
+    sheet.classList.add(dir > 0 ? "turn-next" : "turn-prev");
+    setTimeout(() => { sheet.innerHTML = sheetHTML(sel); }, 330);
+  } else sheet.innerHTML = sheetHTML(sel);
+  if (sel.getMonth() !== view.getMonth() || sel.getFullYear() !== view.getFullYear()) view = new Date(sel.getFullYear(), sel.getMonth(), 1);
+  renderMonth();
+}
+document.getElementById("prev-day").onclick = () => showDay(O.addDays(sel, -1), -1);
+document.getElementById("next-day").onclick = () => showDay(O.addDays(sel, 1), 1);
+document.getElementById("today-btn").onclick = () => showDay(today, O.diffDays(today, sel) >= 0 ? 1 : -1);
+
+/* Long words get a soft hyphen after a vowel near the middle, so a phone cell can wrap "Спири-дона" */
+const VOW = "аеєиіїоуюяАЕЄИІЇОУЮЯ";
+const hyph = t => t.split(" ").map(w => {
+  if (w.length < 8) return w;
+  const mid = w.length / 2;
+  let best = -1;
+  for (let i = 3; i <= w.length - 3; i++) if (VOW.includes(w[i - 1]) && !VOW.includes(w[i]) && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) best = i;
+  return best < 0 ? w : w.slice(0, best) + "­" + w.slice(best);
+}).join(" ");
+function renderMonth() {
+  document.getElementById("m-title").textContent = `${O.MONTHS[view.getMonth()]} ${view.getFullYear()}`;
+  const first = view, shift = (first.getDay() + 6) % 7, start = O.addDays(first, -shift);
+  let html = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Нд"].map(d => `<div class="dow" role="columnheader">${d}</div>`).join("");
+  for (let i = 0; i < 42; i++) {
+    const d = O.addDays(start, i);
+    if (i === 35 && d.getMonth() !== view.getMonth()) break;
+    const info = O.dayInfo(d), top = info.feasts.find(f => f.rank !== "sunday");
+    const cls = ["cell", d.getMonth() !== view.getMonth() && "out", d.getDay() === 0 && "sun",
+      info.fast && info.fast.id !== "weekly" && "fast", top && top.rank === "great" && "great", top && top.rank === "major" && "major", +d === +today && "today"].filter(Boolean).join(" ");
+    const svc = svcMap[O.iso(d)];
+    const label = `${d.getDate()} ${O.MONTHS_OF[d.getMonth()]}${top ? ", " + top.name : ""}${svc ? ", є служба" : ""}`;
+    html += `<button type="button" class="${cls}" data-iso="${O.iso(d)}" aria-pressed="${+d === +sel}" aria-label="${esc(label)}"><span class="d">${d.getDate()}</span>${top ? `<span class="t">${hyph(esc(top.short || top.name.split(".")[0]))}</span>` : ""}${svc ? `<span class="svc"></span>` : ""}</button>`;
+  }
+  document.getElementById("grid").innerHTML = html;
+}
+document.getElementById("grid").onclick = e => {
+  const c = e.target.closest(".cell"); if (!c) return;
+  const d = new Date(c.dataset.iso + "T00:00"), dir = O.diffDays(d, sel);
+  showDay(d, dir === 0 ? 0 : dir);
+  if (innerWidth < 900) document.querySelector(".pad").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+};
+document.getElementById("m-prev").onclick = () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); renderMonth(); };
+document.getElementById("m-next").onclick = () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderMonth(); };
+
+function renderLists() {
+  const plural = O.plural;
+  document.getElementById("upcoming").innerHTML = O.upcoming(today, 7).map(f => {
+    const n = O.diffDays(f.date, today);
+    return `<li class="${f.rank}"><span class="d">${f.date.getDate()} ${O.MONTHS_OF[f.date.getMonth()]}</span><span><b>${esc(f.name)}</b><small>${n === 0 ? "сьогодні" : `через ${n} ${plural(n, "день", "дні", "днів")}`}</small></span></li>`;
+  }).join("");
+
+  const upcomingSvc = services.filter(s => s.date >= O.iso(today)).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(0, 8);
+  document.getElementById("services").innerHTML = upcomingSvc.map(s => { const d = new Date(s.date + "T00:00"); return `<li><span class="d">${d.getDate()} ${O.MONTHS_OF[d.getMonth()]}<br>${esc(s.time)}</span><span><b>${esc(s.title)}</b><small>${O.DAYS[d.getDay()]}${s.note ? ", " + esc(s.note) : ""}</small></span></li>`; }).join("") ||
+    regular.map(s => `<li><span class="d">${esc(s.time)}</span><span><b>${esc(s.title)}</b><small>${esc(s.day)}${s.note ? ", " + esc(s.note) : ""}</small></span></li>`).join("");
+  document.getElementById("services-empty").hidden = upcomingSvc.length > 0;
+
+  // Fasts of the coming church year
+  const y = today.getFullYear(), P = O.pascha, list = [];
+  const add = (name, a, b) => list.push({ name, a, b });
+  [y, y + 1].forEach(yy => {
+    add("Великий піст", O.addDays(P(yy), -48), O.addDays(P(yy), -1));
+    const ps = O.addDays(P(yy), 57), pe = new Date(yy, 5, 28); if (ps <= pe) add("Петрів піст", ps, pe);
+    add("Успенський піст", new Date(yy, 7, 1), new Date(yy, 7, 14));
+    add("Різдвяний піст", new Date(yy, 10, 15), new Date(yy, 11, 24));
+  });
+  const shown = list.filter(f => f.b >= today).sort((a, b) => a.a - b.a).slice(0, 4);
+  const fmt = d => `${d.getDate()} ${O.MONTHS_OF[d.getMonth()]}`;
+  document.getElementById("fasts").innerHTML = shown.map(f => `<li><span class="d">${fmt(f.a)}</span><span><b>${f.name}</b><small>до ${fmt(f.b)} ${f.b.getFullYear()}</small></span></li>`).join("");
+  const now = O.fastOf(today);
+  if (now && now.from) {
+    const total = O.diffDays(now.to, now.from) + 1, day = O.diffDays(today, now.from) + 1;
+    document.getElementById("fast-now").innerHTML = `<p><b>${now.name}</b>: день ${day} із ${total}</p><div class="fast-bar"><i style="--k:0"></i></div>`;
+    requestAnimationFrame(() => setTimeout(() => document.querySelector(".fast-bar i").style.setProperty("--k", day / total), 200));
+  }
+  document.getElementById("fast-year").textContent = "";
+}
+
+async function load() {
+  try { const r = await fetch("content/services.json", { cache: "no-store" }); if (r.ok) { const j = await r.json(); services = (j.week || []).filter(s => s.date && s.time); regular = j.regular || []; } } catch (e) {}
+  svcMap = byDate();
+  showDay(sel, 0); renderLists();
+}
+showDay(today, 0); renderLists(); load();
+</script>
+</body>
+</html>
