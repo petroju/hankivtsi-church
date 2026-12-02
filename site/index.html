@@ -410,6 +410,17 @@ footer small { opacity: .65; }
 @media (min-width: 900px) { .xmas .wrap { grid-template-columns: 1.1fr 1fr; } .star-stage { order: 0; } }
 
 /* ---------- TODAY ---------- */
+/* ---------- APP: install «Біблія» from the site ---------- */
+.getapp { background: var(--snow); padding-block: 0 clamp(40px, 6vw, 72px); }
+.getapp-card { display: grid; grid-template-columns: 76px 1fr; gap: 14px 18px; align-items: center; padding: 22px; border-radius: 24px; color: var(--snow); text-decoration: none;
+  background: radial-gradient(80% 120% at 100% 0%, rgb(224 122 63 / .28), transparent 60%), linear-gradient(160deg, #1C2A33, #0f181e); box-shadow: 0 24px 48px -24px rgb(15 24 30 / .7); transition: transform .5s var(--ease); }
+.getapp-card:hover { transform: translateY(-3px); }
+.getapp-card:active { transform: scale(.98); }
+.getapp-card img { width: 76px; height: 76px; border-radius: 18px; box-shadow: 0 0 0 1px rgb(248 250 251 / .15), 0 12px 28px -10px rgb(0 0 0 / .8); }
+.getapp-card b { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.15; display: block; }
+.getapp-card small { display: block; margin-top: 4px; font-size: 1rem; color: rgb(248 250 251 / .8); }
+.getapp-card .btn { grid-column: 1 / -1; justify-self: start; }
+@media (min-width: 760px) { .getapp-card { grid-template-columns: 88px 1fr auto; } .getapp-card img { width: 88px; height: 88px; } .getapp-card .btn { grid-column: auto; } }
 .today { background: var(--snow); padding-block: 8px clamp(40px, 6vw, 72px); }
 .today .wrap { display: grid; gap: 16px; }
 .today-card { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding: 18px 22px; border-radius: 24px; background: #fff; box-shadow: var(--lift); text-decoration: none; color: var(--ink); border: 1px solid rgb(61 78 90 / .08); transition: transform .5s var(--ease); }
@@ -545,6 +556,17 @@ footer small { opacity: .65; }
         <blockquote id="td-verse"></blockquote>
         <figcaption><a id="td-ref" href="bible.html"></a> · <a href="bible.html">ще вірші</a></figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- APP: the Bible page installs as a phone app -->
+  <section class="getapp" aria-label="Програма «Біблія»">
+    <div class="wrap">
+      <a class="getapp-card" href="bible.html#app">
+        <img src="img/app/bible-192.png" alt="" width="88" height="88" loading="lazy">
+        <span><b>Програма «Біблія» на ваш телефон</b><small>Вірш дня, читання на сьогодні і плани. Встановлюється прямо з сайту, безкоштовно.</small></span>
+        <span class="btn ember">Встановити програму</span>
+      </a>
     </div>
   </section>
 

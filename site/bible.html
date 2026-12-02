@@ -99,6 +99,10 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .app h2 { font-size: clamp(1.9rem, 6vw, 2.8rem); }
 .app p { color: rgb(248 250 251 / .8); max-width: 52ch; }
 .app ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; color: rgb(248 250 251 / .88); }
+.stores { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn.store { gap: 10px; background: var(--night); color: var(--snow); box-shadow: 0 10px 24px -12px rgb(28 42 51 / .7); }
+.btn.store:hover { transform: translateY(-2px); }
+.btn.store:active { transform: scale(.97); }
 .app .done-note { color: #f3b48c; font-weight: 600; }
 @media (min-width: 900px) { .app .wrap { grid-template-columns: 1fr 1fr; column-gap: 56px; } }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -247,6 +251,11 @@ footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
     <div class="wrap">
       <h2>Книги Біблії</h2>
       <p class="lead">Торкніться книги, щоб відкрити її в застосунку Bible App (YouVersion). Переклад Івана Огієнка, а неканонічні книги в перекладі Рафаїла Турконяка.</p>
+      <p class="lead" style="margin-top:-4px">Ще немає цього застосунку? Він безкоштовний, завантажте його:</p>
+      <div class="stores">
+        <a class="btn store" href="https://play.google.com/store/apps/details?id=com.sirma.mobile.bible.android" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l10.4-10-10.4-10c-.5-.2-1 .1-1 .6zm12.6 8.4 2.7-2.6 2.6 1.5c.7.4.7 1.4 0 1.8l-2.6 1.5-2.7-2.2zm-.9-.9L6.6 1.5l9.9 5.7-.8 2.9zm0 1.8.8 2.9-9.9 5.7 9.1-8.6z"/></svg>Bible App для Android</a>
+        <a class="btn store" href="https://apps.apple.com/app/bible/id282935706" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Bible App для iPhone</a>
+      </div>
       <details open><summary>Новий Завіт</summary><div class="book-grid" id="nt"></div></details>
       <details><summary>Старий Завіт</summary><div class="book-grid" id="ot"></div></details>
       <details><summary>Неканонічні книги Старого Завіту</summary>
