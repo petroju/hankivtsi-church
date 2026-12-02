@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Біблія — Храм Успіння, Ганьківці</title>
 <meta name="description" content="Вірш дня, вірші на кожну потребу і плани читання Біблії: про любов, Різдвяний піст, Великий піст.">
 <link rel="manifest" href="bible.webmanifest">
@@ -66,6 +66,13 @@ a { color: inherit; }
 .hero-head { position: relative; z-index: 2; text-align: center; padding: calc(env(safe-area-inset-top, 0px) + 92px) 20px 0; display: grid; gap: 10px; justify-items: center; }
 .hero-head h1 { font-size: clamp(2.8rem, 10vw, 6rem); font-weight: 200; }
 .hero-head p { opacity: .82; max-width: 36ch; }
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+.read-today { margin-top: 8px; display: grid; gap: 6px; justify-items: center; padding: 16px 22px 18px; border-radius: 22px; width: min(460px, 100%);
+  background: rgb(248 250 251 / .1); border: 1px solid rgb(248 250 251 / .22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.read-today .rt-label { font-size: .85rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--ember); opacity: 1; margin: 0; }
+.read-today b { font-family: var(--font-display, "Literata", serif); font-size: 1.6rem; font-weight: 400; line-height: 1.2; }
+.read-today .rt-sub { font-size: 1rem; opacity: .85; margin: 0; }
+.read-today .btn { margin-top: 6px; }
 .stage { position: relative; z-index: 1; min-height: 46svh; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: pan-y; }
 .stage .fallback { position: absolute; inset: 0; display: grid; place-items: center; }
@@ -194,6 +201,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
     <div class="hero-head">
       <h1>Біблія</h1>
       <p>Слово Боже на кожен день. Торкніться книги, щоб перегорнути сторінку.</p>
+      <div class="read-today" id="read-today" aria-live="polite"></div>
     </div>
     <div class="stage" id="stage">
       <canvas id="book" aria-hidden="true"></canvas>
@@ -209,12 +217,12 @@ footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
     </div>
   </section>
 
-  <section class="topics" id="topics">
+  <section class="plans" id="plans">
     <div class="wrap">
-      <h2>Вірші про…</h2>
-      <p class="lead">Оберіть, що зараз на серці. Торкніться «Показати в книзі», і сторінка перегорнеться до цього вірша.</p>
-      <div class="chips" id="chips" role="group" aria-label="Теми"></div>
-      <div class="vlist" id="vlist"></div>
+      <h2>Плани читання</h2>
+      <p class="lead">Щодня один розділ. Позначайте прочитане галочкою, телефон запам’ятає, де ви зупинились.</p>
+      <div class="plan-grid" id="plan-grid"></div>
+      <div class="plan-body" id="plan-body" hidden></div>
     </div>
   </section>
 
@@ -235,15 +243,6 @@ footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
     </div>
   </section>
 
-  <section class="plans" id="plans">
-    <div class="wrap">
-      <h2>Плани читання</h2>
-      <p class="lead">Щодня один розділ. Позначайте прочитане галочкою, телефон запам’ятає, де ви зупинились.</p>
-      <div class="plan-grid" id="plan-grid"></div>
-      <div class="plan-body" id="plan-body" hidden></div>
-    </div>
-  </section>
-
   <section class="books" id="books">
     <div class="wrap">
       <h2>Книги Біблії</h2>
@@ -254,6 +253,14 @@ footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
         <p class="note" style="padding:0 24px">Православна Біблія містить ще 11 книг Старого Завіту. У перекладі Огієнка їх немає, тому вони відкриваються в перекладі Рафаїла Турконяка.</p>
         <div class="book-grid" id="dc"></div></details>
       <p class="note">Вірші на цій сторінці подано в перекладі Івана Огієнка. Сучасні переклади захищені авторським правом, тому повний текст відкривається в безкоштовному застосунку Bible App (YouVersion).</p>
+    </div>
+  </section>
+  <section class="topics" id="topics">
+    <div class="wrap">
+      <h2>Вірші про…</h2>
+      <p class="lead">Оберіть, що зараз на серці. Торкніться «Показати в книзі», і сторінка перегорнеться до цього вірша.</p>
+      <div class="chips" id="chips" role="group" aria-label="Теми"></div>
+      <div class="vlist" id="vlist"></div>
     </div>
   </section>
 </main>
@@ -425,6 +432,30 @@ document.getElementById("plan-body").addEventListener("click", e => {
 const seasonal = PLANS.find(p => !p.free && dayIndex(p) >= 0);
 if (seasonal) openPlan = seasonal.id;
 renderPlans(); renderPlanBody();
+
+/* ---------- Read today: changes by itself every day ---------- */
+function renderToday() {
+  const box = document.getElementById("read-today");
+  const p = PLANS.find(x => !x.free && dayIndex(x) >= 0) || PLANS.find(x => x.free && dayIndex(x) >= 0);
+  let ref, title, sub;
+  if (p) { const di = dayIndex(p); [ref, title] = p.days[di]; sub = `${p.title}, день ${di + 1} із ${p.days.length}`; }
+  else {
+    // Outside the fasts: the New Testament one chapter a day (260 chapters), going round all year
+    const NT_CH = [28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
+    const start = new Date(today.getFullYear(), 0, 1);
+    let n = O.diffDays(today, start) % 260, i = 0;
+    while (n >= NT_CH[i]) n -= NT_CH[i++];
+    ref = `${NT[i][0]}.${n + 1}`; title = ""; sub = "Новий Завіт, розділ на кожен день";
+  }
+  box.innerHTML = `<p class="rt-label">Сьогодні читаємо · ${today.getDate()} ${O.MONTHS_OF[today.getMonth()]}</p><b>${refName(ref)}</b>${title ? `<p class="rt-sub">${esc(title)}</p>` : ""}<p class="rt-sub" style="opacity:.7">${esc(sub)}</p><a class="btn ember" href="https://www.bible.com/uk/bible/186/${ref}.UBIO" target="_blank" rel="noopener">Читати розділ</a>`;
+}
+renderToday();
+// If the app stays open past midnight, show the new day when it comes back
+let dayShown = O.iso(new Date());
+document.addEventListener("visibilitychange", () => { if (!document.hidden && O.iso(new Date()) !== dayShown) location.reload(); });
+
+/* ---------- No pinch zoom (iOS Safari ignores user-scalable=no) ---------- */
+["gesturestart", "gesturechange"].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
 
 /* ---------- Install as an app ---------- */
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
