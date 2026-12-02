@@ -488,10 +488,6 @@ footer small { opacity: .65; }
       <h1><span><i>Храм Успіння</i></span><span><i><em>Пресвятої Богородиці</em></i></span></h1>
     </div>
     <div class="hero-bottom">
-      <a class="next" href="calendar.html" id="next-svc">
-        <span class="bell"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a1.3 1.3 0 0 1 1.3 1.3v.6A6.5 6.5 0 0 1 18.5 10v4.2l1.8 2.6c.4.6 0 1.2-.7 1.2H4.4c-.7 0-1.1-.6-.7-1.2l1.8-2.6V10a6.5 6.5 0 0 1 5.2-6.1v-.6A1.3 1.3 0 0 1 12 2zm-2.4 17h4.8a2.4 2.4 0 0 1-4.8 0z"/></svg></span>
-        <span><b id="next-title">Божественна Літургія</b><small id="next-when">щонеділі о 10:00</small></span>
-      </a>
       <div class="row">
         <a class="btn ember" href="https://www.youtube.com/@hankivtsi.cherch/streams" target="_blank" rel="noopener">Дивитися Літургію</a>
       </div>
@@ -823,15 +819,6 @@ async function loadData() {
       return `<li><b>${d.getDate()} ${MONTHS_OF[d.getMonth()]}, ${esc(s.time)}</b><div>${esc(s.title)}<br><span>${DAY_NAMES[d.getDay()]}${s.note ? ", " + esc(lc(s.note)) : ""}</span></div></li>`;
     }).join("");
     document.getElementById("week").hidden = false;
-  }
-  if (week.length) {
-    // The pill in the hero shows the nearest service the admin added
-    const n = week[0], d = new Date(n.date + "T00:00"), days = Math.round((d - today) / 864e5);
-    document.getElementById("next-title").textContent = n.title;
-    document.getElementById("next-when").textContent = `${days === 0 ? "сьогодні" : days === 1 ? "завтра" : DAY_NAMES[d.getDay()] + ", " + d.getDate() + " " + MONTHS_OF[d.getMonth()]} о ${n.time}`;
-  } else {
-    const sunday = svc && (svc.regular || []).find(s => /неділ/i.test(s.day));
-    if (sunday) { document.getElementById("next-title").textContent = sunday.title; document.getElementById("next-when").textContent = `щонеділі о ${sunday.time}`; }
   }
   const site = await loadJSON("content/site.json");
   if (site) {
