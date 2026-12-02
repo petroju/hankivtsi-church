@@ -1,10 +1,20 @@
-# Cloudflare Pages headers (the site is published from the "site" folder)
+# Cloudflare headers (the site is published from the "site" folder)
+# Photos and icons never change under the same name: phones keep them for a month.
+/img/church/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/img/app/*
+  Cache-Control: public, max-age=2592000
+/img/bishops/*
+  Cache-Control: public, max-age=604800
+/img/uploads/*
+  Cache-Control: public, max-age=2592000
+# Scripts: a day, then quietly checked in the background
+/js/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /content/*
   Cache-Control: no-cache
-
 /sw.js
   Cache-Control: no-cache
-
 /pult-*
   X-Robots-Tag: noindex, nofollow
   Referrer-Policy: no-referrer

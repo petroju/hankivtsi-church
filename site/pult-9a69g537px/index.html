@@ -289,12 +289,18 @@ $("save").onclick = async () => {
     // drop services older than 60 days so the list stays short
     const cutoff = isoOf(new Date(today.getTime() - 60 * 864e5));
     data.services.week = data.services.week.filter(s => s.date >= cutoff);
+    // an album with no name and no photos is never saved; one with photos but no name gets its kind as the name
+    const before = data.gallery.albums.length;
+    data.gallery.albums = data.gallery.albums
+      .filter(a => (a.title || "").trim() || (a.photos || []).length)
+      .map(a => (a.title || "").trim() ? a : { ...a, title: a.kind || "Фото" });
+    if (data.gallery.albums.length !== before) openAlbum = null;
     d.forEach(k => files.push({ path: FILES[k], text: JSON.stringify(data[k], null, 2) + "\n" }));
     const what = d.map(k => ({ services: "розклад", gallery: "фото", site: "контакти" }[k])).join(", ");
     await api({ action: "commit", files, message: `Пульт: ${what}` });
     uploads.forEach(p => newPhotos.delete(p));
     saved = JSON.parse(JSON.stringify(data));
-    toast("Збережено. Сайт оновиться приблизно за хвилину.");
+    toast("Збережено. Розклад і контакти вже на сайті; нові фото з’являться за кілька хвилин.");
     render();
   } catch (e) { toast(e.message, true); updateBar(); }
   btn.disabled = false; $("undo").disabled = false; prog.hidden = true; bar.style.transform = "scaleX(0)";
@@ -347,8 +353,8 @@ function renderServices() {
       <label class="f">Примітка<input type="text" data-reg="${i}" data-k="note" value="${esc(r.note)}"></label>
       <button class="btn danger small" type="button" data-act="reg-del" data-i="${i}">Прибрати</button></div>`).join("");
   return `<section class="panel">
-      <div class="panel-head"><h2>Найближчі служби</h2>${editing === "new" ? "" : `<button class="btn main" type="button" data-act="new"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Додати службу</button>`}</div>
-      <p class="hint">Що тут додасте, видно на головній («Цього тижня»), у церковному календарі і в блоці Різдва. Минулі служби зникають із сайту самі.</p>
+      <div class="panel-head"><h2>Служби на тиждень і далі</h2>${editing === "new" ? "" : `<button class="btn main" type="button" data-act="new"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Додати службу</button>`}</div>
+      <p class="hint">Що тут додасте, видно на головній у блоці «Служби цього тижня», у церковному календарі і в блоці Різдва. Минулі служби зникають із сайту самі.</p>
       ${editing === "new" ? serviceForm({ date: nextSunday(), time: "10:00", title: "Божественна Літургія", note: "" }, null) : ""}
       ${list}
       ${past.length ? `<details><summary class="hint" style="cursor:pointer;min-height:48px;display:flex;align-items:center">Минулі служби (${past.length})</summary><div class="day-group">${past.reverse().map(svcCard).join("")}</div></details>` : ""}
@@ -417,7 +423,7 @@ function renderHelp() {
     <li><b>Розклад → Додати службу.</b> Виберіть дату і час, торкніться назви служби, натисніть «Додати в розклад».</li>
     <li>Для служб, що повторюються, виберіть «Щотижня, 4 тижні».</li>
     <li><b>Фото → Новий альбом.</b> Напишіть назву і дату, торкніться «Додати фото» і виберіть фото з телефона.</li>
-    <li>Унизу з’явиться темна смуга. Натисніть <b>«Зберегти на сайті»</b>. Через хвилину зміни будуть на сайті.</li>
+    <li>Унизу з’явиться темна смуга. Натисніть <b>«Зберегти на сайті»</b>. Розклад і контакти з’являються на сайті за кілька секунд, нові фото — за кілька хвилин.</li>
     <li>Передумали? «Скасувати зміни» повертає все, як було.</li>
     <li>Фото людей додавайте лише тоді, коли вони не проти.</li></ol>
     <h2>Пульт як застосунок на телефоні</h2><ol>

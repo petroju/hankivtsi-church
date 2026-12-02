@@ -135,6 +135,32 @@ a.tool { display: inline-flex; align-items: center; text-decoration: none; }
 .facts dt { color: var(--muted); font-size: .9rem; }
 .facts dd { margin: 0; font-weight: 500; }
 
+/* ---------- THIS WEEK: seven days from today, feasts and services ---------- */
+.thisweek { padding-block: 64px var(--section); background: radial-gradient(60% 50% at 0% 0%, rgb(224 122 63 / .1), transparent 70%), var(--snow); }
+.thisweek .wrap { display: grid; gap: 24px; }
+.w7-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+.w7-head h2 { font-size: clamp(2.1rem, 7vw, 3.6rem); }
+.w7-head a { font-weight: 600; min-height: 48px; display: inline-flex; align-items: center; }
+.w7 { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.w7 li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: start; padding: 16px 18px; border-radius: 20px; background: #fff; box-shadow: var(--lift); }
+.w7 li.quiet { background: transparent; box-shadow: none; border: 1px dashed rgb(61 78 90 / .22); padding-block: 10px; }
+.w7 li.today { box-shadow: 0 0 0 2px var(--ember), var(--lift); }
+.w7 .dd { display: grid; justify-items: center; line-height: 1; padding-top: 2px; }
+.w7 .dd b { font-family: var(--font-display); font-weight: 300; font-size: 2.1rem; letter-spacing: -.03em; }
+.w7 .dd small { margin-top: 4px; font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.w7 li.sun .dd b, .w7 li.great .dd b { color: var(--feast, #a3261f); }
+.w7 .body { display: grid; gap: 6px; }
+.w7 .tag { justify-self: start; font-size: .82rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--ember); color: #1a0e06; }
+.w7 .w7f { font-family: var(--font-display); font-size: 1.15rem; line-height: 1.3; }
+.w7 li.great .w7f { color: var(--feast, #a3261f); font-weight: 500; }
+.w7 .svc { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.w7 .svc div { display: flex; gap: 16px; align-items: baseline; }
+.w7 .svc .tm { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; font-variant-numeric: tabular-nums; min-width: 4.4ch; flex: none; }
+.w7 .svc small { display: block; color: var(--muted); font-size: .9rem; }
+.w7 .none { color: var(--muted); font-size: .95rem; }
+.w7 .fast { font-size: .85rem; color: #6d5a86; }
+@media (min-width: 900px) { .w7 { grid-template-columns: repeat(2, 1fr); } }
+
 /* ---------- SERVICES ---------- */
 .services { position: relative; overflow: hidden; padding-block: var(--section); background: radial-gradient(50% 60% at 100% 0%, rgb(224 122 63 / .12), transparent 70%), var(--fog); }
 .services .wrap { display: grid; gap: var(--gap); }
@@ -473,6 +499,17 @@ footer small { opacity: .65; }
     </div>
   </section>
 
+<!-- THIS WEEK: feasts from the church calendar and services the admin added in the pult -->
+  <section class="thisweek" id="week7" aria-labelledby="w7-h">
+    <div class="wrap">
+      <div class="w7-head">
+        <div><p class="label" style="color:var(--ember)">Розклад</p><h2 id="w7-h">Служби <em>цього тижня</em></h2></div>
+        <a href="calendar.html">Увесь календар →</a>
+      </div>
+      <ol class="w7" id="w7"><li class="quiet"><span></span><span class="none">Завантажуємо розклад…</span></li></ol>
+    </div>
+  </section>
+
 <!-- CHRISTMAS: shown from the start of the Nativity Fast until Theophany eve -->
   <section class="xmas" id="xmas" aria-labelledby="xmas-h">
     <div class="ornament" aria-hidden="true"></div>
@@ -569,7 +606,7 @@ footer small { opacity: .65; }
         <li class="notes-row"><span><b><a href="notes.html">Записки онлайн</a></b><small>будь-коли, навіть уночі</small></span><span class="t">24/7</span></li>
       </ol>
       <div class="week" id="week" hidden>
-        <h3>Цього тижня</h3>
+        <h3>Далі в розкладі</h3>
         <ul id="week-list"></ul>
       </div>
     </div>
@@ -777,12 +814,17 @@ async function loadData() {
   const week = (svc && Array.isArray(svc.week) ? svc.week : [])
     .filter(s => s.date && new Date(s.date + "T00:00") >= today)
     .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-  if (week.length) {
-    document.getElementById("week-list").innerHTML = week.slice(0, 8).map(s => {
+  renderWeek7(svc, today);
+  // The card under the regular schedule lists only what comes after these seven days
+  const later = week.filter(s => new Date(s.date + "T00:00") - today >= 7 * 864e5);
+  if (later.length) {
+    document.getElementById("week-list").innerHTML = later.slice(0, 8).map(s => {
       const d = new Date(s.date + "T00:00");
       return `<li><b>${d.getDate()} ${MONTHS_OF[d.getMonth()]}, ${esc(s.time)}</b><div>${esc(s.title)}<br><span>${DAY_NAMES[d.getDay()]}${s.note ? ", " + esc(lc(s.note)) : ""}</span></div></li>`;
     }).join("");
     document.getElementById("week").hidden = false;
+  }
+  if (week.length) {
     // The pill in the hero shows the nearest service the admin added
     const n = week[0], d = new Date(n.date + "T00:00"), days = Math.round((d - today) / 864e5);
     document.getElementById("next-title").textContent = n.title;
@@ -799,6 +841,35 @@ async function loadData() {
   }
 }
 
+
+/* ---------- Seven days from today: the church calendar plus the pult's services ---------- */
+function renderWeek7(svc, today) {
+  const O = window.Orthodox, list = document.getElementById("w7");
+  if (!O || !list) return;
+  const short = ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+  const regular = (svc && svc.regular) || [];
+  const sundayReg = regular.find(s => /неділ/i.test(s.day)), feastReg = regular.find(s => /свят/i.test(s.day));
+  const byDate = {};
+  ((svc && svc.week) || []).forEach(s => (byDate[s.date] ||= []).push(s));
+  let html = "";
+  for (let i = 0; i < 7; i++) {
+    const d = O.addDays(today, i), info = O.dayInfo(d);
+    const big = info.feasts.find(f => f.rank === "great" || f.rank === "major" || f.rank === "day");
+    let items = (byDate[O.iso(d)] || []).slice().sort((a, b) => a.time.localeCompare(b.time));
+    // Nothing added for this day: show the regular Sunday or feast-day Liturgy
+    if (!items.length && d.getDay() === 0 && sundayReg) items = [sundayReg];
+    else if (!items.length && big && (big.rank === "great" || big.rank === "major") && feastReg) items = [feastReg];
+    const cls = [!items.length && !big ? "quiet" : "", i === 0 ? "today" : "", d.getDay() === 0 ? "sun" : "", big && big.rank === "great" ? "great" : ""].filter(Boolean).join(" ");
+    const tag = i === 0 ? `<span class="tag">Сьогодні</span>` : i === 1 ? `<span class="tag" style="background:var(--fog);color:var(--night)">Завтра</span>` : "";
+    const svcHTML = items.length
+      ? `<div class="svc">${items.map(s => `<div><span class="tm">${esc(s.time)}</span><span><b>${esc(s.title)}</b>${s.note ? `<small>${esc(s.note)}</small>` : ""}</span></div>`).join("")}</div>`
+      : `<span class="none">Служби немає</span>`;
+    const fast = info.fast && info.fast.id !== "weekly" && i === 0 ? `<span class="fast">${esc(info.fast.name)}</span>` : "";
+    html += `<li class="${cls}"><span class="dd"><b>${d.getDate()}</b><small>${short[d.getDay()]}</small></span><div class="body">${tag}${big ? `<span class="w7f">${esc(big.name)}</span>` : ""}${svcHTML}${fast}</div></li>`;
+  }
+  list.innerHTML = html;
+}
+
 /* ---------- The church's age at the next patronal feast ---------- */
 function plural(n, one, few, many) { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; }
 function startFeast() {
@@ -813,7 +884,7 @@ function startFeast() {
   document.getElementById("age-next").textContent = days === 0 ? "Зі святом!" : `До храмового свята ${days} ${plural(days, "день", "дні", "днів")}`;
 }
 startFeast();
-loadData();
+addEventListener("DOMContentLoaded", loadData);
 </script>
 <script src="js/orthodox.js"></script>
 <script src="js/site.js" defer></script>
@@ -868,15 +939,16 @@ loadData();
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
 <script type="module">
 /* ---------- 3D Bethlehem star: gilded eight-pointed star, slowly turning, in falling snow ---------- */
-import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+/* three.js (200 KB) is fetched only when the Christmas block comes near the screen, so the page opens fast */
 const stage = document.getElementById("star-stage"), canvas = document.getElementById("star3d");
-if (!document.getElementById("xmas").hidden) {
+async function startStar() {
+  const THREE = await import("three");
+  const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) {}
   if (renderer) {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.25 : 1.75));
     renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
     const scene = new THREE.Scene();
     scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
@@ -913,7 +985,7 @@ if (!document.getElementById("xmas").hidden) {
     scene.add(glow, rays);
 
     // Snow around the star
-    const N = 260, pos = new Float32Array(N * 3), spd = new Float32Array(N);
+    const N = innerWidth < 700 ? 120 : 260, pos = new Float32Array(N * 3), spd = new Float32Array(N);
     for (let i = 0; i < N; i++) { pos.set([(Math.random() - .5) * 9, (Math.random() - .5) * 9, (Math.random() - .5) * 4], i * 3); spd[i] = .3 + Math.random() * .6; }
     const sg = new THREE.BufferGeometry(); sg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     const flakeT = sprite(x => { const r = x.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = r; x.fillRect(0, 0, 256, 256); });
@@ -944,6 +1016,9 @@ if (!document.getElementById("xmas").hidden) {
       renderer.render(scene, camera);
     });
   }
+}
+if (!document.getElementById("xmas").hidden && stage) {
+  new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); startStar(); } }, { rootMargin: "600px 0px" }).observe(stage);
 }
 </script>
 </body>
