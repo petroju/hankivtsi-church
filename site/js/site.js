@@ -10,12 +10,12 @@ window.shareText = async (text, btn) => {
 
 (() => {
   const LINKS = [
+    ["donate.html", "Пожертви"],
     ["index.html", "Головна"],
     ["calendar.html", "Календар"],
     ["bible.html", "Біблія"],
     ["gallery.html", "Фото"],
     ["history.html", "Історія"],
-    ["donate.html", "Пожертви"],
   ];
   const here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const store = {
@@ -31,6 +31,11 @@ window.shareText = async (text, btn) => {
   .menu-btn svg { flex: none; }
   @media (min-width: 1020px) { .site-nav { display: flex; } .menu-btn { display: none !important; } }
   .snow-btn[aria-pressed="false"] { opacity: .6; }
+  /* Donations sit first, in warm ember, in the bar on every screen and at the top of the menu */
+  .bar .give-btn, .site-nav a.give-btn { background: #E07A3F; border-color: #E07A3F; color: #1a0e06; }
+  .bar .give-btn[aria-current="page"] { background: #F8FAFB; border-color: #F8FAFB; color: #1C2A33; }
+  @media (min-width: 1020px) { .bar > .wrap > .give-btn { display: none; } }
+  .sheet a.big.give { background: #E07A3F; border-color: #E07A3F; color: #1a0e06; }
   .sheet { position: fixed; inset: 0; z-index: 60; display: grid; align-content: start; gap: 6px; padding: calc(env(safe-area-inset-top, 0px) + 18px) 20px 28px;
     background: radial-gradient(70% 40% at 80% 0%, rgb(224 122 63 / .18), transparent 70%), linear-gradient(180deg, #13202a, #0a1116); color: #F8FAFB;
     opacity: 0; visibility: hidden; transform: translateY(-12px); pointer-events: none; transition: opacity .3s ease, transform .5s cubic-bezier(.16,1,.3,1), visibility 0s linear .5s; overflow-y: auto; }
@@ -83,7 +88,7 @@ window.shareText = async (text, btn) => {
     nav.className = "site-nav";
     nav.setAttribute("aria-label", "Розділи сайту");
     nav.innerHTML = LINKS.filter(([h]) => h !== "index.html")
-      .map(([h, t]) => `<a class="tool" href="${h}"${h === here ? ' aria-current="page"' : ""}>${t}</a>`).join("");
+      .map(([h, t]) => `<a class="tool${h === "donate.html" ? " give-btn" : ""}" href="${h}"${h === here ? ' aria-current="page"' : ""}>${t}</a>`).join("");
     const snowBtn = document.createElement("button");
     snowBtn.type = "button";
     snowBtn.className = "tool snow-btn";
@@ -94,7 +99,10 @@ window.shareText = async (text, btn) => {
     menuBtn.className = "tool menu-btn";
     menuBtn.setAttribute("aria-expanded", "false");
     menuBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Меню`;
-    wrap.append(snowBtn, nav, menuBtn);
+    const giveBtn = document.createElement("a");
+    giveBtn.className = "tool give-btn"; giveBtn.href = "donate.html"; giveBtn.textContent = "Пожертви";
+    if (here === "donate.html") giveBtn.setAttribute("aria-current", "page");
+    wrap.append(snowBtn, nav, giveBtn, menuBtn);
 
     const sheet = document.createElement("div");
     sheet.className = "sheet";
@@ -103,7 +111,7 @@ window.shareText = async (text, btn) => {
     sheet.setAttribute("aria-label", "Меню сайту");
     const hints = { "index.html": "розклад, новини", "calendar.html": "свята і пости", "bible.html": "читати щодня", "gallery.html": "альбоми", "history.html": "з 1832 року", "donate.html": "підтримати храм", "notes.html": "за здоров’я, за упокій" };
     sheet.innerHTML = `<div class="sheet-top"><b>Успіння Пресвятої Богородиці</b><button type="button" class="tool" data-close>Закрити</button></div>` +
-      LINKS.map(([h, t]) => `<a class="big" href="${h}"${h === here ? ' aria-current="page"' : ""}><span>${t}</span><small>${hints[h]}</small></a>`).join("");
+      LINKS.map(([h, t]) => `<a class="big${h === "donate.html" && h !== here ? " give" : ""}" href="${h}"${h === here ? ' aria-current="page"' : ""}><span>${t}</span><small>${hints[h]}</small></a>`).join("");
     document.body.appendChild(sheet);
     // Larger text lives in the menu on phones (the Aa button stays in the bar on wide screens)
     const sizeBtn = document.getElementById("size-btn");
