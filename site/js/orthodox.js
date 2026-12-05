@@ -165,9 +165,19 @@
   ].map(([ref, label, text, tags]) => ({ ref, label, text, tags }));
   const TOPICS = { love: "Любов", hope: "Надія", faith: "Віра", peace: "Мир", comfort: "Розрада", strength: "Сила", prayer: "Молитва", christmas: "Різдво" };
 
-  const YV = "https://www.bible.com/uk/bible/186/";
-  const verseUrl = ref => `${YV}${ref}.UBIO`;
-  const chapterUrl = ref => `${YV}${ref.split(".").slice(0, 2).join(".")}.UBIO`;
+  /* Links open the Turkoniak translation (UTT, bible.com 1755): the whole Orthodox Bible.
+     It follows the Septuagint, so Psalms, Jeremiah 26–51 and Malachi 4 have other chapter numbers. */
+  const YV = "https://www.bible.com/uk/bible/1755/";
+  const JER = { 46: 26, 47: 29, 48: 31, 49: 30, 50: 27, 51: 28 };
+  function uttChapter(book, c) {
+    c = +c;
+    if (book === "PSA") return c <= 8 ? c : c <= 10 ? 9 : c <= 113 ? c - 1 : c <= 115 ? 113 : c === 116 ? 114 : c <= 146 ? c - 1 : c === 147 ? 146 : c;
+    if (book === "JER") return JER[c] || (c >= 26 && c <= 45 ? Math.min(c + 7, 51) : c);
+    if (book === "MAL" && c === 4) return 3;
+    return c;
+  }
+  const chapterUrl = ref => { const [b, c] = ref.split("."); return `${YV}${b}.${uttChapter(b, c)}.UTT`; };
+  const verseUrl = ref => { const [b, c, v] = ref.split("."); const n = uttChapter(b, c); return `${YV}${b}.${n}${v && n === +c && b !== "PSA" ? "." + v : ""}.UTT`; };
 
   function verseOfDay(date) {
     const d = day0(date), k = key(d);
@@ -182,5 +192,5 @@
   const DAYS = ["неділя", "понеділок", "вівторок", "середа", "четвер", "п’ятниця", "субота"];
   function plural(n, one, few, many) { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; }
 
-  root.Orthodox = { pascha, dayInfo, fastOf, upcoming, VERSES, TOPICS, verseOfDay, verseUrl, chapterUrl, MONTHS, MONTHS_OF, DAYS, plural, iso, key, addDays, diffDays, day0 };
+  root.Orthodox = { pascha, dayInfo, fastOf, upcoming, VERSES, TOPICS, verseOfDay, verseUrl, chapterUrl, uttChapter, MONTHS, MONTHS_OF, DAYS, plural, iso, key, addDays, diffDays, day0 };
 })(window);

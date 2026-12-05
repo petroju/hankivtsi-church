@@ -1,5 +1,13 @@
 /* Shared on every page: the same menu (with a big menu sheet on phones) and the winter snowfall.
    The snow can be switched off with the ❄ button; the choice is remembered on this device. */
+/* Share a verse: the phone's own share sheet (Viber, Telegram, SMS…); on a computer, copy it */
+window.shareText = async (text, btn) => {
+  const url = location.origin + "/bible.html";
+  if (navigator.share) { try { await navigator.share({ text, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  if (/Android|iPhone|iPad/i.test(navigator.userAgent)) { location.href = "viber://forward?text=" + encodeURIComponent(text + " " + url); return; }
+  try { await navigator.clipboard.writeText(text + " " + url); if (btn) { const t = btn.textContent; btn.textContent = "Скопійовано"; setTimeout(() => btn.textContent = t, 1800); } } catch (e) {}
+};
+
 (() => {
   const LINKS = [
     ["index.html", "Головна"],
@@ -7,7 +15,6 @@
     ["bible.html", "Біблія"],
     ["gallery.html", "Фото"],
     ["history.html", "Історія"],
-    ["notes.html", "Записки"],
   ];
   const here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const store = {
@@ -94,7 +101,7 @@
     sheet.setAttribute("aria-modal", "true");
     sheet.setAttribute("aria-label", "Меню сайту");
     const hints = { "index.html": "розклад, новини", "calendar.html": "свята і пости", "bible.html": "читати щодня", "gallery.html": "альбоми", "history.html": "з 1832 року", "notes.html": "за здоров’я, за упокій" };
-    sheet.innerHTML = `<div class="sheet-top"><b>Храм Успіння</b><button type="button" class="tool" data-close>Закрити</button></div>` +
+    sheet.innerHTML = `<div class="sheet-top"><b>Успіння Пресвятої Богородиці</b><button type="button" class="tool" data-close>Закрити</button></div>` +
       LINKS.map(([h, t]) => `<a class="big" href="${h}"${h === here ? ' aria-current="page"' : ""}><span>${t}</span><small>${hints[h]}</small></a>`).join("");
     document.body.appendChild(sheet);
     // Larger text lives in the menu on phones (the Aa button stays in the bar on wide screens)

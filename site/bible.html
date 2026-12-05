@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Біблія — Храм Успіння, Ганьківці</title>
+<title>Біблія — Успіння Пресвятої Богородиці, Ганьківці</title>
 <meta name="description" content="Вірш дня, вірші на кожну потребу і плани читання Біблії: про любов, Різдвяний піст, Великий піст.">
 <link rel="manifest" href="bible.webmanifest">
 <meta name="theme-color" content="#1C2A33">
@@ -80,6 +80,7 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .verse-card .when { font-size: .95rem; opacity: .75; }
 .verse-card blockquote { margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: clamp(1.35rem, 3.6vw, 2rem); line-height: 1.35; letter-spacing: -.01em; transition: opacity .5s ease, transform .7s var(--ease-out); }
 .verse-card blockquote.swap { opacity: 0; transform: translateY(8px); }
+.btn.share { gap: 8px; }
 .verse-card cite { font-style: normal; color: #f3b48c; font-weight: 600; }
 .verse-card .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 6px; }
 
@@ -194,7 +195,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
   <div class="wrap">
     <a class="brand" href="index.html">
       <svg width="34" height="30" viewBox="0 0 34 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 28h26M8 28v-8h18v8M4 20l5-4h16l5 4M11 16v-4h12v4M14 12V9h6v3M13 9l4-5 4 5M17 4V1M15.5 2.2h3M10 12l1.5-2.2L13 12M21 12l1.5-2.2L24 12M15.5 28v-4h3v4"/></svg>
-      <b>Храм Успіння</b>
+      <b>Успіння Пресвятої Богородиці</b>
     </a>
     <button type="button" class="tool" id="size-btn" aria-pressed="false" aria-label="Більший шрифт">Aa</button>
   </div>
@@ -217,6 +218,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
       <div class="row">
         <button type="button" class="btn ember" id="next">Наступний вірш</button>
         <a class="btn ghost" id="v-read" href="#" target="_blank" rel="noopener">Читати весь розділ</a>
+        <button type="button" class="btn ghost share" id="v-share"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Поділитися</button>
       </div>
     </div>
   </section>
@@ -250,7 +252,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
   <section class="books" id="books">
     <div class="wrap">
       <h2>Книги Біблії</h2>
-      <p class="lead">Торкніться книги, щоб відкрити її в застосунку Bible App (YouVersion). Переклад Івана Огієнка, а неканонічні книги в перекладі Рафаїла Турконяка.</p>
+      <p class="lead">Торкніться книги, щоб відкрити її в застосунку Bible App (YouVersion). Переклад Рафаїла Турконяка: уся православна Біблія разом із неканонічними книгами.</p>
       <p class="lead" style="margin-top:-4px">Ще немає цього застосунку? Він безкоштовний, завантажте його:</p>
       <div class="stores">
         <a class="btn store" href="https://play.google.com/store/apps/details?id=com.sirma.mobile.bible.android" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l10.4-10-10.4-10c-.5-.2-1 .1-1 .6zm12.6 8.4 2.7-2.6 2.6 1.5c.7.4.7 1.4 0 1.8l-2.6 1.5-2.7-2.2zm-.9-.9L6.6 1.5l9.9 5.7-.8 2.9zm0 1.8.8 2.9-9.9 5.7 9.1-8.6z"/></svg>Bible App для Android</a>
@@ -259,9 +261,9 @@ footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
       <details open><summary>Новий Завіт</summary><div class="book-grid" id="nt"></div></details>
       <details><summary>Старий Завіт</summary><div class="book-grid" id="ot"></div></details>
       <details><summary>Неканонічні книги Старого Завіту</summary>
-        <p class="note" style="padding:0 24px">Православна Біблія містить ще 11 книг Старого Завіту. У перекладі Огієнка їх немає, тому вони відкриваються в перекладі Рафаїла Турконяка.</p>
+        <p class="note" style="padding:0 24px">Православна Біблія містить ще 11 книг Старого Завіту. Вони є в перекладі Рафаїла Турконяка.</p>
         <div class="book-grid" id="dc"></div></details>
-      <p class="note">Вірші на цій сторінці подано в перекладі Івана Огієнка. Сучасні переклади захищені авторським правом, тому повний текст відкривається в безкоштовному застосунку Bible App (YouVersion).</p>
+      <p class="note">Вірші на цій сторінці подано в перекладі Івана Огієнка, а розділи відкриваються в перекладі Рафаїла Турконяка. Він іде за грецькою Біблією, тому номери псалмів там такі, як у церковних книгах (наприклад, «Господь — мій Пастир» це псалом 22).</p>
     </div>
   </section>
   <section class="topics" id="topics">
@@ -277,11 +279,10 @@ footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
 <footer>
   <div class="wrap">
     <h2>Храм Успіння <em>Пресвятої Богородиці</em></h2>
-    <p>Православна церква України · село Ганьківці</p>
+    <p>Православна Церква України · село Ганьківці</p>
     <div class="links">
       <a class="btn ghost" href="index.html">Головна</a>
       <a class="btn ghost" href="calendar.html">Календар</a>
-      <a class="btn ghost" href="notes.html">Записки</a>
     </div>
   </div>
 </footer>
@@ -307,7 +308,7 @@ const OT = [["GEN","Буття"],["EXO","Вихід"],["LEV","Левит"],["NUM
 /* The deuterocanonical books of the Orthodox Bible: Ohienko (UBIO) lacks them, Turkoniak (UTT, 1755) has them */
 const DC = [["TOB","Товита"],["JDT","Юдити"],["WIS","Премудрості Соломона"],["SIR","Премудрості Ісуса, сина Сираха"],["BAR","Варуха"],["LJE","Послання Єремії"],["1MA","1 Маккавейська"],["2MA","2 Маккавейська"],["3MA","3 Маккавейська"],["1ES","2 Ездри"],["2ES","3 Ездри"]];
 const BOOK = Object.fromEntries([...NT, ...OT]);
-const bookLinks = list => list.map(([c, n]) => `<a href="https://www.bible.com/uk/bible/186/${c}.1.UBIO" target="_blank" rel="noopener">${n}</a>`).join("");
+const bookLinks = list => list.map(([c, n]) => `<a href="https://www.bible.com/uk/bible/1755/${c}.1.UTT" target="_blank" rel="noopener">${n}</a>`).join("");
 document.getElementById("nt").innerHTML = bookLinks(NT);
 document.getElementById("ot").innerHTML = bookLinks(OT);
 document.getElementById("dc").innerHTML = DC.map(([c, n]) => `<a href="https://www.bible.com/uk/bible/1755/${c}.1.UTT" target="_blank" rel="noopener">${n}</a>`).join("");
@@ -413,11 +414,11 @@ function renderPlanBody() {
   if (!p) { body.hidden = true; return; }
   const done = getDone(p), di = dayIndex(p), s = seasonStart(p.id);
   const startBtn = p.free ? `<button type="button" class="btn line" id="plan-start">${s ? "Почати заново з сьогодні" : "Почати з сьогодні"}</button>` : "";
-  const todayBox = di >= 0 ? `<div class="today"><b>Сьогодні: ${refName(p.days[di][0])}</b>${p.days[di][1] ? `<span>${p.days[di][1]}</span>` : ""}<a class="btn ember" style="justify-self:start" href="https://www.bible.com/uk/bible/186/${p.days[di][0]}.UBIO" target="_blank" rel="noopener">Читати сьогоднішній розділ</a></div>` : "";
+  const todayBox = di >= 0 ? `<div class="today"><b>Сьогодні: ${refName(p.days[di][0])}</b>${p.days[di][1] ? `<span>${p.days[di][1]}</span>` : ""}<a class="btn ember" style="justify-self:start" href="${O.chapterUrl(p.days[di][0])}" target="_blank" rel="noopener">Читати сьогоднішній розділ</a></div>` : "";
   body.innerHTML = `<h3>${p.title}</h3><p class="lead">${p.sub}. Прочитано ${done.size} із ${p.days.length}.</p>${startBtn}${todayBox}<ol class="days">` +
     p.days.map(([ref, title], i) => {
       const date = s ? O.addDays(s, i) : null;
-      return `<li class="${done.has(i) ? "done" : ""}${i === di ? " now" : ""}"><span class="n">${i + 1}</span><label><input type="checkbox" data-i="${i}" ${done.has(i) ? "checked" : ""}><span><b>${refName(ref)}</b><small>${title}${date ? (title ? " · " : "") + date.getDate() + " " + O.MONTHS_OF[date.getMonth()] : ""}</small></span></label><a href="https://www.bible.com/uk/bible/186/${ref}.UBIO" target="_blank" rel="noopener" aria-label="Читати ${refName(ref)}">Читати</a></li>`;
+      return `<li class="${done.has(i) ? "done" : ""}${i === di ? " now" : ""}"><span class="n">${i + 1}</span><label><input type="checkbox" data-i="${i}" ${done.has(i) ? "checked" : ""}><span><b>${refName(ref)}</b><small>${title}${date ? (title ? " · " : "") + date.getDate() + " " + O.MONTHS_OF[date.getMonth()] : ""}</small></span></label><a href="${O.chapterUrl(ref)}" target="_blank" rel="noopener" aria-label="Читати ${refName(ref)}">Читати</a></li>`;
     }).join("") + "</ol>";
   body.hidden = false;
 }
@@ -456,7 +457,7 @@ function renderToday() {
     while (n >= NT_CH[i]) n -= NT_CH[i++];
     ref = `${NT[i][0]}.${n + 1}`; title = ""; sub = "Новий Завіт, розділ на кожен день";
   }
-  box.innerHTML = `<p class="rt-label">Сьогодні читаємо · ${today.getDate()} ${O.MONTHS_OF[today.getMonth()]}</p><b>${refName(ref)}</b>${title ? `<p class="rt-sub">${esc(title)}</p>` : ""}<p class="rt-sub" style="opacity:.7">${esc(sub)}</p><a class="btn ember" href="https://www.bible.com/uk/bible/186/${ref}.UBIO" target="_blank" rel="noopener">Читати розділ</a>`;
+  box.innerHTML = `<p class="rt-label">Сьогодні читаємо · ${today.getDate()} ${O.MONTHS_OF[today.getMonth()]}</p><b>${refName(ref)}</b>${title ? `<p class="rt-sub">${esc(title)}</p>` : ""}<p class="rt-sub" style="opacity:.7">${esc(sub)}</p><a class="btn ember" href="${O.chapterUrl(ref)}" target="_blank" rel="noopener">Читати розділ</a>`;
 }
 renderToday();
 // If the app stays open past midnight, show the new day when it comes back
@@ -482,6 +483,7 @@ let book = null;
 function nextVerse() { vi = (vi + 1) % order.length; turnTo(order[vi], vi === 0 ? dateLine : "Ще один вірш"); }
 function turnTo(v, label) { if (book) book.turn(v); showVerse(v, label); }
 document.getElementById("next").onclick = nextVerse;
+document.getElementById("v-share").onclick = e => window.shareText && window.shareText(`${vText.textContent} ${vRef.textContent}`, e.currentTarget);
 window.__bible = { setBook: b => { book = b; }, first: vod, next: nextVerse };
 </script>
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Храм Успіння, Ганьківці</title>
-<meta name="description" content="Храм Успіння Пресвятої Богородиці, Православна церква України, село Ганьківці.">
+<title>Храм Успіння Пресвятої Богородиці, Ганьківці</title>
+<meta name="description" content="Храм Успіння Пресвятої Богородиці, Православна Церква України, село Ганьківці.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..600;1,7..72,200..500&family=Commissioner:wght@400;500;600&display=swap">
@@ -437,6 +437,9 @@ footer small { opacity: .65; }
 .today-verse { margin: 0; display: grid; gap: 8px; padding: 18px 22px; border-left: 3px solid var(--ember); }
 .today-verse blockquote { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 1.25rem; line-height: 1.45; }
 .today-verse figcaption { color: var(--muted); }
+.share-btn { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1.5px solid rgb(61 78 90 / .25); background: #fff; color: var(--night); font: inherit; font-weight: 600; cursor: pointer; transition: transform .4s var(--ease), border-color .3s ease; }
+.share-btn:hover { transform: translateY(-2px); border-color: var(--ember); }
+.share-btn:active { transform: scale(.96); }
 .today-verse a { font-weight: 600; color: var(--night); display: inline-block; padding-block: 10px; }
 @media (min-width: 900px) { .today .wrap { grid-template-columns: 1fr 1.3fr; align-items: center; } }
 
@@ -482,7 +485,7 @@ footer small { opacity: .65; }
   <div class="wrap">
     <a class="brand" href="#top">
       <svg width="34" height="30" viewBox="0 0 34 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 28h26M8 28v-8h18v8M4 20l5-4h16l5 4M11 16v-4h12v4M14 12V9h6v3M13 9l4-5 4 5M17 4V1M15.5 2.2h3M10 12l1.5-2.2L13 12M21 12l1.5-2.2L24 12M15.5 28v-4h3v4"/></svg>
-      <b>Храм Успіння</b>
+      <b>Успіння Пресвятої Богородиці</b>
     </a>
     <button type="button" class="tool" id="size-btn" aria-pressed="false" aria-label="Більший шрифт">Aa</button>
   </div>
@@ -495,7 +498,7 @@ footer small { opacity: .65; }
     <div class="halo" aria-hidden="true"></div>
     <div class="glow" aria-hidden="true"></div>
     <div class="hero-top">
-      <p class="eyebrow">Православна церква України · село Ганьківці</p>
+      <p class="eyebrow">Православна Церква України · село Ганьківці</p>
       <h1><span><i>Храм Успіння</i></span><span><i><em>Пресвятої Богородиці</em></i></span></h1>
     </div>
     <div class="hero-bottom">
@@ -555,6 +558,7 @@ footer small { opacity: .65; }
       <figure class="today-verse">
         <blockquote id="td-verse"></blockquote>
         <figcaption><a id="td-ref" href="bible.html"></a> · <a href="bible.html">ще вірші</a></figcaption>
+        <button type="button" class="share-btn" id="td-share"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Поділитися віршем</button>
       </figure>
     </div>
   </section>
@@ -581,11 +585,11 @@ footer small { opacity: .65; }
         <p class="label" style="color:var(--ember)" data-t="storyLabel">Про храм</p>
         <h2><span data-t="storyH1">Дерев’яний храм</span> <em data-t="storyH2">над селом</em></h2>
         <p data-t="story1">Дерев’яний, хрестоподібний, п’ятикупольний храм, збудований 1865 року на кошти громади. Іконостас 1872 року, робота віденських художників.</p>
-        <p>Настоятель храму: протоієрей Василь Семенюк. При храмі діють братство, сестринство і недільна школа. <a href="history.html">Історія храму</a></p>
+        <p>Настоятель храму: митрофорний протоієрей Василь Семотюк. При храмі діють братство, сестринство і недільна школа. <a href="history.html">Історія храму</a></p>
         <dl class="facts">
           <div><dt>Збудований</dt><dd>1865</dd></div>
-          <div><dt>Настоятель</dt><dd>прот. Василь Семенюк</dd></div>
-          <div><dt data-t="kChurch">Церква</dt><dd data-t="vChurch">Православна церква України</dd></div>
+          <div><dt>Настоятель</dt><dd>митр. прот. Василь Семотюк</dd></div>
+          <div><dt data-t="kChurch">Церква</dt><dd data-t="vChurch">Православна Церква України</dd></div>
           <div><dt data-t="kEparchy">Єпархія</dt><dd data-t="vEparchy">Івано-Франківсько-Галицька</dd></div>
           <div><dt data-t="kFeast">Храмове свято</dt><dd data-t="vFeast">Успіння Пресвятої Богородиці, 15 серпня</dd></div>
         </dl>
@@ -621,7 +625,6 @@ footer small { opacity: .65; }
       <ol class="svc-list" id="svc">
         <li><span><b>Святкова Літургія</b><small>у свята, за церковним календарем</small></span><span class="t">09:00</span></li>
         <li><span><b>Божественна Літургія</b><small>неділя, трансляція на YouTube</small></span><span class="t">10:00</span></li>
-        <li class="notes-row"><span><b><a href="notes.html">Записки онлайн</a></b><small>будь-коли, навіть уночі</small></span><span class="t">24/7</span></li>
       </ol>
       <div class="week" id="week" hidden>
         <h3>Далі в розкладі</h3>
@@ -634,7 +637,7 @@ footer small { opacity: .65; }
   <section class="kanun" id="candle" aria-labelledby="candle-h">
     <div class="wrap">
       <h2 id="candle-h">Запаліть <em>свічку</em></h2>
-      <p>Свічка — знак нашої молитви. Запаліть її і згадайте рідних. Імена для молитви на Літургії можна передати записками.</p>
+      <p>Свічка — знак нашої молитви. Запаліть її і згадайте рідних.</p>
       <div class="stand" id="stand" aria-hidden="true">
         <div class="light"></div>
         <div class="base"></div><div class="stem"></div><div class="side"></div><div class="rim"></div><div class="sand"></div>
@@ -643,7 +646,6 @@ footer small { opacity: .65; }
       <p class="count-lit" id="count-lit" aria-live="polite"></p>
       <div class="row">
         <button type="button" class="btn ember" id="light">Запалити свічку</button>
-        <a class="btn ghost" href="notes.html">Подати записку</a>
       </div>
     </div>
   </section>
@@ -736,7 +738,7 @@ footer small { opacity: .65; }
         <p>с. Ганьківці, вул. <span class="ph" id="c-street">[назва вулиці]</span>, Івано-Франківська область</p>
         <p>Пошта храму: <span class="ph" id="c-email">[e-mail храму]</span></p>
         <p id="c-phone-row" hidden>Телефон: <span id="c-phone"></span></p>
-        <p>Настоятель: протоієрей Василь Семенюк</p>
+        <p>Настоятель: митрофорний протоієрей Василь Семотюк</p>
       </div>
     </div>
   </section>
@@ -746,11 +748,10 @@ footer small { opacity: .65; }
   <canvas id="footer-stars" aria-hidden="true"></canvas>
   <div class="wrap">
     <h2><span data-t="fH1">Храм Успіння</span> <em data-t="fH2">Пресвятої Богородиці</em></h2>
-    <p data-t="fAddr">Православна церква України · село Ганьківці, Івано-Франківська область</p>
+    <p data-t="fAddr">Православна Церква України · село Ганьківці, Івано-Франківська область</p>
     <div class="links">
       <a class="btn ghost" href="#times" data-t="fTimes">Розклад</a>
       <a class="btn ghost" href="history.html">Історія</a>
-      <a class="btn ghost" href="notes.html">Записки</a>
       <a class="btn ghost" href="#contacts">Контакти</a>
     </div>
     <small data-t="fNote">Перший варіант сайту. Позначене [у дужках] заповнимо разом.</small>
@@ -825,8 +826,7 @@ async function loadJSON(path) { try { const r = await fetch(path, { cache: "no-s
 async function loadData() {
   const svc = await loadJSON("content/services.json");
   if (svc && Array.isArray(svc.regular) && svc.regular.length) {
-    document.getElementById("svc").innerHTML = svc.regular.map(s => `<li><span><b>${esc(s.title)}</b><small>${esc(s.day)}${s.note ? ", " + esc(lc(s.note)) : ""}</small></span><span class="t">${esc(s.time)}</span></li>`).join("") +
-      `<li class="notes-row"><span><b><a href="notes.html">Записки онлайн</a></b><small>будь-коли, навіть уночі</small></span><span class="t">24/7</span></li>`;
+    document.getElementById("svc").innerHTML = svc.regular.map(s => `<li><span><b>${esc(s.title)}</b><small>${esc(s.day)}${s.note ? ", " + esc(lc(s.note)) : ""}</small></span><span class="t">${esc(s.time)}</span></li>`).join("");
   }
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const week = (svc && Array.isArray(svc.week) ? svc.week : [])
@@ -938,6 +938,7 @@ addEventListener("DOMContentLoaded", loadData);
   const v = O.verseOfDay(today);
   document.getElementById("td-verse").textContent = "«" + v.text + "»";
   const ref = document.getElementById("td-ref"); ref.textContent = v.label; ref.href = "bible.html";
+  document.getElementById("td-share").onclick = e => window.shareText && window.shareText(`«${v.text}» ${v.label}`, e.currentTarget);
 
   // Photo strip: real photos of the church, doubled for a seamless loop
   const P = [["church-wide", "Храм і подвір’я"], ["bell-tower", "Дзвіниця"], ["iconostasis-2", "Іконостас"], ["chapel", "Каплиця на подвір’ї"], ["ceiling", "Розпис стелі"], ["chandelier", "Панікадило"], ["church-gate", "Вхід до храму"], ["crucifix", "Розп’яття"], ["altar", "Перед іконостасом"], ["banner", "Хоругва"], ["church-side", "Храм збоку"], ["shroud", "Плащаниця"], ["walls", "Розписи на стінах"]];
