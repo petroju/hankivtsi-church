@@ -3,7 +3,9 @@
 //  - /content/*.json and new /img/uploads/* photos: read straight from GitHub, so what the pult saves
 //    shows on the site within seconds instead of after the 3-4 minute rebuild.
 //  - everything else: the static files of the "site" folder.
+//  - /api/push/*: phone notifications; every morning at 7:00 Kyiv time the scheduled() part sends them.
 import { onRequest } from "../functions/api/admin.js";
+import { handlePush, sendMorning } from "./push.js";
 
 const LIVE_JSON = /^\/content\/(services|gallery|site)\.json$/;
 const UPLOAD = /^\/img\/uploads\/[\w\-/]+\.(jpe?g|webp|png)$/i;
@@ -31,10 +33,20 @@ function browserCopy(res, path) {
   return out;
 }
 
+// Read a JSON file of the site: the pult's files live from GitHub, the rest from the static files
+async function getJSON(env, ctx, path) {
+  try {
+    if (LIVE_JSON.test(path)) { const live = await fromGitHub(env, path, ctx); if (live) return await live.json(); }
+    const r = await env.ASSETS.fetch(new Request("https://assets.local" + path));
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/admin") return onRequest({ request, env });
+    if (url.pathname.startsWith("/api/push/")) return handlePush(request, env, ctx);
     if (request.method === "GET" && LIVE_JSON.test(url.pathname)) {
       const live = await fromGitHub(env, url.pathname, ctx).catch(() => null);
       if (live) return live;
@@ -45,5 +57,9 @@ export default {
       if (live) return live;
     }
     return res;
+  },
+  // Every morning (see "triggers" in wrangler.jsonc): the feast and the Gospel of the day to every phone
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(sendMorning(env, ctx, path => getJSON(env, ctx, path)).then(r => console.log("morning push", JSON.stringify(r))));
   },
 };

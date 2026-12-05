@@ -412,6 +412,10 @@ footer small { opacity: .65; }
 /* ---------- TODAY ---------- */
 /* ---------- APP: install «Біблія» from the site ---------- */
 .getapp { background: var(--snow); padding-block: 0 clamp(40px, 6vw, 72px); }
+.getapp .wrap { display: grid; gap: 16px; }
+.notify-card { display: grid; gap: 14px; padding: 22px; border-radius: 24px; background: #fff; box-shadow: var(--lift); border: 1px solid rgb(61 78 90 / .08); color: var(--ink); }
+.notify-card h2 { font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.1; }
+.notify-card h2 em { color: var(--ember); }
 .getapp-card { display: grid; grid-template-columns: 76px 1fr; gap: 14px 18px; align-items: center; padding: 22px; border-radius: 24px; color: var(--snow); text-decoration: none;
   background: radial-gradient(80% 120% at 100% 0%, rgb(224 122 63 / .28), transparent 60%), linear-gradient(160deg, #1C2A33, #0f181e); box-shadow: 0 24px 48px -24px rgb(15 24 30 / .7); transition: transform .5s var(--ease); }
 .getapp-card:hover { transform: translateY(-3px); }
@@ -571,6 +575,10 @@ footer small { opacity: .65; }
         <span><b>Програма «Біблія» на ваш телефон</b><small>Вірш дня, читання на сьогодні і плани. Встановлюється прямо з сайту, безкоштовно.</small></span>
         <span class="btn ember">Встановити програму</span>
       </a>
+      <div class="notify-card">
+        <h2>Сповіщення <em>щоранку</em></h2>
+        <div data-push><p class="push-note">Щоранку о 7:00 на телефон прийде свято дня, Євангеліє дня і час служби в храмі.</p></div>
+      </div>
     </div>
   </section>
 

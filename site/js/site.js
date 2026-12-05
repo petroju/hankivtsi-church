@@ -200,3 +200,67 @@ window.shareText = async (text, btn) => {
     }).catch(() => {});
   }
 })();
+
+/* ---------- Morning notifications: any element with data-push becomes an on/off switch ---------- */
+(() => {
+  const KEY = "BPMaYQBuhBvx3YllP5Afute9ml_7TNLpjDultqBqnhNHlWP1UCVy_6PL-onH6DS5HP0CV3Zy-mann8mBTsHPwI8";
+  const spots = document.querySelectorAll("[data-push]");
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if (!spots.length) return;
+  const st = document.createElement("style");
+  st.textContent = `
+  .push { display: grid; gap: 10px; justify-items: start; }
+  .push .push-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 1.05rem;
+    background: #E07A3F; color: #1a0e06; box-shadow: 0 1px 2px rgb(224 122 63 / .3), 0 12px 28px -10px rgb(224 122 63 / .6); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .push .push-btn:hover { transform: translateY(-2px); }
+  .push .push-btn:active { transform: scale(.96); }
+  .push .push-btn.off { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; opacity: .8; min-height: 48px; font-weight: 600; font-size: 1rem; }
+  .push .push-on { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+  .push .push-on i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #3f8f5a; color: #fff; font-style: normal; font-size: .9rem; }
+  .push .push-note { font-size: .98rem; opacity: .82; margin: 0; max-width: 46ch; }
+  .push .push-bell { animation: push-ring 2.6s ease-in-out infinite; transform-origin: 50% 10%; }
+  @keyframes push-ring { 0%, 70%, 100% { transform: rotate(0); } 75% { transform: rotate(14deg); } 82% { transform: rotate(-11deg); } 89% { transform: rotate(6deg); } }
+  @media (prefers-reduced-motion: reduce) { .push .push-bell { animation: none; } .push .push-btn { transition: none; } }`;
+  document.head.appendChild(st);
+  const bell = '<svg class="push-bell" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a1.3 1.3 0 0 1 1.3 1.3v.6A6.5 6.5 0 0 1 18.5 10v4.2l1.8 2.6c.4.6 0 1.2-.7 1.2H4.4c-.7 0-1.1-.6-.7-1.2l1.8-2.6V10a6.5 6.5 0 0 1 5.2-6.1v-.6A1.3 1.3 0 0 1 12 2zm-2.4 17h4.8a2.4 2.4 0 0 1-4.8 0z"/></svg>';
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const supported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  const toKey = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "==".slice(0, (4 - s.length % 4) % 4)), c => c.charCodeAt(0));
+  async function current() { try { const reg = await navigator.serviceWorker.ready; return await reg.pushManager.getSubscription(); } catch (e) { return null; } }
+  function paint(html) { spots.forEach(el => { el.classList.add("push"); el.innerHTML = html; }); }
+  async function render(msg) {
+    if (!supported) {
+      paint(ios && !installed
+        ? `<p class="push-note">На iPhone сповіщення працюють у встановленій програмі. Відкрийте сайт у Safari, торкніться «Поділитися», потім «На початковий екран». Відкрийте програму з іконки й увімкніть сповіщення там.</p>`
+        : `<p class="push-note">Цей браузер не вміє показувати сповіщення. Відкрийте сайт у Chrome або Safari.</p>`);
+      return;
+    }
+    if (Notification.permission === "denied") { paint(`<p class="push-note">Сповіщення заборонені для цього сайту. Відкрийте налаштування браузера → Сайти → Сповіщення і дозвольте їх для цього сайту.</p>`); return; }
+    const sub = await current();
+    if (sub) paint(`<span class="push-on"><i>✓</i> Сповіщення увімкнено</span><p class="push-note">${msg || "Щоранку о 7:00: свято дня, Євангеліє дня і час служби в храмі."}</p><button type="button" class="push-btn off" data-push-off>Вимкнути сповіщення</button>`);
+    else paint(`<button type="button" class="push-btn" data-push-on>${bell}Увімкнути сповіщення</button><p class="push-note">${msg || "Щоранку о 7:00 на телефон прийде свято дня, Євангеліє дня і час служби в храмі."}</p>`);
+  }
+  async function turnOn(btn) {
+    btn.disabled = true; btn.textContent = "Зачекайте…";
+    try {
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") return render(perm === "denied" ? "" : "Щоб отримувати сповіщення, натисніть «Дозволити».");
+      const reg = await navigator.serviceWorker.ready;
+      const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: toKey(KEY) });
+      const r = await fetch("/api/push/subscribe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ subscription: sub.toJSON() }) });
+      if (!r.ok) { await sub.unsubscribe().catch(() => {}); const j = await r.json().catch(() => ({})); return render(j.error ? `Не вдалося: ${j.error}.` : "Не вдалося увімкнути. Спробуйте пізніше."); }
+      render("Готово! Зараз прийде перше сповіщення, а далі щоранку о 7:00.");
+    } catch (e) { render("Не вдалося увімкнути сповіщення. Спробуйте ще раз."); }
+  }
+  async function turnOff() {
+    const sub = await current();
+    if (sub) { fetch("/api/push/unsubscribe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {}); await sub.unsubscribe().catch(() => {}); }
+    render("Сповіщення вимкнено. Увімкнути знову можна будь-коли.");
+  }
+  document.addEventListener("click", e => {
+    const on = e.target.closest("[data-push-on]"), off = e.target.closest("[data-push-off]");
+    if (on) turnOn(on); else if (off) turnOff();
+  });
+  render();
+})();

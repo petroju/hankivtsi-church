@@ -9,6 +9,10 @@
     "run_worker_first": ["/api/*", "/content/*", "/img/uploads/*"]
   },
   "observability": { "enabled": true },
+  // The list of phones that turned notifications on (Wrangler creates it on the first deploy)
+  "kv_namespaces": [{ "binding": "PUSH" }],
+  // 05:00 UTC is 7:00 in Kyiv in winter and 8:00 in summer
+  "triggers": { "crons": ["0 5 * * *"] },
   // Keep the variables set in the dashboard when a push redeploys the site
   "keep_vars": true
 }
