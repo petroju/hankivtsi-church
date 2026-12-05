@@ -14,7 +14,7 @@
   --ink: #1C2A33; --muted: #4c5c67;
   --font-display: "Literata", Georgia, "Times New Roman", serif;
   --font-body: "Commissioner", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --ease: cubic-bezier(.22, 1.2, .36, 1);
+  --ease: cubic-bezier(.23, 1, .32, 1);
   --float: 0 2px 4px rgb(15 24 30 / .2), 0 24px 60px -20px rgb(15 24 30 / .55);
   font-size: 112.5%; color-scheme: light;
 }
@@ -37,8 +37,8 @@ a { color: inherit; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; min-width: 0; text-shadow: 0 1px 12px rgb(15 24 30 / .5); }
 .brand b { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; white-space: nowrap; }
 .tool { min-width: 48px; min-height: 48px; padding: 0 12px; border-radius: 999px; cursor: pointer; flex: none; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
-  border: 1px solid rgb(248 250 251 / .4); background: rgb(15 24 30 / .35); color: var(--snow); font: 600 .95rem var(--font-body); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: transform .4s var(--ease); }
-.tool:hover { transform: translateY(-1px); }
+  border: 1px solid rgb(248 250 251 / .4); background: rgb(15 24 30 / .35); color: var(--snow); font: 600 .95rem var(--font-body); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: transform .2s var(--ease); }
+@media (hover: hover) and (pointer: fine) { .tool:hover { transform: translateY(-1px); } }
 .tool:active { transform: scale(.95); }
 .tool[aria-pressed="true"], .tool[aria-current="page"] { background: var(--snow); color: var(--night); }
 @media (max-width: 440px) { .brand b { display: none; } }

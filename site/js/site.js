@@ -38,27 +38,27 @@ window.shareText = async (text, btn) => {
   .sheet-top b { font-family: var(--font-display, Georgia, serif); font-weight: 400; font-size: 1.3rem; }
   .sheet a.big { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 0 20px; border-radius: 18px; text-decoration: none;
     font-family: var(--font-display, Georgia, serif); font-size: 1.6rem; font-weight: 300; letter-spacing: -.02em; background: rgb(248 250 251 / .05);
-    border: 1px solid rgb(248 250 251 / .1); transition: transform .4s cubic-bezier(.22,1.2,.36,1), background-color .3s ease; }
-  .sheet a.big:hover { transform: translateX(4px); background: rgb(248 250 251 / .1); }
+    border: 1px solid rgb(248 250 251 / .1); transition: transform .2s cubic-bezier(.23,1,.32,1), background-color .3s ease; }
+  @media (hover: hover) and (pointer: fine) { .sheet a.big:hover { transform: translateX(4px); background: rgb(248 250 251 / .1); } }
   .sheet a.big:active { transform: scale(.98); }
   .sheet a.big[aria-current="page"] { background: #F8FAFB; color: #1C2A33; }
   .sheet a.big small { font-family: var(--font-body, system-ui); font-size: .85rem; opacity: .7; }
   #snowfall { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 35; pointer-events: none; }
-  .brand-photo { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 2px #d2a94e, 0 4px 14px -4px rgb(0 0 0 / .5); transition: transform .5s cubic-bezier(.22,1.2,.36,1); }
-  .brand:hover .brand-photo { transform: rotate(-6deg) scale(1.06); }
+  .brand-photo { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 2px #d2a94e, 0 4px 14px -4px rgb(0 0 0 / .5); transition: transform .2s cubic-bezier(.23,1,.32,1); }
+  @media (hover: hover) and (pointer: fine) { .brand:hover .brand-photo { transform: rotate(-6deg) scale(1.06); } }
   @media (max-width: 1019px) { #size-btn { display: none !important; } }
   .sheet button.big { width: 100%; display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 0 20px; border-radius: 18px; cursor: pointer; color: inherit;
     font: 600 1.05rem var(--font-body, system-ui); background: rgb(248 250 251 / .05); border: 1px dashed rgb(248 250 251 / .3); margin-top: 10px; }
   .sheet button.big b { padding: 4px 12px; border-radius: 999px; background: rgb(248 250 251 / .12); font-size: .9rem; }
   .sheet button.big[aria-pressed="true"] b { background: #E07A3F; color: #1a0e06; }
-  [data-rv] { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform 1s cubic-bezier(.16,1,.3,1); transition-delay: var(--rv, 0s); }
+  [data-rv] { opacity: 0; transform: translateY(16px); transition: opacity .6s cubic-bezier(.23,1,.32,1), transform .6s cubic-bezier(.23,1,.32,1); transition-delay: var(--rv, 0s); }
   [data-rv].in { opacity: 1; transform: none; }
   .social { display: grid; gap: 12px; padding-top: 18px; border-top: 1px solid rgb(248 250 251 / .15); }
   .social > b { font-family: var(--font-display, Georgia, serif); font-weight: 400; font-size: 1.5rem; }
   .social-row { display: flex; flex-wrap: wrap; gap: 12px; }
   .social a { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 22px 0 14px; border-radius: 999px; text-decoration: none; color: #fff; font-weight: 600;
-    transition: transform .45s cubic-bezier(.22,1.2,.36,1), filter .3s ease; }
-  .social a:hover { transform: translateY(-3px); filter: brightness(1.1); }
+    transition: transform .2s cubic-bezier(.23,1,.32,1), filter .3s ease; }
+  @media (hover: hover) and (pointer: fine) { .social a:hover { transform: translateY(-3px); filter: brightness(1.1); } }
   .social a:active { transform: scale(.97); }
   .social a:focus-visible { outline: 3px solid #E07A3F; outline-offset: 3px; }
   .social a small { display: block; font-weight: 400; font-size: .85rem; opacity: .85; }
@@ -211,16 +211,24 @@ window.shareText = async (text, btn) => {
   st.textContent = `
   .push { display: grid; gap: 10px; justify-items: start; }
   .push .push-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 1.05rem;
-    background: #E07A3F; color: #1a0e06; box-shadow: 0 1px 2px rgb(224 122 63 / .3), 0 12px 28px -10px rgb(224 122 63 / .6); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
-  .push .push-btn:hover { transform: translateY(-2px); }
+    background: #E07A3F; color: #1a0e06; box-shadow: 0 1px 2px rgb(224 122 63 / .3), 0 12px 28px -10px rgb(224 122 63 / .6); transition: transform .2s cubic-bezier(.23,1,.32,1); }
+  @media (hover: hover) and (pointer: fine) { .push .push-btn:hover { transform: translateY(-2px); } }
   .push .push-btn:active { transform: scale(.96); }
   .push .push-btn.off { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; opacity: .8; min-height: 48px; font-weight: 600; font-size: 1rem; }
   .push .push-on { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
   .push .push-on i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #3f8f5a; color: #fff; font-style: normal; font-size: .9rem; }
+  .push.push-swap > * { animation: push-in .26s cubic-bezier(.23,1,.32,1) both; }
+  .push.push-swap > *:nth-child(2) { animation-delay: 50ms; }
+  .push.push-swap > *:nth-child(3) { animation-delay: 90ms; }
+  @keyframes push-in { from { opacity: 0; transform: translateY(6px); } }
+  /* The one rare, happy moment: notifications turned on. The tick lands with a little overshoot */
+  .push.push-swap .push-on i { animation: push-tick .45s cubic-bezier(.34,1.56,.64,1) .08s both; }
+  @keyframes push-tick { from { opacity: 0; transform: scale(.6) rotate(-20deg); } }
   .push .push-note { font-size: .98rem; opacity: .82; margin: 0; max-width: 46ch; }
   .push .push-bell { animation: push-ring 2.6s ease-in-out infinite; transform-origin: 50% 10%; }
   @keyframes push-ring { 0%, 70%, 100% { transform: rotate(0); } 75% { transform: rotate(14deg); } 82% { transform: rotate(-11deg); } 89% { transform: rotate(6deg); } }
-  @media (prefers-reduced-motion: reduce) { .push .push-bell { animation: none; } .push .push-btn { transition: none; } }`;
+  @media (prefers-reduced-motion: reduce) { .push .push-bell { animation: none; } .push .push-btn { transition: none; }
+    .push.push-swap > *, .push.push-swap .push-on i { animation: push-fade .2s ease both; } @keyframes push-fade { from { opacity: 0; } } }`;
   document.head.appendChild(st);
   const bell = '<svg class="push-bell" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a1.3 1.3 0 0 1 1.3 1.3v.6A6.5 6.5 0 0 1 18.5 10v4.2l1.8 2.6c.4.6 0 1.2-.7 1.2H4.4c-.7 0-1.1-.6-.7-1.2l1.8-2.6V10a6.5 6.5 0 0 1 5.2-6.1v-.6A1.3 1.3 0 0 1 12 2zm-2.4 17h4.8a2.4 2.4 0 0 1-4.8 0z"/></svg>';
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
@@ -228,7 +236,15 @@ window.shareText = async (text, btn) => {
   const supported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
   const toKey = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "==".slice(0, (4 - s.length % 4) % 4)), c => c.charCodeAt(0));
   async function current() { try { const reg = await navigator.serviceWorker.ready; return await reg.pushManager.getSubscription(); } catch (e) { return null; } }
-  function paint(html) { spots.forEach(el => { el.classList.add("push"); el.innerHTML = html; }); }
+  let painted = false;
+  function paint(html) {
+    spots.forEach(el => {
+      el.classList.add("push"); el.innerHTML = html;
+      // A change of state (on, off, a hint) settles in; the first paint on page load does not move
+      if (painted) { el.classList.remove("push-swap"); void el.offsetWidth; el.classList.add("push-swap"); }
+    });
+    painted = true;
+  }
   async function render(msg) {
     if (!supported) {
       paint(ios && !installed
