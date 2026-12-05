@@ -73,8 +73,29 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { .pop-in { animation: fadeOnly .2s ease both; } @keyframes fadeOnly { from { opacity: 0; } } }
 @keyframes tearNext { 0% { transform: rotateX(0); opacity: 1; } 45% { transform: rotateX(80deg); opacity: .2; } 46% { transform: rotateX(-30deg); opacity: .2; } 100% { transform: none; opacity: 1; } }
 @keyframes tearPrev { 0% { transform: rotateX(0); opacity: 1; } 45% { transform: rotateX(-60deg); opacity: .2; } 46% { transform: rotateX(30deg); opacity: .2; } 100% { transform: none; opacity: 1; } }
-.sheet-top { background: var(--night); color: var(--snow); padding: 18px 16px 12px; display: grid; gap: 2px; }
+.sheet-top { background: var(--top, var(--night)); color: var(--snow); padding: 52px 16px 12px; display: grid; gap: 2px; transition: background-color .4s ease; }
+.sheet-top b { color: var(--top-ink, var(--snow)); }
 .sheet-top.great { background: var(--feast); }
+/* Each month dresses the pad: the garland hangs over the binding, the sheet's top takes the month's colour */
+.decor { position: absolute; z-index: 4; left: -18px; right: -18px; top: -26px; pointer-events: none; filter: drop-shadow(0 3px 3px rgb(0 0 0 / .28)); }
+.decor svg { display: block; width: 100%; height: auto; }
+.decor.in { animation: decorIn .6s var(--ease-out) both; }
+@keyframes decorIn { from { opacity: 0; transform: translateY(-8px); } }
+.decor .bulb { animation: bulb 2.8s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes bulb { 50% { opacity: .35; } }
+.pad[data-m]::before { display: none; }
+.pad[data-m="12"] { --top: #1f4a36; --top-ink: #f1d08a; }
+.pad[data-m="1"]  { --top: #1d3557; --top-ink: #f3d27a; }
+.pad[data-m="2"]  { --top: #48627a; }
+.pad[data-m="3"]  { --top: #4f6b45; }
+.pad[data-m="4"]  { --top: #7a2633; }
+.pad[data-m="5"]  { --top: #3f6f5a; }
+.pad[data-m="6"]  { --top: #2f6b3a; }
+.pad[data-m="7"]  { --top: #7d6118; }
+.pad[data-m="8"]  { --top: #2b4c7e; --top-ink: #f1d08a; }
+.pad[data-m="9"]  { --top: #6b3a2c; }
+.pad[data-m="10"] { --top: #8c4a1c; }
+.pad[data-m="11"] { --top: #4b4f57; }
 .sheet-top b { font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; letter-spacing: .02em; text-transform: capitalize; }
 .sheet-top span { font-size: .95rem; opacity: .85; }
 .sheet-num { font-family: var(--font-display); font-weight: 200; font-size: clamp(7rem, 30vw, 10rem); line-height: .9; letter-spacing: -.05em; margin-top: 16px; font-variant-numeric: lining-nums; }
@@ -165,7 +186,7 @@ footer .wrap { display: grid; gap: 16px; }
 footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .sheet-day.turn-next, .sheet-day.turn-prev, .hero .bstar { animation: none; }
+  .sheet-day.turn-next, .sheet-day.turn-prev, .hero .bstar, .decor .bulb { animation: none; }
   .btn, .tool, .cell, .arrows button, .fast-bar i { transition: none; }
 }
 </style>
@@ -189,6 +210,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
       <p class="sub">Православна Церква України, новоюліанський стиль. Пости і богослужіння в нашому храмі.</p>
       <div class="pad">
         <div class="stack" aria-hidden="true"></div>
+        <div class="decor" id="decor" aria-hidden="true"></div>
         <article class="sheet-day" id="sheet" aria-live="polite"></article>
       </div>
       <div class="day-nav">
@@ -303,7 +325,85 @@ function sheetHTML(d) {
 const sheet = document.getElementById("sheet");
 const recs = {};
 let turnToken = 0, lastTurn = 0, swapTimer = 0;
+/* ---------- The month's dress: a garland over the pad and the colour of the sheet's top ----------
+   December: fir with baubles and lights; January: Christmas stars; February: icicles; March: snowdrops;
+   April: pussy willow; May: blossom; June: Trinity greenery; July: wheat and cornflowers; August: apples of the Saviour;
+   September: viburnum; October: maple; November: bare twigs and rowan. */
+const decor = document.getElementById("decor"), pad = document.querySelector(".pad");
+function decorSVG(m) {
+  const W = 448, rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(m * 977 + 13);
+  const pt = t => [W * t, 12 + 96 * t * (1 - t)];
+  const out = [];
+  const at = (t, f) => { const [x, y] = pt(t); out.push(f(x, y)); };
+  const vine = (c, w) => out.push(`<path d="M0 12Q224 108 448 12" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`);
+  const fir = cs => { for (let i = 0; i <= 130; i++) { const [x, y] = pt(i / 130); for (let k = 0; k < 6; k++) { const a = rnd() * Math.PI * 2, l = 11 + rnd() * 9; out.push(`<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(a) * l).toFixed(1)} ${(Math.sin(a) * l * .8).toFixed(1)}" stroke="${cs[(i + k) % cs.length]}"/>`); } } };
+  const leaf = (x, y, a, l, c) => `<path d="M0 0Q${l / 2} ${-l / 3} ${l} 0Q${l / 2} ${l / 3} 0 0Z" fill="${c}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})"/>`;
+  const leaves = (n, cs, l = 14) => { for (let i = 0; i < n; i++) at((i + .5) / n, (x, y) => leaf(x, y, (i % 2 ? 40 : 140) + rnd() * 30 - 15, l + rnd() * 6, cs[i % cs.length])); };
+  const hang = (x, y, len, c = "#c9a13b") => `<path d="M${x.toFixed(1)} ${y.toFixed(1)}v${len}" stroke="${c}" stroke-width="1"/>`;
+  const bauble = (x, y, len, c) => `${hang(x, y, len)}<rect x="${(x - 3).toFixed(1)}" y="${(y + len - 2).toFixed(1)}" width="6" height="4" rx="1" fill="#d8b85a"/><circle cx="${x.toFixed(1)}" cy="${(y + len + 11).toFixed(1)}" r="11.5" fill="${c}"/><circle cx="${(x - 4).toFixed(1)}" cy="${(y + len + 7).toFixed(1)}" r="3.4" fill="#fff" opacity=".55"/>`;
+  const star = (x, y, r, c) => { let d = ""; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; d += (i ? "L" : "M") + (x + Math.cos(a) * rr).toFixed(1) + " " + (y + Math.sin(a) * rr).toFixed(1); } return `<path d="${d}Z" fill="${c}"/>`; };
+  const flake = (x, y, r) => `<g stroke="#fff" stroke-width="1.4" opacity=".85">${[0, 60, 120].map(a => `<path d="M${(x - Math.cos(a * Math.PI / 180) * r).toFixed(1)} ${(y - Math.sin(a * Math.PI / 180) * r).toFixed(1)}L${(x + Math.cos(a * Math.PI / 180) * r).toFixed(1)} ${(y + Math.sin(a * Math.PI / 180) * r).toFixed(1)}"/>`).join("")}</g>`;
+  const flower = (x, y, r, pc, cc, n = 5) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${Array.from({ length: n }, (_, i) => `<ellipse cx="0" cy="${-r * .6}" rx="${r * .42}" ry="${r * .62}" fill="${pc}" transform="rotate(${i * 360 / n})"/>`).join("")}<circle r="${r * .3}" fill="${cc}"/></g>`;
+  const berries = (x, y, c) => Array.from({ length: 6 }, (_, i) => `<circle cx="${(x + Math.cos(i * 1.1) * (i ? 5 : 0)).toFixed(1)}" cy="${(y + 6 + Math.sin(i * 1.1) * (i ? 5 : 0)).toFixed(1)}" r="3.6" fill="${c}"/>`).join("");
+  const bulbs = cs => { for (let i = 0; i < 13; i++) at((i + .5) / 13, (x, y) => `<ellipse class="bulb" style="--d:${(-rnd() * 3).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${(y + 6).toFixed(1)}" rx="4" ry="5.8" fill="${cs[i % cs.length]}"/>`); };
+  const spots = [.1, .26, .74, .9];
+  out.push(`<g stroke-width="2.8" stroke-linecap="round">`);
+  if (m === 12 || m === 1) fir(m === 12 ? ["#1f4d33", "#2c6644", "#173d29", "#3b7a50"] : ["#24503a", "#2f6a4a", "#1b4430"]);
+  out.push(`</g>`);
+  if (m === 12) {
+    bulbs(["#ffd36b", "#ff8a5b", "#fff1c2", "#ffb347"]);
+    spots.forEach((t, i) => at(t, (x, y) => bauble(x, y, [10, 22, 18, 9][i], i % 2 ? "#c9a13b" : "#b3261e")));
+    at(.5, (x, y) => `<path d="M${x} ${y}c-20-17-28 6-20 11c6 4 14-3 20-11c6 8 14 15 20 11c8-5 0-28-20-11Z" fill="#b3261e"/><path d="M${x} ${y}l-9 24M${x} ${y}l9 24" stroke="#b3261e" stroke-width="5" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="4.6" fill="#8c1c16"/>`);
+  } else if (m === 1) {
+    spots.forEach((t, i) => at(t, (x, y) => hang(x, y, [10, 20, 16, 9][i]) + star(x, y + [10, 20, 16, 9][i] + 7, 7.5, "#e8c463")));
+    at(.5, (x, y) => star(x, y + 2, 15, "#f3d27a"));
+  } else if (m === 2) {
+    out.push(`<path d="M0 0H448V10Q420 14 400 9T350 11T300 8T250 12T200 9T150 12T100 8T50 12T0 9Z" fill="#f4f8fb"/>`);
+    for (let i = 0; i < 22; i++) { const x = 8 + i * 20.5 + rnd() * 6, l = 8 + rnd() * 18; out.push(`<path d="M${(x - 4).toFixed(1)} 9L${x.toFixed(1)} ${(9 + l).toFixed(1)}L${(x + 4).toFixed(1)} 9Z" fill="#dcebf5" stroke="#b9d3e6" stroke-width=".8"/>`); }
+    [[60, 40], [150, 52], [300, 50], [390, 38]].forEach(([x, y]) => out.push(flake(x, y, 6)));
+  } else if (m === 3) {
+    vine("#5f7f4a", 2); leaves(12, ["#6f9a55", "#88b06a"], 15);
+    [.14, .3, .46, .62, .78, .92].forEach(t => at(t, (x, y) => `<path d="M${x.toFixed(1)} ${y.toFixed(1)}q4 8 0 14" fill="none" stroke="#5f7f4a" stroke-width="1.6"/><g transform="translate(${x.toFixed(1)} ${(y + 16).toFixed(1)})"><ellipse cx="-3" cy="5" rx="3" ry="7" fill="#fff" transform="rotate(14)"/><ellipse cx="3" cy="5" rx="3" ry="7" fill="#fff" transform="rotate(-14)"/><ellipse cx="0" cy="6" rx="3" ry="7.5" fill="#f2f6f0"/><circle cy="-1" r="2.2" fill="#8bb35f"/></g>`));
+  } else if (m === 4) {
+    vine("#6a4a35", 3);
+    for (let i = 0; i < 16; i++) at((i + .5) / 16, (x, y) => `<ellipse cx="${x.toFixed(1)}" cy="${(y + (i % 2 ? 7 : -7)).toFixed(1)}" rx="4.2" ry="7" fill="#eef0ec" stroke="#c9cfc6" stroke-width=".8" transform="rotate(${i % 2 ? 20 : -20} ${x.toFixed(1)} ${y.toFixed(1)})"/>`);
+  } else if (m === 5) {
+    vine("#6a4a35", 2.6); leaves(10, ["#6e9e5c"], 13);
+    for (let i = 0; i < 9; i++) at((i + .5) / 9, (x, y) => flower(x, y + (i % 2 ? 6 : -4), 9, i % 3 ? "#f8dfe6" : "#fff", "#e5a33b"));
+  } else if (m === 6) {
+    vine("#3f7a3c", 2.4); leaves(22, ["#3f8a46", "#5aa457", "#2e6e35"], 17);
+    for (let i = 0; i < 6; i++) at((i + .5) / 6, (x, y) => flower(x, y + 2, 5, "#fff", "#f2c94c"));
+  } else if (m === 7) {
+    for (let i = 0; i < 10; i++) at((i + .5) / 10, (x, y) => { const a = i % 2 ? 30 : -30; let g = `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a})"><path d="M0 -14V14" stroke="#b9902f" stroke-width="1.4"/>`; for (let k = 0; k < 5; k++) g += `<ellipse cx="${k % 2 ? 2.6 : -2.6}" cy="${-12 + k * 4.5}" rx="2.4" ry="4" fill="#d9b04a"/>`; return g + `</g>`; });
+    [.2, .5, .8].forEach(t => at(t, (x, y) => flower(x, y + 10, 8, "#4a78c8", "#26447a", 8)));
+  } else if (m === 8) {
+    vine("#4d6b3a", 2.4); leaves(12, ["#5b8a43", "#74a356"], 15);
+    spots.concat(.5).forEach((t, i) => at(t, (x, y) => { const len = [8, 16, 14, 8, 6][i], c = i % 2 ? "#e0b53a" : "#c0392b"; return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}v${len}" stroke="#6a4a35" stroke-width="1.6"/><circle cx="${x.toFixed(1)}" cy="${(y + len + 8).toFixed(1)}" r="9" fill="${c}"/><circle cx="${(x - 3).toFixed(1)}" cy="${(y + len + 5).toFixed(1)}" r="2.4" fill="#fff" opacity=".45"/>`; }));
+  } else if (m === 9) {
+    vine("#5a4632", 2.2); leaves(12, ["#6d8f45", "#a7a14a"], 15);
+    [.12, .3, .5, .7, .88].forEach(t => at(t, (x, y) => berries(x, y + 2, "#c0262d")));
+  } else if (m === 10) {
+    vine("#6a4a35", 2);
+    const maple = (x, y, a, c) => `<path d="M0 -12L3 -5L9 -8L7 -1L13 1L6 4L7 10L0 6L-7 10L-6 4L-13 1L-7 -1L-9 -8L-3 -5Z" fill="${c}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a})"/>`;
+    for (let i = 0; i < 12; i++) at((i + .5) / 12, (x, y) => maple(x, y + (i % 2 ? 6 : -3), (rnd() * 60 - 30).toFixed(0), ["#d35f1f", "#e3a13a", "#b8321f"][i % 3]));
+  } else {
+    vine("#4a3c33", 2.4);
+    for (let i = 0; i < 9; i++) at((i + .5) / 9, (x, y) => `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${i % 2 ? 9 : -9} ${i % 3 ? 12 : -10}" stroke="#4a3c33" stroke-width="1.6" stroke-linecap="round"/>`);
+    [.2, .62].forEach(t => at(t, (x, y) => berries(x, y + 2, "#d4542b")));
+    [[90, 48], [250, 56], [380, 44]].forEach(([x, y]) => out.push(flake(x, y, 5)));
+  }
+  return `<svg viewBox="0 0 ${W} 120" preserveAspectRatio="xMidYMin meet" aria-hidden="true">${out.join("")}</svg>`;
+}
+let decorM = 0;
+function dressMonth(d) {
+  const m = d.getMonth() + 1;
+  if (m === decorM) return;
+  decorM = m; pad.dataset.m = m;
+  decor.innerHTML = decorSVG(m);
+  if (!reduce) { decor.classList.remove("in"); void decor.offsetWidth; decor.classList.add("in"); }
+}
 function paintSheet(fresh) {
+  dressMonth(sel);
   sheet.innerHTML = sheetHTML(sel);
   if (fresh) sheet.querySelectorAll(".saints, .reads, .day-note").forEach(el => el.classList.add("pop-in"));
 }
