@@ -416,7 +416,13 @@ function renderSite() {
     <label class="f">Вулиця <small>без «вул.», наприклад: Шевченка, 12</small><input type="text" data-site="street" value="${esc(s.street)}"></label>
     <label class="f">Пошта храму<input type="email" data-site="email" value="${esc(s.email)}" placeholder="name@gmail.com"></label>
     <label class="f">Телефон<input type="tel" data-site="phone" value="${esc(s.phone)}" placeholder="+380…"></label>
-    <label class="f">Сторінка у Facebook <small>скопіюйте адресу сторінки храму, вона з’явиться внизу кожної сторінки сайту</small><input type="url" data-site="facebook" value="${esc(s.facebook)}" placeholder="https://www.facebook.com/..."></label></section>`;
+    <label class="f">Сторінка у Facebook <small>скопіюйте адресу сторінки храму, вона з’явиться внизу кожної сторінки сайту</small><input type="url" data-site="facebook" value="${esc(s.facebook)}" placeholder="https://www.facebook.com/..."></label></section>
+  <section class="panel"><h2>Пожертви</h2><p class="hint">Показуються на сторінці «Пожертви». Поки поля порожні, там написано, що реквізити з’являться незабаром.</p>
+    <label class="f">Отримувач <small>як у банку, наприклад: Релігійна громада …</small><input type="text" data-site="donateName" value="${esc(s.donateName)}"></label>
+    <label class="f">IBAN<input type="text" data-site="donateIban" value="${esc(s.donateIban)}" placeholder="UA…" autocomplete="off"></label>
+    <label class="f">ЄДРПОУ<input type="text" inputmode="numeric" data-site="donateCode" value="${esc(s.donateCode)}" autocomplete="off"></label>
+    <label class="f">Номер картки <small>якщо є</small><input type="text" inputmode="numeric" data-site="donateCard" value="${esc(s.donateCard)}" autocomplete="off"></label>
+    <label class="f">Призначення платежу<input type="text" data-site="donatePurpose" value="${esc(s.donatePurpose)}" placeholder="Благодійна пожертва на храм"></label></section>`;
 }
 function renderHelp() {
   return `<section class="panel help"><h2>Як цим користуватися</h2><ol>

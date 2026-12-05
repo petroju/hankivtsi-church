@@ -15,6 +15,7 @@ window.shareText = async (text, btn) => {
     ["bible.html", "Біблія"],
     ["gallery.html", "Фото"],
     ["history.html", "Історія"],
+    ["donate.html", "Пожертви"],
   ];
   const here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const store = {
@@ -100,7 +101,7 @@ window.shareText = async (text, btn) => {
     sheet.setAttribute("role", "dialog");
     sheet.setAttribute("aria-modal", "true");
     sheet.setAttribute("aria-label", "Меню сайту");
-    const hints = { "index.html": "розклад, новини", "calendar.html": "свята і пости", "bible.html": "читати щодня", "gallery.html": "альбоми", "history.html": "з 1832 року", "notes.html": "за здоров’я, за упокій" };
+    const hints = { "index.html": "розклад, новини", "calendar.html": "свята і пости", "bible.html": "читати щодня", "gallery.html": "альбоми", "history.html": "з 1832 року", "donate.html": "підтримати храм", "notes.html": "за здоров’я, за упокій" };
     sheet.innerHTML = `<div class="sheet-top"><b>Успіння Пресвятої Богородиці</b><button type="button" class="tool" data-close>Закрити</button></div>` +
       LINKS.map(([h, t]) => `<a class="big" href="${h}"${h === here ? ' aria-current="page"' : ""}><span>${t}</span><small>${hints[h]}</small></a>`).join("");
     document.body.appendChild(sheet);
