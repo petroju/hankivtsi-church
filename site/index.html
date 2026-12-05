@@ -239,6 +239,11 @@ a.tool { display: inline-flex; align-items: center; text-decoration: none; }
 .word figcaption b { font-weight: 600; color: #f3b48c; }
 .word figcaption span { opacity: .75; }
 .word figcaption a { color: inherit; }
+/* Words light up one by one as the quote scrolls through the screen */
+.word blockquote .w { opacity: var(--o, 1); transition: opacity .25s linear; }
+.js-lit .word blockquote .w { --o: .18; }
+/* Photos settle into their frames, like a camera pulling back */
+.life-grid .shot img { transform: translate3d(0, var(--py, 0px), 0) scale(var(--ps, 1)); will-change: transform; }
 
 /* ---------- CHURCH, EPARCHY, CONTACTS ---------- */
 .church-info { padding-block: var(--section); background: var(--snow); }
@@ -553,26 +558,6 @@ footer small { opacity: .65; }
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <section class="services" id="times">
-    <div class="wrap">
-      <div class="svc-head">
-        <svg class="bigbell" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M32 4a3 3 0 0 1 3 3v2.2c8.4 1.5 14 8.7 14 17.4v11.2l5 7c.9 1.3 0 3.2-1.6 3.2H11.6c-1.6 0-2.5-1.9-1.6-3.2l5-7V26.6c0-8.7 5.6-15.9 14-17.4V7a3 3 0 0 1 3-3z"/><circle cx="32" cy="56" r="5" fill="currentColor"/></svg>
-        <p class="label" style="color:var(--ember)">Розклад</p>
-        <h2>Коли ми <em>молимося</em></h2>
-        <p>Постійний розклад богослужінь. Окремі служби і свята дивіться в <a href="calendar.html">церковному календарі</a>.</p>
-      </div>
-      <ol class="svc-list" id="svc">
-        <li><span><b>Святкова Літургія</b><small>у свята, за церковним календарем</small></span><span class="t">09:00</span></li>
-        <li><span><b>Божественна Літургія</b><small>неділя, трансляція на YouTube</small></span><span class="t">10:00</span></li>
-      </ol>
-      <div class="week" id="week" hidden>
-        <h3>Далі в розкладі</h3>
-        <ul id="week-list"></ul>
-      </div>
-    </div>
-  </section>
-
 <!-- PATRONAL FEAST -->
   <section class="feast" id="feast">
     <div class="wrap">
@@ -675,7 +660,7 @@ footer small { opacity: .65; }
     <h2><span data-t="fH1">Храм Успіння</span> <em data-t="fH2">Пресвятої Богородиці</em></h2>
     <p data-t="fAddr">Православна Церква України · село Ганьківці, Івано-Франківська область</p>
     <div class="links">
-      <a class="btn ghost" href="#times" data-t="fTimes">Розклад</a>
+      <a class="btn ghost" href="#week7" data-t="fTimes">Розклад</a>
       <a class="btn ghost" href="history.html">Історія</a>
       <a class="btn ghost" href="#contacts">Контакти</a>
     </div>
@@ -706,6 +691,46 @@ function onScroll() {
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();
 
+/* ---------- Scroll motion: quotes light up word by word, photos settle in their frames ---------- */
+(() => {
+  if (reduce) return;
+  const quotes = [...document.querySelectorAll(".word blockquote")].map(q => {
+    const words = q.textContent.trim().split(/\s+/);
+    q.setAttribute("aria-label", q.textContent.trim());
+    q.innerHTML = words.map(w => `<span class="w" aria-hidden="true">${w.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))}</span>`).join(" ");
+    return { q, spans: [...q.querySelectorAll(".w")], lit: -1 };
+  });
+  document.documentElement.classList.add("js-lit");
+  const imgs = [...document.querySelectorAll(".life-grid .shot img")];
+  let queued = false;
+  function frame() {
+    queued = false;
+    const vh = innerHeight;
+    for (const it of quotes) {
+      const r = it.q.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2) continue;
+      // From the quote's top at 85% of the screen to its bottom at 55%
+      const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .3)));
+      const lit = Math.round(p * it.spans.length);
+      if (lit === it.lit) continue;
+      it.lit = lit;
+      it.spans.forEach((sp, i) => sp.style.setProperty("--o", i < lit ? 1 : .18));
+    }
+    for (const img of imgs) {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) continue;
+      // 0 when the frame enters at the bottom, 1 when it reaches the top
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      img.style.setProperty("--py", ((p - .5) * -36).toFixed(1) + "px");
+      img.style.setProperty("--ps", (1.14 - Math.min(p * 2, 1) * .06).toFixed(3));
+    }
+  }
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+  addEventListener("scroll", ask, { passive: true });
+  addEventListener("resize", ask);
+  ask();
+})();
+
 /* ---------- Stars in the footer ---------- */
 function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
 function paintStars(id, count) {
@@ -733,23 +758,8 @@ const MONTHS_OF = ["січня", "лютого", "березня", "квітня
 async function loadJSON(path) { try { const r = await fetch(path, { cache: "no-store" }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
 async function loadData() {
   const svc = await loadJSON("content/services.json");
-  if (svc && Array.isArray(svc.regular) && svc.regular.length) {
-    document.getElementById("svc").innerHTML = svc.regular.map(s => `<li><span><b>${esc(s.title)}</b><small>${esc(s.day)}${s.note ? ", " + esc(lc(s.note)) : ""}</small></span><span class="t">${esc(s.time)}</span></li>`).join("");
-  }
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  const week = (svc && Array.isArray(svc.week) ? svc.week : [])
-    .filter(s => s.date && new Date(s.date + "T00:00") >= today)
-    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   renderWeek7(svc, today);
-  // The card under the regular schedule lists only what comes after these seven days
-  const later = week.filter(s => new Date(s.date + "T00:00") - today >= 7 * 864e5);
-  if (later.length) {
-    document.getElementById("week-list").innerHTML = later.slice(0, 8).map(s => {
-      const d = new Date(s.date + "T00:00");
-      return `<li><b>${d.getDate()} ${MONTHS_OF[d.getMonth()]}, ${esc(s.time)}</b><div>${esc(s.title)}<br><span>${DAY_NAMES[d.getDay()]}${s.note ? ", " + esc(lc(s.note)) : ""}</span></div></li>`;
-    }).join("");
-    document.getElementById("week").hidden = false;
-  }
   const site = await loadJSON("content/site.json");
   if (site) {
     const fill = (id, v) => { if (v) { const el = document.getElementById(id); el.textContent = v; el.classList.remove("ph"); } };
