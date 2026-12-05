@@ -192,5 +192,44 @@
   const DAYS = ["неділя", "понеділок", "вівторок", "середа", "четвер", "п’ятниця", "субота"];
   function plural(n, one, few, many) { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; }
 
-  root.Orthodox = { pascha, dayInfo, fastOf, upcoming, VERSES, TOPICS, verseOfDay, verseUrl, chapterUrl, uttChapter, MONTHS, MONTHS_OF, DAYS, plural, iso, key, addDays, diffDays, day0 };
+  /* ----- Day records from the printed OCU church calendar (data/days/YYYY-MM.json):
+     saints of the day (h), Apostle and Gospel readings (r), a note such as "Поминання померлих" (n) ----- */
+  const monthCache = {};
+  function loadMonth(y, m) {
+    const k = `${y}-${String(m + 1).padStart(2, "0")}`;
+    if (!monthCache[k]) monthCache[k] = fetch(`data/days/${k}.json`).then(r => r.ok ? r.json() : null).then(j => j && j.days).catch(() => null);
+    return monthCache[k];
+  }
+  async function dayRecord(d) { const m = await loadMonth(d.getFullYear(), d.getMonth()); return m ? m[String(d.getDate()).padStart(2, "0")] || null : null; }
+  // Calendar book abbreviations → bible.com book codes
+  const BK = { "Мф": "MAT", "Мк": "MRK", "Лк": "LUK", "Ін": "JHN", "Діян": "ACT", "Як": "JAS", "1 Пет": "1PE", "2 Пет": "2PE", "1 Ін": "1JN", "2 Ін": "2JN", "3 Ін": "3JN", "Іуд": "JUD", "Рим": "ROM", "1 Кор": "1CO", "2 Кор": "2CO", "Гал": "GAL", "Еф": "EPH", "Флп": "PHP", "Кол": "COL", "1 Сол": "1TH", "2 Сол": "2TH", "1 Тим": "1TI", "2 Тим": "2TI", "Тит": "TIT", "Флм": "PHM", "Євр": "HEB", "Бут": "GEN", "Вих": "EXO", "Іс": "ISA", "Притч": "PRO", "Іоїл": "JOL", "Зах": "ZEC", "Єз": "EZK", "Єр": "JER", "Соф": "ZEP", "Мих": "MIC", "Чис": "NUM", "Вар": "BAR", "Прем": "WIS" };
+  const BK_NAME = { MAT: "Матвія", MRK: "Марка", LUK: "Луки", JHN: "Івана" };
+  const roman = s => { let n = 0, p = 0; for (const c of s.replace(/Х/g, "X").replace(/І/g, "I").split("").reverse()) { const v = { I: 1, V: 5, X: 10, L: 50, C: 100 }[c] || 0; n += v < p ? -v : v; p = Math.max(p, v); } return n; };
+  const REF = /((?:[1-3] )?[А-ЯІЄЇ][а-яіїє]{0,5})\.,?((?: \d+ зач\.(?: \([^)]*\))?,)?) ([IVXLХІ]+)((?:,? ?\d+(?: – \d+)?)+)/g;
+  const LABEL = [[/^Ран\. –\s*/, "Утреня"], [/^Літ\. –\s*/, "Літургія"], [/^Ряд\.:\s*/, "Рядове"], [/^На 6-му часі:\s*/, "На 6-му часі"], [/^На веч\.:\s*/, "На вечірні"], [/^Під час освячення води –\s*/, "Освячення води"], [/^Заупокійні:\s*/, "Заупокійні"]];
+  function readingsHTML(str) {
+    if (!str) return "";
+    const esc = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    return str.split(/(?=(?:Ран\. –|Літ\. –|Ряд\.:|На 6-му часі:|На веч\.:|Під час освячення води|Заупокійні:))/).map(part => {
+      part = part.trim(); if (!part) return "";
+      let label = "";
+      for (const [re, name] of LABEL) if (re.test(part)) { label = name; part = part.replace(re, ""); break; }
+      const body = esc(part).replace(REF, (m, b, zach, ch) => {
+        const code = BK[b.trim()];
+        return code ? `<a href="${YV}${code}.${roman(ch)}.UTT" target="_blank" rel="noopener">${m}</a>` : m;
+      });
+      return `<p>${label ? `<span class="rd-l">${label}</span>` : ""}${body}</p>`;
+    }).join("");
+  }
+  // The Gospel read at the Liturgy: the last Gospel reference in the "Літ." part (or the whole line)
+  function liturgyGospel(str) {
+    if (!str) return null;
+    // The ordinary reading of the day ("Ряд.") first, else the Liturgy part, else the whole line
+    const part = (str.match(/Ряд\.:(.*?)(?=Під час|$)/) || str.match(/Літ\. –(.*?)(?=Ряд\.:|Під час|$)/) || [null, str])[1];
+    let found = null;
+    for (const m of part.matchAll(REF)) { const c = BK[m[1].trim()]; if (BK_NAME[c]) found = { code: c, ch: roman(m[3]), label: `Євангеліє від ${BK_NAME[c]}, розділ ${roman(m[3])}`, ref: m[0], url: `${YV}${c}.${roman(m[3])}.UTT` }; if (found) break; }
+    return found;
+  }
+
+  root.Orthodox = { dayRecord, readingsHTML, liturgyGospel, pascha, dayInfo, fastOf, upcoming, VERSES, TOPICS, verseOfDay, verseUrl, chapterUrl, uttChapter, MONTHS, MONTHS_OF, DAYS, plural, iso, key, addDays, diffDays, day0 };
 })(window);

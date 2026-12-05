@@ -935,6 +935,13 @@ addEventListener("DOMContentLoaded", loadData);
   const tf = document.getElementById("td-feast");
   tf.textContent = top ? top.name : "Будній день"; if (top && top.rank === "great") tf.classList.add("great");
   document.getElementById("td-fast").textContent = info.fast ? info.fast.name : "";
+  // An ordinary day: name the saint from the printed church calendar (the bold one first)
+  if (!top && O.dayRecord) O.dayRecord(today).then(r => {
+    if (!r) return;
+    const tmp = document.createElement("div"); tmp.innerHTML = r.h;
+    const b = tmp.querySelector("b"), first = (b ? b.textContent : tmp.textContent.split(/\.\s/)[0]).trim().replace(/\s*\([^)]*\)\.?$/, "");
+    if (first) tf.textContent = first;
+  });
   const v = O.verseOfDay(today);
   document.getElementById("td-verse").textContent = "«" + v.text + "»";
   const ref = document.getElementById("td-ref"); ref.textContent = v.label; ref.href = "bible.html";

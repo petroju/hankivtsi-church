@@ -93,6 +93,16 @@ a { color: inherit; }
 .svc-on.none span { color: var(--muted); font-style: italic; }
 .sheet-verse { border-top: 1px dashed rgb(61 78 90 / .3); padding-top: 12px; font-family: var(--font-display); font-style: italic; color: var(--muted); font-size: 1.05rem; }
 .sheet-verse a { font-style: normal; font-family: var(--font-body); font-weight: 600; color: var(--feast); }
+.saints { text-align: left; display: grid; gap: 6px; font-size: 1.05rem; line-height: 1.6; }
+.saints b { font-weight: 700; }
+.saints em { font-style: normal; color: var(--feast); }
+.saints i { font-size: .95rem; color: var(--muted); }
+.reads { display: grid; gap: 8px; padding: 14px 16px; border-radius: 14px; background: rgb(61 78 90 / .06); text-align: left; }
+.reads p { margin: 0; font-size: 1rem; line-height: 1.55; }
+.reads .rd-l { display: block; font-weight: 700; font-size: .9rem; color: var(--slate); }
+.reads a { color: #1f4f8a; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; display: inline; padding-block: 4px; }
+.reads a:hover { color: var(--feast); }
+.day-note { justify-self: center; font-weight: 700; font-style: italic; color: var(--slate); }
 .day-nav { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
 /* ---------- MONTH ---------- */
@@ -260,7 +270,10 @@ function sheetHTML(d) {
   const info = O.dayInfo(d), great = info.feasts.some(f => f.rank === "great");
   const red = great || d.getDay() === 0;
   const fast = info.fast ? `<span class="fast-pill">${esc(info.fast.name)}${info.fast.strict ? ", строгий" : ""}</span>` : `<span class="fast-pill none">Посту немає</span>`;
-  const feasts = info.feasts.map(f => `<p class="feast-line ${f.rank}">${esc(f.name)}</p>${f.desc ? `<p class="feast-desc">${esc(f.desc)}</p>` : ""}`).join("");
+  const rec = recs[O.iso(d)];
+  // With the printed calendar loaded, it lists the saints itself: keep only our big-feast titles and their stories
+  const shown = rec ? info.feasts.filter(f => f.rank === "great" || f.rank === "major") : info.feasts;
+  const feasts = shown.map(f => `<p class="feast-line ${f.rank}">${esc(f.name)}</p>${f.desc ? `<p class="feast-desc">${esc(f.desc)}</p>` : ""}`).join("");
   const svc = (svcMap[O.iso(d)] || []).sort((a, b) => a.time.localeCompare(b.time));
   // No service added in the pult for this day: Sundays and big feasts take the regular schedule
   let list = svc;
@@ -272,17 +285,23 @@ function sheetHTML(d) {
   const svcHTML = list.length
     ? `<div class="svc-on"><p class="svc-h">Служба в храмі</p>${list.map(s => `<span><b>${esc(s.time)}</b> ${esc(s.title)}${s.note ? `, <small>${esc(s.note)}</small>` : ""}</span>`).join("")}</div>`
     : `<div class="svc-on none"><p class="svc-h">Служба в храмі</p><span>Часу поки що немає</span></div>`;
+  const saints = rec ? `<div class="saints${rec.red ? " red" : ""}"><p class="svc-h">Пам’ять святих</p><p>${rec.h}</p></div>` : "";
+  const reads = rec && rec.r ? `<div class="reads"><p class="svc-h">Апостол і Євангеліє дня</p>${O.readingsHTML(rec.r)}</div>` : "";
+  const note = rec && rec.n ? `<p class="day-note">${esc(rec.n)}</p>` : "";
   const v = O.verseOfDay(d);
   const rel = O.diffDays(d, today), relTxt = rel === 0 ? "Сьогодні" : rel === 1 ? "Завтра" : rel === -1 ? "Вчора" : `${d.getFullYear()} рік`;
   return `<div class="sheet-top${great ? " great" : ""}"><b>${O.MONTHS[d.getMonth()]}</b><span>${relTxt}</span></div>
     <p class="sheet-num${red ? " red" : ""}">${d.getDate()}</p>
     <p class="sheet-dow">${O.DAYS[d.getDay()]}</p>
-    <div class="sheet-body">${feasts || `<p class="feast-line day">Будній день</p>`}${fast}${svcHTML}
+    <div class="sheet-body">${feasts || (rec ? "" : `<p class="feast-line day">Будній день</p>`)}${saints}${fast}${note}${svcHTML}${reads}
       <p class="sheet-verse">«${esc(v.text)}» <a href="${O.verseUrl(v.ref)}" target="_blank" rel="noopener">${esc(v.label)}</a></p></div>`;
 }
 const sheet = document.getElementById("sheet");
+const recs = {};
 function showDay(d, dir) {
   sel = O.day0(d);
+  const iso = O.iso(sel);
+  if (!(iso in recs)) O.dayRecord(sel).then(r => { recs[iso] = r || null; if (O.iso(sel) === iso && r) setTimeout(() => { sheet.innerHTML = sheetHTML(sel); }, dir && !reduce ? 360 : 0); });
   if (!reduce && dir) {
     sheet.classList.remove("turn-next", "turn-prev"); void sheet.offsetWidth;
     sheet.classList.add(dir > 0 ? "turn-next" : "turn-prev");
