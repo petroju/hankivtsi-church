@@ -185,54 +185,6 @@ a.tool { display: inline-flex; align-items: center; text-decoration: none; }
 @media (min-width: 960px) { .services .wrap { grid-template-columns: 1.1fr 1fr; column-gap: 56px; align-items: start; } .svc-head { grid-column: 1 / -1; } }
 
 /* ---------- CANDLE STAND ---------- */
-.kanun { position: relative; overflow: hidden; padding-block: var(--section); color: var(--snow);
-  background: radial-gradient(45% 55% at 50% 70%, rgb(224 122 63 / .3), transparent 70%), radial-gradient(70% 50% at 50% 0%, rgb(61 78 90 / .5), transparent 70%), #0d0a08; }
-.kanun .wrap { display: grid; gap: 28px; justify-items: center; text-align: center; }
-.kanun h2 { font-size: clamp(2.2rem, 7vw, 4.2rem); }
-.kanun p { color: rgb(248 250 251 / .82); max-width: 44ch; }
-/* A brass candle stand (kanun) seen slightly from above: a sand-filled tray on a turned stem.
-   Thin beeswax candles stand in two rows; each lit one gets a teardrop flame and a warm halo. */
-.stand { --lit: 0; position: relative; isolation: isolate; width: min(400px, 100%); height: 340px; }
-.stand .light { position: absolute; z-index: -3; left: 50%; top: 70px; width: 140%; height: 260px; margin-left: -70%; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(closest-side, rgb(255 170 80 / .45), rgb(224 122 63 / .12) 55%, transparent); opacity: var(--lit); transition: opacity 1.2s ease; }
-.stand .rim { position: absolute; left: 0; right: 0; top: 176px; height: 74px; border-radius: 50%;
-  background: linear-gradient(180deg, #f3d98f, #c29a45 45%, #8a6526); box-shadow: 0 30px 40px -20px rgb(0 0 0 / .85); }
-.stand .side { position: absolute; left: 0; right: 0; top: 213px; height: 54px; border-radius: 0 0 50% 50% / 0 0 37px 37px; z-index: -1;
-  background: linear-gradient(90deg, #5c431a, #b88d3c 22%, #f0cf7f 45%, #b88d3c 70%, #5c431a); }
-.stand .sand { position: absolute; left: 4%; right: 4%; top: 182px; height: 58px; border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 35%, #9a7b4c, #6e5534 60%, #4a3820); box-shadow: inset 0 6px 12px rgb(0 0 0 / .45); }
-.stand .stem { position: absolute; left: 50%; top: 262px; width: 26px; height: 58px; margin-left: -13px; z-index: -2;
-  background: linear-gradient(90deg, #5c431a, #e2bd68 45%, #5c431a); border-radius: 4px; }
-.stand .stem::before { content: ""; position: absolute; left: -9px; right: -9px; top: 18px; height: 14px; border-radius: 50%; background: linear-gradient(90deg, #5c431a, #f0cf7f 45%, #5c431a); }
-.stand .base { position: absolute; left: 50%; top: 312px; width: 160px; height: 26px; margin-left: -80px; z-index: -2; border-radius: 50%;
-  background: linear-gradient(90deg, #4d3814, #d6ae58 45%, #4d3814); box-shadow: 0 14px 24px -8px rgb(0 0 0 / .8); }
-.cdls { position: absolute; inset: 0; }
-.cdl { position: absolute; width: 8px; margin-left: -4px; border-radius: 1px;
-  background: linear-gradient(90deg, #a8701f, #f2c46a 35%, #ffe2a0 50%, #e5ad4e 70%, #9a6418);
-  box-shadow: 0 2px 3px rgb(0 0 0 / .4); }
-.cdl.back { width: 7px; margin-left: -3.5px; filter: brightness(.85); }
-/* the wick */
-.cdl::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1.5px; height: 6px; margin-left: -.75px; background: #2a1d10; border-radius: 1px; }
-/* the top of a lit candle glows and has melted a little */
-.cdl::after { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 5px; border-radius: 50% 50% 2px 2px;
-  background: radial-gradient(ellipse at 50% 30%, #fff3c4, #f5b94e 70%); opacity: 0; transition: opacity .8s ease; }
-.cdl.lit::after { opacity: 1; }
-.cdl i { position: absolute; left: 50%; bottom: calc(100% + 2px); width: 12px; height: 26px; margin-left: -6px; transform-origin: 50% 90%; transform: scale(0); opacity: 0;
-  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-  background: radial-gradient(ellipse 45% 40% at 50% 78%, #fff 0 35%, transparent 70%),
-              radial-gradient(ellipse 60% 75% at 50% 65%, #fff4c2 0 30%, #ffc24a 55%, rgb(240 110 30 / .85) 80%, transparent 100%);
-  filter: drop-shadow(0 0 4px rgb(255 190 90 / .9)); transition: transform .9s var(--ease), opacity .4s ease; }
-/* the blue root of the flame */
-.cdl i::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: radial-gradient(circle, rgb(90 140 255 / .8), transparent 70%); }
-/* the halo around each flame */
-.cdl i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; margin: -38px 0 0 -35px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(255 200 110 / .35), transparent); mix-blend-mode: screen; }
-.cdl.lit i { transform: scale(1); opacity: 1; animation: flame 2.4s ease-in-out infinite; }
-.cdl:nth-child(3n) i { animation-duration: 3.1s; animation-delay: -.6s; }
-.cdl:nth-child(3n+1) i { animation-duration: 2s; animation-delay: -1.1s; }
-@keyframes flame { 0%, 100% { transform: scale(1, 1) rotate(-1.5deg); } 25% { transform: scale(.92, 1.08) rotate(1deg); } 50% { transform: scale(1.04, .95) rotate(-.5deg); } 75% { transform: scale(.96, 1.05) rotate(1.5deg); } }
-.kanun .count-lit { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; min-height: 1.6em; }
-.kanun .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
 /* ---------- SEASONS ---------- */
 .seasons { padding-block: var(--section); background: var(--snow); }
@@ -313,27 +265,6 @@ a.tool { display: inline-flex; align-items: center; text-decoration: none; }
 .age-cap { font-size: 1.1rem; max-width: 26ch; }
 .age-next { opacity: .95; }
 @media (min-width: 900px) { .feast-card { grid-template-columns: 1.2fr 1fr; align-items: end; padding: 48px; } }
-
-/* ---------- CANDLE ROOM ---------- */
-.candles { position: relative; overflow: hidden; padding-block: var(--section); color: var(--snow);
-  background: radial-gradient(60% 50% at 30% 70%, rgb(224 122 63 / .28), transparent 70%), radial-gradient(40% 40% at 80% 20%, rgb(224 122 63 / .12), transparent 70%), #120c08; }
-.candles .wrap { display: grid; gap: var(--gap); align-items: center; }
-.candles .photo { position: relative; border-radius: 26px; overflow: hidden; box-shadow: var(--float); aspect-ratio: 4 / 3; }
-.candles .photo img { width: 100%; height: 100%; object-fit: cover; }
-.candles .photo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #b5652e; mix-blend-mode: multiply; opacity: .55; }
-.candles .photo::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(0deg, rgb(0 0 0 / .6), transparent 60%); }
-.candles h2 { font-size: clamp(2.4rem, 7vw, 4.8rem); }
-.candles .copy { display: grid; gap: 18px; max-width: 46ch; }
-.candles .copy p { color: rgb(248 250 251 / .82); }
-.flames { display: flex; gap: 22px; align-items: end; height: 92px; margin-top: 6px; }
-.candle { width: 14px; border-radius: 3px; background: linear-gradient(90deg, #e9dcc6, #fff8ec 50%, #d9c9ad); position: relative; }
-.candle::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 12px; height: 22px; margin-left: -6px; border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
-  background: radial-gradient(circle at 50% 70%, #fff6d6 0 25%, #ffcf6b 45%, var(--ember) 75%, transparent 76%);
-  box-shadow: 0 0 22px 8px rgb(224 122 63 / .45); transform-origin: 50% 100%; animation: flicker 2.6s ease-in-out infinite; }
-.candle:nth-child(2)::before { animation-delay: -.8s; animation-duration: 3.1s; }
-.candle:nth-child(3)::before { animation-delay: -1.6s; animation-duration: 2.2s; }
-.candle:nth-child(4)::before { animation-delay: -.4s; animation-duration: 3.4s; }
-@keyframes flicker { 0%, 100% { transform: scale(1) rotate(-1deg); opacity: 1; } 30% { transform: scale(.94, 1.06) rotate(2deg); opacity: .92; } 60% { transform: scale(1.04, .95) rotate(-2deg); } }
 
 /* ---------- WAY HERE ---------- */
 .way { padding-block: var(--section); background: var(--fog); }
@@ -468,7 +399,6 @@ footer small { opacity: .65; }
   .svc-head { grid-column: 1 / -1; }
   .win-col { grid-column: 2; grid-row: 2 / span 2; }
   .svc-list, .week { grid-column: 1; }
-  .candles .wrap { grid-template-columns: 1.2fr 1fr; }
   .way .wrap { grid-template-columns: 1.4fr 1fr; align-items: center; }
   .season { min-height: 36rem; padding: 44px; }
 }
@@ -476,9 +406,9 @@ footer small { opacity: .65; }
 /* ---------- CALM MODE ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-media img, .halo, .glow, .eyebrow, .hero h1 span > i, .next, .next .bell svg, .hero .row, .cue, .svc-head .bigbell, .candle::before, .cdl.lit i, .stand .light, .strip-track { animation: none; }
+  .hero-media img, .halo, .glow, .eyebrow, .hero h1 span > i, .next, .next .bell svg, .hero .row, .cue, .svc-head .bigbell, .strip-track { animation: none; }
   .strip { overflow-x: auto; }
-  .fast-bar i, .today-card, .btn, .tool, .svc-list li, .next, .cdl i { transition: none; }
+  .fast-bar i, .today-card, .btn, .tool, .svc-list li, .next { transition: none; }
 }
 </style>
 </head>
@@ -640,23 +570,6 @@ footer small { opacity: .65; }
     </div>
   </section>
 
-  <!-- CANDLE STAND: light a candle -->
-  <section class="kanun" id="candle" aria-labelledby="candle-h">
-    <div class="wrap">
-      <h2 id="candle-h">Запаліть <em>свічку</em></h2>
-      <p>Свічка — знак нашої молитви. Запаліть її і згадайте рідних.</p>
-      <div class="stand" id="stand" aria-hidden="true">
-        <div class="light"></div>
-        <div class="base"></div><div class="stem"></div><div class="side"></div><div class="rim"></div><div class="sand"></div>
-        <div class="cdls" id="cdls"></div>
-      </div>
-      <p class="count-lit" id="count-lit" aria-live="polite"></p>
-      <div class="row">
-        <button type="button" class="btn ember" id="light">Запалити свічку</button>
-      </div>
-    </div>
-  </section>
-
 <!-- PATRONAL FEAST -->
   <section class="feast" id="feast">
     <div class="wrap">
@@ -807,22 +720,6 @@ new IntersectionObserver((es, ob) => es.forEach(e => {
   const step = now => { const k = ease(clamp((now - t0) / 1800)); count.textContent = Math.round(to * k); if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }), { threshold: .5 }).observe(count);
-
-/* ---------- Light a candle ---------- */
-const cdls = document.getElementById("cdls"), stand = document.getElementById("stand");
-// [x in %, the point on the sand in px from the top of the stand, height, back row?]
-const SPOTS = [[24, 200, 92, 1], [37, 196, 110, 1], [50, 194, 124, 1], [63, 196, 104, 1], [76, 200, 88, 1],
-  [17, 214, 76, 0], [31, 222, 98, 0], [44, 226, 84, 0], [57, 226, 106, 0], [70, 222, 80, 0], [83, 214, 94, 0]];
-cdls.innerHTML = SPOTS.map(([x, y, h, back]) => `<span class="cdl${back ? " back" : ""}" style="left:${x}%;top:${y - h}px;height:${h}px;z-index:${y}"><i></i></span>`).join("");
-const heights = SPOTS;
-let lit = 0;
-const litOrder = [2, 8, 1, 7, 3, 6, 0, 9, 4, 5, 10], countLit = document.getElementById("count-lit");
-document.getElementById("light").onclick = () => {
-  if (lit >= heights.length) { [...cdls.children].forEach(c => c.classList.remove("lit")); lit = 0; stand.style.setProperty("--lit", 0); }
-  cdls.children[litOrder[lit]].classList.add("lit"); lit++;
-  stand.style.setProperty("--lit", Math.min(1, .35 + lit / heights.length * .65));
-  countLit.textContent = lit === 1 ? "Господи, помилуй." : `Запалено свічок: ${lit}`;
-};
 
 /* ---------- Schedule and contacts from the admin's data files ---------- */
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
