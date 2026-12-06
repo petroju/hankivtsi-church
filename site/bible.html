@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
 <title>Біблія — Успіння Пресвятої Богородиці, Ганьківці</title>
 <meta name="description" content="Вірш дня, вірші на кожну потребу і плани читання Біблії: про любов, Різдвяний піст, Великий піст.">
 <link rel="manifest" href="bible.webmanifest">
@@ -132,8 +133,8 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 
 /* ---------- PLANS ---------- */
 .plans { padding-block: var(--section); background: var(--fog); }
-.plans .wrap { display: grid; gap: 28px; }
-.plan-grid { display: grid; gap: 16px; }
+.plans .wrap { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+.plan-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 .plan { position: relative; overflow: hidden; display: grid; gap: 12px; align-content: end; min-height: 15rem; padding: 28px; border-radius: 26px; color: var(--snow); text-align: left; border: 0; cursor: pointer; font: inherit; box-shadow: var(--float); transition: transform .2s var(--ease); }
 @media (hover: hover) and (pointer: fine) { .plan:hover { transform: translateY(-4px); } }
 .plan:active { transform: scale(.98); }

@@ -214,9 +214,11 @@
       part = part.trim(); if (!part) return "";
       let label = "";
       for (const [re, name] of LABEL) if (re.test(part)) { label = name; part = part.replace(re, ""); break; }
-      const body = esc(part).replace(REF, (m, b, zach, ch) => {
+      // Short and plain for everyone: "Лк. 6:17–23" (the zachalo numbers are for the clergy's books)
+      const body = esc(part).replace(REF, (m, b, zach, ch, vv) => {
         const code = BK[b.trim()];
-        return code ? `<a href="${YV}${code}.${roman(ch)}.UTT" target="_blank" rel="noopener">${m}</a>` : m;
+        const txt = `${b.trim()}. ${roman(ch)}:${vv.replace(/^[,\s]+/, "").replace(/\s*–\s*/g, "–")}`;
+        return code ? `<a href="${YV}${code}.${roman(ch)}.UTT" target="_blank" rel="noopener">${txt}</a>` : txt;
       });
       return `<p>${label ? `<span class="rd-l">${label}</span>` : ""}${body}</p>`;
     }).join("");

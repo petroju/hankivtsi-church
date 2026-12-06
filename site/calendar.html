@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
 <title>Церковний календар — Успіння Пресвятої Богородиці, Ганьківці</title>
 <meta name="description" content="Православний календар ПЦУ (новоюліанський стиль): свята, пости, вірш дня і богослужіння в храмі Успіння, с. Ганьківці.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,8 +63,7 @@ a { color: inherit; }
 .pad { position: relative; width: min(420px, 100%); perspective: 1400px; }
 .pad::before { /* the nail and the binding of the pad */
   content: ""; position: absolute; z-index: 3; left: 50%; top: -14px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e8e2d6, #6f6655); box-shadow: 0 3px 6px rgb(0 0 0 / .4); }
-.stack { position: absolute; inset: 10px -6px -10px 6px; border-radius: 10px 10px 18px 18px; background: #e9e1cf; box-shadow: 0 1px 0 #d8cdb5, 0 2px 0 #f3ecdc, 0 3px 0 #d8cdb5, var(--float); }
-.sheet-day { position: relative; z-index: 2; border-radius: 10px 10px 18px 18px; background: var(--paper); color: var(--ink); overflow: hidden; transform-origin: 50% 0; box-shadow: 0 1px 2px rgb(0 0 0 / .15);
+.sheet-day { position: relative; z-index: 2; border-radius: 10px 10px 18px 18px; background: var(--paper); color: var(--ink); overflow: hidden; transform-origin: 50% 0; box-shadow: 0 1px 2px rgb(0 0 0 / .15), var(--float);
   display: grid; text-align: center; }
 .sheet-day.turn-next { animation: tearNext .52s var(--ease-out); }
 .sheet-day.turn-prev { animation: tearPrev .52s var(--ease-out); }
@@ -77,7 +77,7 @@ a { color: inherit; }
 .sheet-top b { color: var(--top-ink, var(--snow)); }
 .sheet-top.great { background: var(--feast); }
 /* Each month dresses the pad: the garland hangs over the binding, the sheet's top takes the month's colour */
-.decor { position: absolute; z-index: 4; left: -18px; right: -18px; top: -26px; pointer-events: none; filter: drop-shadow(0 3px 3px rgb(0 0 0 / .28)); }
+.decor { position: absolute; z-index: 4; left: 0; right: 0; top: -8px; pointer-events: none; filter: drop-shadow(0 3px 3px rgb(0 0 0 / .28)); }
 .decor svg { display: block; width: 100%; height: auto; }
 .decor.in { animation: decorIn .6s var(--ease-out) both; }
 @keyframes decorIn { from { opacity: 0; transform: translateY(-8px); } }
@@ -209,7 +209,6 @@ footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
       <h1>Церковний календар</h1>
       <p class="sub">Православна Церква України, новоюліанський стиль. Пости і богослужіння в нашому храмі.</p>
       <div class="pad">
-        <div class="stack" aria-hidden="true"></div>
         <div class="decor" id="decor" aria-hidden="true"></div>
         <article class="sheet-day" id="sheet" aria-live="polite"></article>
       </div>

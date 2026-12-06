@@ -31,8 +31,13 @@ window.shareText = async (text, btn) => {
   .menu-btn svg { flex: none; }
   @media (min-width: 1020px) { .site-nav { display: flex; } .menu-btn { display: none !important; } }
   .snow-btn[aria-pressed="false"] { opacity: .6; }
+  /* Phones: the page never slides sideways; the snow switch lives in the menu */
+  html, body { overflow-x: clip; }
+  @supports not (overflow: clip) { body { overflow-x: hidden; } }
+  @media (max-width: 1019px) { .bar .snow-btn { display: none !important; } }
+  @media (min-width: 1020px) { .sheet .snow-big { display: none; } }
   /* Donations sit first, in warm ember, in the bar on every screen and at the top of the menu */
-  .bar .give-btn, .site-nav a.give-btn { background: #E07A3F; border-color: #E07A3F; color: #1a0e06; }
+  .bar .give-btn, .bar.solid .give-btn, .bar .site-nav a.give-btn { background: #E07A3F; border-color: #E07A3F; color: #1a0e06; }
   .bar .give-btn[aria-current="page"] { background: #F8FAFB; border-color: #F8FAFB; color: #1C2A33; }
   @media (min-width: 1020px) { .bar > .wrap > .give-btn { display: none; } }
   .sheet a.big.give { background: #E07A3F; border-color: #E07A3F; color: #1a0e06; }
@@ -122,6 +127,9 @@ window.shareText = async (text, btn) => {
       big.onclick = () => { sizeBtn.click(); sync(); };
       sheet.appendChild(big); sync();
     }
+    const snowBig = document.createElement("button");
+    snowBig.type = "button"; snowBig.className = "big snow-big";
+    sheet.appendChild(snowBig);
     const open = on => {
       sheet.classList.toggle("open", on);
       menuBtn.setAttribute("aria-expanded", on);
@@ -176,7 +184,9 @@ window.shareText = async (text, btn) => {
       canvas.hidden = !on;
       if (on) { resize(); raf = requestAnimationFrame(tick); } else ctx.clearRect(0, 0, W, H);
     }
-    snowBtn.onclick = () => { snowOn = !snowOn; snowBtn.setAttribute("aria-pressed", snowOn); store.set("church-snow", snowOn ? "1" : "0"); run(snowOn); };
+    const syncSnow = () => { snowBtn.setAttribute("aria-pressed", snowOn); snowBig.setAttribute("aria-pressed", snowOn); snowBig.innerHTML = `Сніг на сторінці <b>${snowOn ? "увімкнено" : "вимкнено"}</b>`; };
+    snowBtn.onclick = snowBig.onclick = () => { snowOn = !snowOn; syncSnow(); store.set("church-snow", snowOn ? "1" : "0"); run(snowOn); };
+    syncSnow();
     addEventListener("resize", () => { if (snowOn) resize(); });
     document.addEventListener("visibilitychange", () => { if (snowOn) document.hidden ? cancelAnimationFrame(raf) : run(true); });
     run(snowOn);
