@@ -4,6 +4,8 @@
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 /img/app/*
   Cache-Control: public, max-age=2592000
+/img/icons/*
+  Cache-Control: public, max-age=604800
 /img/bishops/*
   Cache-Control: public, max-age=604800
 /img/uploads/*
