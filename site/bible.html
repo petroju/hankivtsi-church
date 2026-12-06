@@ -158,7 +158,14 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .plan-body h3 { font-size: 1.8rem; }
 .plan-body .today { padding: 18px 20px; border-radius: 18px; background: rgb(224 122 63 / .1); display: grid; gap: 8px; }
 .days { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-.days li { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; min-height: 64px; border-top: 1px solid rgb(61 78 90 / .14); }
+.days li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 64px; border-top: 1px solid rgb(61 78 90 / .14); }
+/* Phones: the day number is small, the reading gets the whole width, "Читати" sits under it */
+@media (max-width: 639px) {
+  .plan-body { padding: 22px 16px; }
+  .days li { grid-template-columns: 26px minmax(0, 1fr); column-gap: 8px; row-gap: 0; padding-block: 8px; }
+  .days .n { font-size: .95rem; align-self: start; padding-top: 16px; }
+  .days li > a { grid-column: 2; justify-self: start; margin: 0 0 4px 40px; }
+}
 .days li.now { background: linear-gradient(90deg, rgb(224 122 63 / .12), transparent); border-radius: 12px; }
 .days .n { font-family: var(--font-display); font-style: italic; color: var(--slate); text-align: center; }
 .days label { display: flex; align-items: center; gap: 12px; cursor: pointer; min-height: 56px; }
@@ -298,8 +305,8 @@ footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
   </div>
 </footer>
 
-<script src="js/orthodox.js"></script>
-<script src="js/site.js" defer></script>
+<script src="js/orthodox.js?v=7"></script>
+<script src="js/site.js?v=7" defer></script>
 <script>
 /* ---------- Font size ---------- */
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
